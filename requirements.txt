@@ -1,0 +1,18 @@
+# FolderHash Desktop -- runtime dependencies.
+#
+# The application has exactly one external runtime dependency: the desktop UI
+# framework (PySide6). The CLI engine is bundled as the ./folderhash/ package
+# (a copy of folderhash-cli/folderhash/) and is NOT installed via pip -- see
+# .ai-docs/DEPENDENCY_GRAPH.md.
+PySide6>=6.7
+
+# Report generation (Milestone 7 Export Center Redesign)
+reportlab>=4.0
+python-docx>=1.1
+pikepdf>=8.0
+
+# Optional ReportLab C accelerator (_rl_accel). Pure-Python ReportLab (>=4.0)
+# no longer bundles it; this prebuilt abi3 wheel restores the compiled
+# stringWidth/base85/fp_str/escapePDF fast paths used by the PDF renderer.
+# Pinned to the version verified for this environment.
+rl-accel==0.9.1

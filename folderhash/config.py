@@ -1,0 +1,23 @@
+"""Application-wide constants and configuration defaults for FolderHash CLI.
+
+Centralizing configuration here keeps magic numbers out of the codebase and
+gives future versions (config files, profiles) a single integration point.
+"""
+
+from __future__ import annotations
+
+#: Application identity.
+APP_NAME: str = "FolderHash"
+APP_VERSION: str = "1.0.0"
+
+#: Number of bytes read per iteration while hashing (1 MiB).
+#: Files are never loaded into memory in full.
+DEFAULT_CHUNK_SIZE: int = 1024 * 1024
+
+#: Width of the horizontal separator lines in terminal output.
+SEPARATOR_WIDTH: int = 40
+
+#: Exit codes for scripting-friendly behavior.
+EXIT_SUCCESS: int = 0
+EXIT_PARTIAL_ERRORS: int = 1
+EXIT_FATAL_ERROR: int = 3

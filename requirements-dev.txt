@@ -1,0 +1,13 @@
+# FolderHash Desktop -- development dependencies.
+-r requirements.txt
+
+# Testing
+pytest>=8.0
+pytest-cov>=4.0
+
+# Build
+pyinstaller>=6.0
+
+# Quality
+ruff>=0.5
+mypy>=1.10

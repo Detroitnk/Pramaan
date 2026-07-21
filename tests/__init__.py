@@ -1,0 +1,1 @@
+"""FolderHash Desktop test suite."""

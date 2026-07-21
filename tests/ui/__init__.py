@@ -1,0 +1,1 @@
+"""FolderHash Desktop tests: ui."""

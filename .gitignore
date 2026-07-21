@@ -1,0 +1,81 @@
+# Build output
+dist/
+build/output/
+*.spec.bak
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Application data (for development)
+data/
+*.log
+
+# Benchmark run artifacts (script + README are tracked; generated output is not)
+benchmarks/output/
+
+# ===========================================
+# PRAMAAN Build Generated Files
+# ===========================================
+
+# Generated version files
+app/_version.py
+build/version_info.txt
+
+# Release artifacts
+dist/*.zip
+dist/*-Setup.exe
+dist/SHA256SUMS.txt
+
+# Temporary release folders
+build_backup/
+Git_update/
+
+# Obsidian
+.obsidian/
+
+# Temporary output
+out_diff.txt
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python packaging
+*.egg-info/
+
+# Build caches
+build/__pycache__/
+
+# Qt caches
+*.qmlc
+
+# Local Claude configuration
+.claude/
+
+# Backup assets
+assets_backup/
+
+# Local test output
+out.txt
+test_out.txt
+test_export.csv
+test_export.html
+test_export.json
+test_export.txt
