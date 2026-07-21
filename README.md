@@ -1,4 +1,4 @@
-# FolderHash Desktop
+# PRAMAAN
 
 Professional Windows desktop application for digital-forensics file integrity.
 FolderHash Desktop is the flagship member of the FolderHash family; it is a
