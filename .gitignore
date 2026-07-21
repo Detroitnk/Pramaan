@@ -1,81 +1,116 @@
-# Build output
+# ==========================================================
+# PRAMAAN - .gitignore
+# ==========================================================
+
+# ==========================================================
+# Build Output
+# ==========================================================
 dist/
 build/output/
+build/folderhash-desktop/
 *.spec.bak
 
-# Python
-__pycache__/
-*.pyc
-*.pyo
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-
-# IDE
-.vscode/
-.idea/
-*.swp
-
-# OS
-Thumbs.db
-.DS_Store
-
-# Application data (for development)
-data/
-*.log
-
-# Benchmark run artifacts (script + README are tracked; generated output is not)
-benchmarks/output/
-
-# ===========================================
-# PRAMAAN Build Generated Files
-# ===========================================
-
-# Generated version files
+# ==========================================================
+# Generated Build Files
+# ==========================================================
 app/_version.py
 build/version_info.txt
 
-# Release artifacts
+# ==========================================================
+# Release Artifacts
+# ==========================================================
 dist/*.zip
 dist/*-Setup.exe
 dist/SHA256SUMS.txt
 
-# Temporary release folders
-build_backup/
-Git_update/
+# ==========================================================
+# Python
+# ==========================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
 
-# Obsidian
-.obsidian/
-
-# Temporary output
-out_diff.txt
-
-# Virtual Environment
+# ==========================================================
+# Virtual Environments
+# ==========================================================
 .venv/
 venv/
 env/
 
-# Python packaging
+# ==========================================================
+# Python Packaging
+# ==========================================================
 *.egg-info/
 
-# Build caches
-build/__pycache__/
+# ==========================================================
+# IDE
+# ==========================================================
+.vscode/
+.idea/
+*.swp
 
-# Qt caches
-*.qmlc
+# ==========================================================
+# Operating System
+# ==========================================================
+Thumbs.db
+.DS_Store
 
-# Local Claude configuration
+# ==========================================================
+# Local Application Data
+# ==========================================================
+data/
+*.log
+
+# ==========================================================
+# Benchmark Output
+# ==========================================================
+benchmarks/output/
+
+# ==========================================================
+# Temporary Build / Release Folders
+# ==========================================================
+build_backup/
+Git_update/
+
+# ==========================================================
+# Documentation Tools
+# ==========================================================
+.obsidian/
+
+# ==========================================================
+# AI / Local Tool Configuration
+# ==========================================================
 .claude/
 
-# Backup assets
+# ==========================================================
+# Qt Cache
+# ==========================================================
+*.qmlc
+
+# ==========================================================
+# Backup Assets
+# ==========================================================
 assets_backup/
 
-# Local test output
+# ==========================================================
+# Local Test Output
+# ==========================================================
 out.txt
+out_diff.txt
 test_out.txt
 test_export.csv
 test_export.html
 test_export.json
 test_export.txt
+
+# ==========================================================
+# Build Cache
+# ==========================================================
+build/__pycache__/
