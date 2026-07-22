@@ -1,6 +1,6 @@
 """Report view -- PLACEHOLDER (future phase).
 
-Forensics report generation is out of scope for Version 1.0.0 (project brief:
+Forensics report generation is out of scope for Version 1.1.0 (project brief:
 "DO NOT IMPLEMENT: Reports").
 """
 

@@ -25,12 +25,12 @@ This document tracks the detailed release history of the PRAMAAN application. Ov
 
 ---
 
-## 1.0.0
+## 1.1.0
 
 **Release Date**: 2026-07-21
 **Commit**: `a1b2c3d`
-**Tag**: `v1.0.0`
-**Installer**: `Pramaan-1.0.0-Setup.exe`
+**Tag**: `v1.1.0`
+**Installer**: `Pramaan-1.1.0-Setup.exe`
 
 ### Major Changes
 - Initial stable release of PRAMAAN Desktop

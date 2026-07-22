@@ -1,5 +1,5 @@
 @echo off
-REM FolderHash Desktop -- Windows build wrapper (Version 1.0.0).
+REM FolderHash Desktop -- Windows build wrapper (Version 1.1.0).
 REM
 REM Usage:
 REM     build.bat              Build the executable bundle (default)

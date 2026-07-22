@@ -82,6 +82,7 @@ class MainWindow(QMainWindow):
         export_history_service: ExportHistoryService | None = None,
         verification_service: VerificationService | None = None,
         config_service=None,
+        update_service=None,
         on_close=None,
         parent=None,
     ) -> None:
@@ -93,6 +94,7 @@ class MainWindow(QMainWindow):
         self._export_history = export_history_service
         self._verification_service = verification_service
         self._config_service = config_service
+        self._update_service = update_service
         self._on_close = on_close
         self._views: dict[str, QWidget] = {}
 
@@ -510,7 +512,85 @@ class MainWindow(QMainWindow):
 
     # -- Dialogs --------------------------------------------------------------
     def _show_about(self) -> None:
-        AboutDialog(self).exec()
+        AboutDialog(
+            self,
+            update_service=self._update_service,
+            request_close=self._request_graceful_close,
+        ).exec()
+
+    def _request_graceful_close(self) -> bool:
+        """Graceful-close callable handed to the installer launcher.
+
+        Runs the application's normal shutdown path (confirm + persist), then
+        actually closes the window when accepted. Returns ``True`` if the
+        application accepted the close (installer will run after exit).
+        """
+        if self._on_close is None:
+            self.close()
+            return True
+        accepted = self._on_close()
+        if accepted:
+            # Detach the close handler so QMainWindow.close() does not run the
+            # shutdown path a second time, then close for real.
+            self._on_close = None
+            self.close()
+        return accepted
+
+    def show_update_prompt(self, result) -> None:
+        """Present the startup "update available" prompt (Phase 10).
+
+        Called on the UI thread via the event bus when the background startup
+        check finds a newer, non-skipped version. Offers three choices:
+
+            * **Update Now** -- opens the About dialog's update panel, where the
+              existing download -> verify -> install flow runs entirely through
+              :class:`UpdateService`.
+            * **Skip This Version** -- persists the version so it is not offered
+              again (semantic skip, owned by the service/config).
+            * **Later** -- dismisses; the user will be re-prompted next launch.
+
+        The prompt is purely presentation; it holds no update logic itself.
+        """
+        from PySide6.QtWidgets import QMessageBox
+
+        current = getattr(result, "current_version", "") or "?"
+        latest = getattr(result, "latest_version", "") or "?"
+
+        box = QMessageBox(self)
+        from app.ui.effects import apply_shadow
+
+        apply_shadow(box)
+        box.setWindowTitle("Update Available")
+        box.setIcon(QMessageBox.Icon.Information)
+        box.setText(f"A new version of {APP_NAME} is available.")
+        box.setInformativeText(f"You have {current}. Version {latest} is available.")
+        update_btn = box.addButton("Update Now", QMessageBox.ButtonRole.AcceptRole)
+        skip_btn = box.addButton("Skip This Version", QMessageBox.ButtonRole.DestructiveRole)
+        box.addButton("Later", QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(update_btn)
+        box.exec()
+
+        clicked = box.clickedButton()
+        if clicked is update_btn:
+            # Route into the About dialog's update panel where the verified
+            # download/install flow lives -- no duplicated update logic here.
+            AboutDialog(
+                self,
+                update_service=self._update_service,
+                request_close=self._request_graceful_close,
+            ).exec()
+        elif clicked is skip_btn:
+            self._skip_update_version(latest)
+
+    def _skip_update_version(self, version: str) -> None:
+        """Persist *version* as skipped through the config service."""
+        if not version or version == "?" or self._config_service is None:
+            return
+        try:
+            self._config_service.set("skipped_update_version", version)
+        except Exception:  # noqa: BLE001 - never let a preference write crash the UI
+            logger.warning("Could not persist skipped update version", exc_info=True)
+
 
     def _show_toast(self, message: str, variant: str = "success") -> None:
         """Show a non-blocking toast notification."""

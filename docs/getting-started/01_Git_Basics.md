@@ -62,10 +62,10 @@ Imagine a physical notebook:
 - Page 1: You wrote the UI.
 - Page 2: You fixed a bug.
 - Page 3: You added export features.
-- Page 4: You finished version 1.0.0.
+- Page 4: You finished version 1.1.0.
 - Page 5: You started working on version 1.1.0.
 
-If you place a physical bookmark on **Page 4**, that bookmark is a **Tag** (e.g., `v1.0.0`). It simply marks exactly where a specific version was finished in your history.
+If you place a physical bookmark on **Page 4**, that bookmark is a **Tag** (e.g., `v1.1.0`). It simply marks exactly where a specific version was finished in your history.
 
 ---
 

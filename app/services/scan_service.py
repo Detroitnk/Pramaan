@@ -88,7 +88,7 @@ class DesktopScanService:
         through the event bus (which marshals to the UI thread). Session state
         is mutated only through the session's thread-safe methods.
 
-    Version 1.0.0 restricts concurrency to a single active scan (see
+    Version 1.1.0 restricts concurrency to a single active scan (see
     ``.ai-docs/THREADING_MODEL.md`` -- one active scan worker).
 
     Usage:

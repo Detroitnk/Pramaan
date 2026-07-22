@@ -1,12 +1,12 @@
-# Release Notes — v1.0.0
+# Release Notes — v1.1.0
 
 **Release date:** July 2026
-**Desktop version:** 1.0.0
-**CLI engine version:** 1.0.0
+**Desktop version:** 1.1.0
+**CLI engine version:** 1.1.0
 
 ## Summary
 
-This is the first release of FolderHash Desktop — a professional Windows desktop application for digital-forensics file integrity. Version 1.0.0 delivers the **Folder Hash Scan** feature as a complete, polished experience.
+This is the first release of FolderHash Desktop — a professional Windows desktop application for digital-forensics file integrity. Version 1.1.0 delivers the **Folder Hash Scan** feature as a complete, polished experience.
 
 ## Features
 
@@ -39,7 +39,7 @@ This is the first release of FolderHash Desktop — a professional Windows deskt
 
 ## Intentional Limitations
 
-The following features are **not implemented** in Version 1.0.0 by design:
+The following features are **not implemented** in Version 1.1.0 by design:
 
 - Export (button present but disabled)
 - Verification / manifests

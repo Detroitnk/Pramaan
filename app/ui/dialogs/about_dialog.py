@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QFormLayout,
+    QFrame,
     QLabel,
     QVBoxLayout,
 )
@@ -27,12 +28,13 @@ from app.constants import (
     LICENSE_NAME,
     APP_TAGLINE,
 )
+from app.ui.widgets.update_panel import UpdatePanel
 
 
 class AboutDialog(QDialog):
     """Modal dialog presenting version and system information."""
 
-    def __init__(self, parent=None) -> None:
+    def __init__(self, parent=None, update_service=None, request_close=None) -> None:
         super().__init__(parent)
         self.setWindowTitle(f"About {APP_NAME}")
         self.setMinimumWidth(420)
@@ -58,6 +60,16 @@ class AboutDialog(QDialog):
         form.addRow(self._key("Python"), self._value(platform.python_version()))
         form.addRow(self._key("OS"), self._value(self._os_string()))
         layout.addLayout(form)
+
+        # Software updates -- manual "Check for Updates" panel plus the verified
+        # download/verify/install flow (all through the injected UpdateService).
+        separator = QFrame()
+        separator.setFrameShape(QFrame.Shape.HLine)
+        separator.setFrameShadow(QFrame.Shadow.Sunken)
+        layout.addWidget(separator)
+        layout.addWidget(
+            UpdatePanel(service=update_service, request_close=request_close, parent=self)
+        )
 
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok)
         buttons.accepted.connect(self.accept)

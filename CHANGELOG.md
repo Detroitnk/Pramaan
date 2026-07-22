@@ -5,7 +5,7 @@ All notable changes to FolderHash Desktop are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] — 2026-07
+## [1.1.0] — 2026-07
 
 ### Added
 
@@ -39,4 +39,4 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 *\* Placeholder — not functional in this version.*
 
-[1.0.0]: https://github.com/nishantkr18/FolderHash/releases/tag/desktop-v1.0.0
+[1.1.0]: https://github.com/nishantkr18/FolderHash/releases/tag/desktop-v1.1.0

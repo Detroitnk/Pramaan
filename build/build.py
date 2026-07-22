@@ -15,7 +15,6 @@ See ``.ai-docs/BUILD_SYSTEM.md``.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import platform
@@ -25,6 +24,12 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+# Release-artifact naming, checksums, and the final validation gate live in a
+# dedicated module so release generation stays separated from build logic
+# (Phase 4). ``build/`` is not a package, so import by adding it to sys.path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import release  # noqa: E402  (path-dependent import; see comment above)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SPEC = PROJECT_ROOT / "build" / "folderhash-desktop.spec"
@@ -55,20 +60,20 @@ def get_version() -> str:
     if not _VERSION_RE.match(version):
         raise RuntimeError(
             f"Version '{version}' in pyproject.toml is not strict "
-            "MAJOR.MINOR.PATCH (e.g. '1.0.0'). Release builds require a "
+            "MAJOR.MINOR.PATCH (e.g. '1.1.0'). Release builds require a "
             "3-part numeric version so the Windows version resource and "
             "installer upgrade logic stay valid."
         )
     return version
 
 
-def _sha256_file(path: Path, chunk_size: int = 1024 * 1024) -> str:
-    """Return the SHA-256 hex digest of *path*, read in fixed-size chunks."""
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        while chunk := stream.read(chunk_size):
-            digest.update(chunk)
-    return digest.hexdigest()
+def _sha256_file(path: Path) -> str:
+    """Return the SHA-256 hex digest of *path*.
+
+    Thin delegate to :func:`release.sha256_file` -- hashing lives in one place
+    (the release module) so build and release logic never diverge.
+    """
+    return release.sha256_file(path)
 
 
 def _build_timestamp() -> str:
@@ -266,12 +271,15 @@ def _write_release_manifest(root: Path, version: str) -> None:
 
 
 def build_portable() -> None:
-    """Zip the PyInstaller output into a portable archive with a marker."""
+    """Zip the PyInstaller output into a versioned portable archive with a marker."""
     if not BUNDLE_DIR.is_dir():
         raise SystemExit("[build] Run the exe build first (dist/Pramaan/ missing).")
     marker = BUNDLE_DIR / "portable.marker"
     marker.write_text("", encoding="utf-8")
-    archive = DIST_DIR / "Pramaan-portable"
+    # Canonical name comes from the release module (SSOT); make_archive appends
+    # the ``.zip`` suffix, so strip it from the base path.
+    zip_name = release.portable_zip_name(get_version())
+    archive = DIST_DIR / zip_name[: -len(".zip")]
     try:
         shutil.make_archive(str(archive), "zip", root_dir=str(BUNDLE_DIR))
     finally:
@@ -310,6 +318,14 @@ def main() -> int:
         default="exe",
     )
     parser.add_argument("--no-clean", action="store_true")
+    parser.add_argument(
+        "--require-installer",
+        action="store_true",
+        help=(
+            "Fail the release gate if the NSIS Setup.exe is absent. Off by "
+            "default so dev hosts without NSIS can still build; CI enables it."
+        ),
+    )
     args = parser.parse_args()
 
     version = get_version()
@@ -323,6 +339,12 @@ def main() -> int:
         build_portable()
     if args.target in ("installer", "all"):
         build_installers(version)
+
+    # Phase 4 release gate: for a full release, validate artifact names/existence
+    # and emit SHA256SUMS.txt. Delegated to the release module so release
+    # generation stays independent of build logic.
+    if args.target == "all":
+        release.generate_release(version, require_installer=args.require_installer)
     return 0
 
 

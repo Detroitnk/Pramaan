@@ -68,7 +68,7 @@ No algorithm names are hard-coded in the Desktop UI. If the engine adds new algo
 ## Version Tracking
 
 - `folderhash.config.APP_VERSION` is imported into `app.constants.ENGINE_VERSION`.
-- The Desktop version (`DESKTOP_VERSION = "1.0.0"`) is independent.
+- The Desktop version (`DESKTOP_VERSION = "1.1.0"`) is independent.
 - Both versions are displayed in the About dialog and Dashboard.
 
 ## Error Propagation

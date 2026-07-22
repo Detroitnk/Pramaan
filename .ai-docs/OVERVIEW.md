@@ -1,5 +1,5 @@
 # FolderHash Desktop - Project Overview
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 ## 1. Purpose
 FolderHash Desktop is a high-performance cross-platform desktop application designed to traverse directories and compute cryptographic hashes for files at massive scale. It provides cryptographic certainty for data integrity verification and deduplication tasks without requiring CLI expertise.

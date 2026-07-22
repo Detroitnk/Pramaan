@@ -32,7 +32,7 @@ DOCUMENTATION_URL: str = "https://github.com/Detroitnk/Pramaan#readme"
 try:
     from app._version import __version__ as _DESKTOP_VERSION
 except ImportError:
-    _DESKTOP_VERSION = "1.0.0"
+    _DESKTOP_VERSION = "1.1.0"
 
 DESKTOP_VERSION: str = _DESKTOP_VERSION
 #: CLI engine version -- imported from the bundled engine, never hard-coded.
@@ -82,6 +82,9 @@ EVT_CONFIG_CHANGED: str = "config.changed"
 EVT_THEME_CHANGED: str = "theme.changed"
 EVT_EXPORT_COMPLETE: str = "export.complete"
 EVT_WINDOW_CLOSING: str = "window.closing"
+#: Emitted by the startup update check when a newer, non-skipped version
+#: exists. Payload: the UpdateCheckResult.
+EVT_UPDATE_AVAILABLE: str = "update.available"
 
 # -- Desktop exit codes (see .ai-docs/DATA_MODELS.md) -------------------------
 EXIT_SUCCESS: int = 0

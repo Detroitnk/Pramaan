@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""PyInstaller spec for FolderHash Desktop (Version 1.0.0).
+"""PyInstaller spec for FolderHash Desktop (Version 1.1.0).
 
 Single-directory (``--onedir``) build, which the packaging guide recommends for
 debuggability. Bundles the CLI engine, theme/asset resources, and the Windows

@@ -67,8 +67,8 @@ The PRAMAAN Migration Framework provides an enterprise-grade, forensically sound
 
 ### Migration Audit Log (`migration_audit.log` - JSONL)
 ```json
-{"timestamp": "2026-07-20T00:00:00+00:00", "event_type": "session_start", "application_version": "1.0.0", "metadata_format_version": 1, "migration_framework_version": 1, "event_schema_version": 1}
-{"timestamp": "2026-07-20T00:00:01+00:00", "event_type": "migration_success", "application_version": "1.0.0", "metadata_format_version": 1, "migration_framework_version": 1, "event_schema_version": 1, "migration_id": "Migration0001", "component": "config", "old_schema": 0, "new_schema": 1}
+{"timestamp": "2026-07-20T00:00:00+00:00", "event_type": "session_start", "application_version": "1.1.0", "metadata_format_version": 1, "migration_framework_version": 1, "event_schema_version": 1}
+{"timestamp": "2026-07-20T00:00:01+00:00", "event_type": "migration_success", "application_version": "1.1.0", "metadata_format_version": 1, "migration_framework_version": 1, "event_schema_version": 1, "migration_id": "Migration0001", "component": "config", "old_schema": 0, "new_schema": 1}
 ```
 
 ## 5. Component Responsibilities

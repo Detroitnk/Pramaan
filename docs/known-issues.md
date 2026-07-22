@@ -1,4 +1,4 @@
-# Known Issues & Limitations (v1.0.0)
+# Known Issues & Limitations (v1.1.0)
 
 This is the first desktop build. By design, only **Folder Hash Scan** is
 functional. The following are intentional limitations, not bugs:

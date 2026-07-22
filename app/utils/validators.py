@@ -4,7 +4,7 @@ Every value that crosses the trust boundary -- user-entered paths, algorithm
 names, config values -- is validated here before the trusted zone (services,
 engine) sees it. See ``.ai-docs/SECURITY_MODEL.md`` -- Input Validation.
 
-Phase 1.0.0 scope: path and algorithm validation plus config-value clamping.
+Phase 1.1.0 scope: path and algorithm validation plus config-value clamping.
 The validators are pure functions with no side effects.
 """
 

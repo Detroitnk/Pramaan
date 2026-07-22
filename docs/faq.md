@@ -39,7 +39,7 @@ Yes. Click the **Cancel** button during a scan. Partial results are preserved an
 
 ### Can I pause and resume a scan?
 
-Not in Version 1.0.0. The Pause/Resume buttons are visible but disabled. This feature will arrive in a future version.
+Not in Version 1.1.0. The Pause/Resume buttons are visible but disabled. This feature will arrive in a future version.
 
 ## Data and Privacy
 
@@ -72,4 +72,4 @@ No. Log files contain only metadata: file paths, sizes, hashes, timestamps, and 
 
 ### Export is disabled
 
-Export is an intentional placeholder in Version 1.0.0. It will arrive in a future version using the shared CLI engine exporters (TXT, CSV, JSON, HTML).
+Export is an intentional placeholder in Version 1.1.0. It will arrive in a future version using the shared CLI engine exporters (TXT, CSV, JSON, HTML).

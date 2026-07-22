@@ -6,7 +6,7 @@ lets future subcommands (verify, export) be added as new parsers without
 disturbing the engine.
 
 Backward compatibility: bare ``folderhash <folder>`` still works identically
-to v1.0.0.  The ``evidence`` and ``verify`` subcommands are additive.
+to v1.1.0.  The ``evidence`` and ``verify`` subcommands are additive.
 """
 
 from __future__ import annotations

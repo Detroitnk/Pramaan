@@ -1,5 +1,5 @@
 # FolderHash Desktop - Project Roadmap
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 ## Completed Milestones
 

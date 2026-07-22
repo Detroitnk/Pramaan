@@ -86,6 +86,9 @@ class DesktopConfig:
     minimize_to_tray: bool = False
     start_minimized: bool = False
     check_updates: bool = True
+    # Version the user chose to skip in the update prompt ("" = none). Compared
+    # semantically by the update service, never as a raw string.
+    skipped_update_version: str = ""
     after_scan_action: AfterScanAction = AfterScanAction.SHOW_HUB
 
     # Export & Verify
@@ -176,6 +179,9 @@ class DesktopConfig:
             minimize_to_tray=data.get("minimize_to_tray", defaults.minimize_to_tray),
             start_minimized=data.get("start_minimized", defaults.start_minimized),
             check_updates=data.get("check_updates", defaults.check_updates),
+            skipped_update_version=data.get(
+                "skipped_update_version", defaults.skipped_update_version
+            ),
             after_scan_action=AfterScanAction(data.get("after_scan_action", defaults.after_scan_action)),
             default_export_folder=data.get(
                 "default_export_folder", defaults.default_export_folder

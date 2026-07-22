@@ -1,5 +1,5 @@
 # Testing Guide
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 ## 1. Unit Testing Strategy
 - Tests should mock all `Service` layer dependencies.

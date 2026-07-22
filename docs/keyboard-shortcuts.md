@@ -1,4 +1,4 @@
-# Keyboard Shortcuts (v1.0.0)
+# Keyboard Shortcuts (v1.1.0)
 
 | Shortcut | Action |
 |---|---|

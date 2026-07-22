@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import logging
 import sys
+import threading
 from typing import Callable
 
 from app import constants
@@ -80,6 +81,7 @@ class FolderHashApp:
         self._scan_service: DesktopScanService | None = None
         self._verification_service = None
         self._history_service: HistoryService | None = None
+        self._update_service = None
         # SET-004: cache is sized from config once it is loaded (see run()).
         self._session_cache_service = SessionCacheService()
         self._export_history_service = ExportHistoryService()
@@ -276,6 +278,13 @@ class FolderHashApp:
 
         controller.begin_step("window")
 
+        # Phase 5-10: single update service instance (DI). Constructed here so
+        # the same orchestrator is shared by the startup check and the About
+        # dialog's UpdatePanel -- the UI never builds its own.
+        from app.services.update import UpdateService
+
+        self._update_service = UpdateService()
+
         self._window = MainWindow(
             scan_service=self._scan_service,
             config=self._config,
@@ -284,6 +293,7 @@ class FolderHashApp:
             export_history_service=self._export_history_service,
             verification_service=self._verification_service,
             config_service=self._config_service,
+            update_service=self._update_service,
             on_close=self._on_close_requested,
         )
         self._event_bus.subscribe(
@@ -302,9 +312,57 @@ class FolderHashApp:
             self._window.show()
             logger.info("Main window shown")
 
+        # Phase 10: optional automatic update check. Runs on a background
+        # thread and notifies via the event bus (marshaled to the UI thread),
+        # so startup is never blocked.
+        self._event_bus.subscribe(
+            constants.EVT_UPDATE_AVAILABLE,
+            self._window.show_update_prompt,
+        )
+        self._start_startup_update_check()
+
         exit_code = self._qapp.exec()
         logger.info("Event loop exited", extra={"code": exit_code})
         return exit_code
+
+    # -- Startup update check (Phase 10) --------------------------------------
+    def _start_startup_update_check(self) -> None:
+        """Kick off an optional background update check at startup.
+
+        Gated on the ``check_updates`` preference. Runs the network call on a
+        daemon thread so startup is never blocked, then -- only when a newer,
+        non-skipped version exists -- emits :data:`constants.EVT_UPDATE_AVAILABLE`
+        on the event bus, which the bus marshals onto the UI thread. All UI
+        (the update prompt) happens in the subscriber, never here.
+        """
+        if self._config is None or not self._config.check_updates:
+            logger.info("Startup update check disabled by preference.")
+            return
+        if self._update_service is None or self._event_bus is None:
+            return
+
+        def _worker() -> None:
+            try:
+                result = self._update_service.check_for_updates()
+            except Exception:  # noqa: BLE001 - background thread must never crash
+                logger.warning("Startup update check failed.", exc_info=True)
+                return
+            if result.error is not None or not result.update_available:
+                return
+            # Respect a version the user chose to skip. Semantic comparison is
+            # owned by the service; the app never parses versions itself.
+            skipped = self._config.skipped_update_version if self._config else ""
+            if result.latest_version and self._update_service.is_version_skipped(
+                result.latest_version, skipped
+            ):
+                logger.info("Update %s is skipped by preference.", result.latest_version)
+                return
+            self._event_bus.emit_async(constants.EVT_UPDATE_AVAILABLE, result)
+
+        thread = threading.Thread(
+            target=_worker, name="startup-update-check", daemon=True
+        )
+        thread.start()
 
     def _on_system_theme_changed(self, scheme) -> None:
         """Handle OS live theme changes if the app is set to System theme."""
@@ -354,7 +412,7 @@ class FolderHashApp:
         """Request cancellation of any running scan (best effort)."""
         try:
             if self._scan_service is not None:
-                # There is at most one active scan in Version 1.0.0.
+                # There is at most one active scan in Version 1.1.0.
                 for session_id, session in list(self._scan_service._sessions.items()):  # noqa: SLF001
                     self._scan_service.cancel_scan(session_id)
         except Exception:  # noqa: BLE001 - never block shutdown

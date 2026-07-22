@@ -28,7 +28,7 @@ class TestVersioning:
         assert isinstance(constants.ENGINE_VERSION, str)
 
     def test_desktop_version_is_0_1_0(self):
-        assert constants.DESKTOP_VERSION == "1.0.0"
+        assert constants.DESKTOP_VERSION == "1.1.0"
 
 
 class TestWindowDimensions:

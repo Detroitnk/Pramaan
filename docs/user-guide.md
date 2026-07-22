@@ -1,7 +1,7 @@
-# FolderHash Desktop — User Guide (v1.0.0)
+# FolderHash Desktop — User Guide (v1.1.0)
 
 FolderHash Desktop computes cryptographic hashes for every file in a folder so
-you can prove file integrity. Version 1.0.0 delivers the **Folder Hash Scan**
+you can prove file integrity. Version 1.1.0 delivers the **Folder Hash Scan**
 feature; other features are shown as "coming soon" placeholders.
 
 ## Running a scan
@@ -29,7 +29,7 @@ You can **Cancel** a running scan at any time; partial results are preserved.
 
 ## Export
 
-The **Export** button is present but disabled in Version 1.0.0. Exporting to
+The **Export** button is present but disabled in Version 1.1.0. Exporting to
 TXT/CSV/JSON/HTML arrives in a future version and will reuse the shared engine
 exporters.
 
