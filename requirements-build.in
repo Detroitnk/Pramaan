@@ -1,0 +1,16 @@
+build
+PyInstaller
+PySide6
+reportlab
+pikepdf
+python-docx
+Pillow
+lxml
+defusedxml
+pyphen
+uharfbuzz
+olefile
+charset-normalizer
+rl_accel
+pyaes
+psutil

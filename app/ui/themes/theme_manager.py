@@ -347,6 +347,17 @@ QHeaderView::section {{
 QHeaderView::section:hover {{ color: {c.text_secondary}; background-color: {c.bg_hover}; }}
 QTableCornerButton::section {{ background-color: {c.bg_surface}; border: none; }}
 
+/* Calendar popup: reset the aggressive data-table padding/borders that
+   otherwise bleed in from QTableView/QAbstractItemView and crush the cells. */
+QCalendarWidget QAbstractItemView:item {{
+    padding: 0px;
+    border: none;
+    min-height: 0px;
+}}
+QCalendarWidget QWidget {{
+    min-height: 0px;
+}}
+
 /* ============================ Progress ============================ */
 QProgressBar {{
     background-color: {c.bg_subtle};

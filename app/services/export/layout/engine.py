@@ -60,6 +60,16 @@ class LayoutEngine:
             ("Export Generated", _display(data.generated_at_iso)),
             ("Elapsed Time", format_duration(data.elapsed_seconds)),
         ]
+        if data.case_details is not None:
+            cd = data.case_details
+            case_pairs = [
+                (f"{cd.identifier_type} Number", cd.identifier_value),
+                ("Date", cd.date),
+                ("Section", cd.section),
+                ("Police Station", cd.police_station),
+                ("Investigating Officer", cd.investigating_officer),
+            ]
+            pairs = case_pairs + pairs
         kpis = [
             (f"{data.total_files_discovered:,}", "FILES DISCOVERED"),
             (f"{data.total_files_hashed:,}", "FILES HASHED"),

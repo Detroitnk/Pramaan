@@ -72,7 +72,13 @@ class _Dispatcher:
 class FolderHashApp:
     """Owns application startup, the main window, and shutdown."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        safe_mode: bool = False,
+        diagnostic: bool = False,
+    ) -> None:
+        self._safe_mode = safe_mode
+        self._diagnostic = diagnostic
         self._qapp = None
         self._window = None
         self._config: DesktopConfig | None = None
@@ -91,6 +97,12 @@ class FolderHashApp:
         """Perform pre-UI initialization (safe without a display)."""
         paths.ensure_directories()
         configure_logging(paths.logs_dir(), level=logging.INFO, console=True)
+
+        # Diagnostic mode: set up the separate diagnostics.log handler.
+        if self._diagnostic:
+            from app.diagnostics.logging import configure_diagnostic_logging
+            configure_diagnostic_logging(paths.logs_dir())
+
         sys.excepthook = self._global_exception_handler
         logger.info(
             "Application starting",
@@ -99,6 +111,8 @@ class FolderHashApp:
                 "engine": constants.ENGINE_VERSION,
                 "python": sys.version.split()[0],
                 "portable": paths.is_portable(),
+                "safe_mode": self._safe_mode,
+                "diagnostic": self._diagnostic,
             },
         )
         windows.initialize()
@@ -319,7 +333,11 @@ class FolderHashApp:
             constants.EVT_UPDATE_AVAILABLE,
             self._window.show_update_prompt,
         )
-        self._start_startup_update_check()
+        # Safe mode: skip automatic update check at startup.
+        if not self._safe_mode:
+            self._start_startup_update_check()
+        else:
+            logger.info("Startup update check skipped (safe mode).")
 
         exit_code = self._qapp.exec()
         logger.info("Event loop exited", extra={"code": exit_code})

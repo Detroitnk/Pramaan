@@ -39,7 +39,7 @@ from folderhash.utils import format_size
 logger = logging.getLogger(__name__)
 
 # Reference DXA metrics (1 pt = 20 DXA)
-_CELL_MARGINS_DXA = {"top": 80, "left": 120, "bottom": 80, "right": 120}
+_CELL_MARGINS_DXA = {"top": 40, "left": 60, "bottom": 40, "right": 60}
 _BORDER = {"sz": 4, "val": "single", "color": design.BORDER}  # 0.5pt CBD5E1
 
 
@@ -191,13 +191,27 @@ class DocxRenderer(BaseReportRenderer):
         style.font.size = Pt(design.SIZE_BODY)
         style.font.color.rgb = self._rgb(design.BODY)
         pf = style.paragraph_format
-        pf.space_after = Pt(6)
+        pf.space_after = Pt(4)
         pf.line_spacing = 1.15
 
     def _build_header(self, doc, context: RenderingContext) -> None:
         from docx.shared import Pt, Inches
         from docx.enum.text import WD_ALIGN_PARAGRAPH
-        header = doc.sections[0].header
+        section = doc.sections[0]
+        # Branding must appear only on the first page. Enable a distinct
+        # first-page header and leave the standard (subsequent-page) header
+        # empty so no logo/wordmark repeats on later pages.
+        section.different_first_page_header_footer = True
+
+        # Ensure the standard header remains empty.
+        std_header = section.header
+        std_header.is_linked_to_previous = False
+        for p in std_header.paragraphs:
+            for run in list(p.runs):
+                run._element.getparent().remove(run._element)
+
+        header = section.first_page_header
+        header.is_linked_to_previous = False
         p = header.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
@@ -207,20 +221,43 @@ class DocxRenderer(BaseReportRenderer):
             run.add_picture(str(logo), width=Inches(0.9375))
             p.add_run("  ")
 
-        brand = p.add_run(design.BRAND_NAME)
-        brand.font.name = design.HEADER_FONT_DOCX
-        brand.font.size = Pt(design.SIZE_BRAND)
-        brand.font.color.rgb = self._rgb(design.NAVY)
+        # Secondary text logo (injected via RenderingContext).
+        # We increase the visual prominence to 1.5x the text scale; python-docx
+        # automatically resolves the intrinsic width and preserves aspect ratio.
+        # It gracefully falls back to the styled text run if the asset rendering fails.
+        text_logo = context.text_logo_path
+        if text_logo and Path(text_logo).exists():
+            try:
+                p.add_run().add_picture(str(text_logo), height=Pt(design.SIZE_BRAND * 1.5))
+            except Exception:
+                brand = p.add_run(design.BRAND_NAME)
+                brand.font.name = design.HEADER_FONT_DOCX
+                brand.font.size = Pt(design.SIZE_BRAND)
+                brand.font.color.rgb = self._rgb(design.NAVY)
+        else:
+            brand = p.add_run(design.BRAND_NAME)
+            brand.font.name = design.HEADER_FONT_DOCX
+            brand.font.size = Pt(design.SIZE_BRAND)
+            brand.font.color.rgb = self._rgb(design.NAVY)
 
     def _build_footer(self, doc, context: RenderingContext) -> None:
         from docx.shared import Pt
         from docx.enum.text import WD_ALIGN_PARAGRAPH
-        footer = doc.sections[0].footer
-        p = footer.paragraphs[0]
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = p.add_run(design.footer_text(None))
-        run.font.size = Pt(design.SIZE_FOOTER)
-        run.font.color.rgb = self._rgb(design.FOOTER_GRAY)
+        section = doc.sections[0]
+
+        def _write_footer(footer) -> None:
+            footer.is_linked_to_previous = False
+            p = footer.paragraphs[0]
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            run = p.add_run(design.footer_text(None))
+            run.font.size = Pt(design.SIZE_FOOTER)
+            run.font.color.rgb = self._rgb(design.FOOTER_GRAY)
+
+        # Standard footer covers all subsequent pages. Because branding enables
+        # a distinct first page, the first page uses its own footer part — so
+        # the footer is written to both to remain active on every page.
+        _write_footer(section.footer)
+        _write_footer(section.first_page_footer)
 
     # ------------------------------------------------------------------
     # Block mapping
@@ -229,8 +266,8 @@ class DocxRenderer(BaseReportRenderer):
     def _add_heading(self, doc, block: HeadingBlock) -> None:
         from docx.shared import Pt
         p = doc.add_paragraph()
-        p.paragraph_format.space_before = Pt(10)
-        p.paragraph_format.space_after = Pt(8)
+        p.paragraph_format.space_before = Pt(6)
+        p.paragraph_format.space_after = Pt(4)
         p.paragraph_format.keep_with_next = True
         run = p.add_run(block.text)
         run.bold = True
@@ -241,6 +278,10 @@ class DocxRenderer(BaseReportRenderer):
         from docx.shared import Pt
         from docx.enum.text import WD_ALIGN_PARAGRAPH
         p = doc.add_paragraph()
+        # Tighter line spacing than the base style to raise information
+        # density and match the PDF renderer's reduced body leading.
+        p.paragraph_format.line_spacing = 1.05
+        p.paragraph_format.space_after = Pt(4)
         if block.alignment == "center":
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         text = block.text
@@ -294,6 +335,7 @@ class DocxRenderer(BaseReportRenderer):
             p = cell.paragraphs[0]
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.space_after = Pt(0)
+            p.paragraph_format.line_spacing = 1.0
             vr = p.add_run(value)
             vr.bold = True
             vr.font.size = Pt(design.SIZE_KPI_VALUE)
@@ -301,6 +343,7 @@ class DocxRenderer(BaseReportRenderer):
             p2 = cell.add_paragraph()
             p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p2.paragraph_format.space_after = Pt(0)
+            p2.paragraph_format.line_spacing = 1.0
             cr = p2.add_run(caption)
             cr.font.size = Pt(design.SIZE_KPI_LABEL)
             cr.font.color.rgb = self._rgb(design.MUTED)
@@ -343,6 +386,7 @@ class DocxRenderer(BaseReportRenderer):
         self._format_cell(banner, design.NAVY)
         p = banner.paragraphs[0]
         p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.0
         eyebrow = p.add_run(f"FILE {index:02d}")
         eyebrow.bold = True
         eyebrow.font.size = Pt(design.SIZE_CARD_EYEBROW)
@@ -351,6 +395,7 @@ class DocxRenderer(BaseReportRenderer):
         self._set_letterspacing(eyebrow, 10)
         p2 = banner.add_paragraph()
         p2.paragraph_format.space_after = Pt(0)
+        p2.paragraph_format.line_spacing = 1.0
         name = p2.add_run(block.filename)
         name.bold = True
         name.font.size = Pt(design.SIZE_CARD_FILENAME)
@@ -384,6 +429,7 @@ class DocxRenderer(BaseReportRenderer):
             if is_hash:
                 vp = vc.paragraphs[0]
                 vp.paragraph_format.space_after = Pt(0)
+                vp.paragraph_format.line_spacing = 1.0
                 for k, segment in enumerate(chunk_digest(value)):
                     if k:
                         vp.add_run().add_break()
@@ -468,6 +514,8 @@ class DocxRenderer(BaseReportRenderer):
         from docx.shared import Pt
         p = cell.paragraphs[0]
         p.paragraph_format.space_after = Pt(0)
+        # Single line spacing keeps table rows compact (reference density).
+        p.paragraph_format.line_spacing = 1.0
         run = p.add_run(text)
         run.bold = bold
         run.font.size = Pt(size)

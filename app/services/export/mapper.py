@@ -87,4 +87,5 @@ class ReportDataMapper:
             evidence_records=evidence,
             file_records=file_records,
             manifest_dict=manifest_dict,
+            case_details=request.case_details,
         )

@@ -59,11 +59,13 @@ class SettingsView(QWidget):
         from app.ui.views.settings_pages.scan_page import ScanPage
         from app.ui.views.settings_pages.export_verify_page import ExportVerifyPage
         from app.ui.views.settings_pages.performance_page import PerformancePage
+        from app.ui.views.settings_pages.support_page import SupportPage
         
         self.add_page("General & Appearance", GeneralPage())
         self.add_page("Scan Configuration", ScanPage())
         self.add_page("Export & Verify", ExportVerifyPage())
         self.add_page("Performance & Advanced", PerformancePage())
+        self.add_page("Support & Diagnostics", SupportPage())
         
     def set_config_service(self, config_service: ConfigService) -> None:
         """Inject the config service and perform initial load."""

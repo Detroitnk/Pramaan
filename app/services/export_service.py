@@ -38,8 +38,17 @@ from folderhash.utils import format_duration, format_size
 
 from app.models.duplicates import DuplicateAnalysis, DuplicateGroup
 from app.models.scan_session import ScanSession
+from app.services.export.models import CaseDetails
 
 logger = logging.getLogger(__name__)
+
+# Diagnostic checkpoint logging (v1.8.0). Pure no-op when --diagnostic is off.
+from app.diagnostics import runtime as _diag_runtime
+
+def _diag(msg: str, **fields: object) -> None:
+    """Log a diagnostic checkpoint if diagnostic mode is active."""
+    if _diag_runtime.is_diagnostic_mode():
+        logging.getLogger("pramaan.diagnostics").debug(msg, extra=fields)
 
 
 # ---------------------------------------------------------------------------
@@ -105,6 +114,9 @@ class ExportRequest:
 
     # Optional: author name embedded in generated manifests/reports (SET-003).
     author: str = ""
+
+    # Optional: mandatory case metadata (single source of truth).
+    case_details: CaseDetails | None = None
 
 
 @dataclass(frozen=True)
@@ -862,8 +874,10 @@ footer {
         The method writes the binary PDF directly and returns ``None`` to
         signal that the caller should skip the default ``write_text`` path.
         """
+        _diag("pdf.import.start")
         from folderhash.manifest import ManifestGenerator
         from app.services.report_renderer import PdfReportRenderer, ReportMetadata
+        _diag("pdf.import.ok")
 
         session = request.session
         manifest_dict = ManifestGenerator().generate_dict(
@@ -875,7 +889,9 @@ footer {
         )
 
         metadata = self._build_report_metadata(request)
+        _diag("pdf.render.start", destination=str(request.destination))
         PdfReportRenderer().render(manifest_dict, metadata, request.destination)
+        _diag("pdf.render.ok", destination=str(request.destination))
         return None
 
     # -- Strategy: DOCX ------------------------------------------------------
@@ -886,8 +902,10 @@ footer {
         The method writes the binary DOCX directly and returns ``None`` to
         signal that the caller should skip the default ``write_text`` path.
         """
+        _diag("docx.import.start")
         from folderhash.manifest import ManifestGenerator
         from app.services.report_renderer import DocxReportRenderer, ReportMetadata
+        _diag("docx.import.ok")
 
         session = request.session
         manifest_dict = ManifestGenerator().generate_dict(
@@ -899,7 +917,9 @@ footer {
         )
 
         metadata = self._build_report_metadata(request)
+        _diag("docx.render.start", destination=str(request.destination))
         DocxReportRenderer().render(manifest_dict, metadata, request.destination)
+        _diag("docx.render.ok", destination=str(request.destination))
         return None
 
     # -- Report metadata helper ----------------------------------------------

@@ -57,17 +57,37 @@ def _classify_error(exc: UpdateError) -> str:
     """Map a typed subsystem error to a stable ``error_kind`` category.
 
     Kept here (not in the UI) so presentation layers never inspect exception
-    types or parse error strings. Order matters: :class:`RateLimitError` is a
-    subclass of :class:`GitHubApiError`.
+    types or parse error strings.
+
+    Order matters: :class:`RateLimitError` is a subclass of
+    :class:`GitHubApiError`, so it must be tested first.
+
+    Network errors are further sub-classified via
+    :func:`~app.diagnostics.network.classify_url_reason` into:
+    ``"dns_failure"``, ``"cert_failure"``, ``"tls_failure"``, ``"timeout"``,
+    ``"connection_refused"``, ``"proxy_error"``, or ``"offline"``.
     """
-    if isinstance(exc, NetworkError):
-        return "offline"
     if isinstance(exc, RateLimitError):
         return "rate_limit"
     if isinstance(exc, GitHubApiError):
         return "github"
     if isinstance(exc, (InvalidReleaseError, VersionParseError)):
         return "invalid"
+    if isinstance(exc, NetworkError):
+        cause = exc.__cause__
+        if cause is not None:
+            reason = getattr(cause, "reason", cause)
+            from app.diagnostics.network import classify_url_reason  # lazy
+
+            kind = classify_url_reason(reason)
+            # Proxy heuristic: if a proxy is configured and connection failed,
+            # the proxy itself is likely the culprit.
+            import urllib.request
+
+            if urllib.request.getproxies() and kind in ("offline", "connection_refused"):
+                return "proxy_error"
+            return kind
+        return "offline"
     return "unknown"
 
 

@@ -222,42 +222,72 @@ class PdfRenderer(BaseReportRenderer):
         gray = HexColor(f"#{design.FOOTER_GRAY}")
         border = HexColor(f"#{design.BORDER}")
 
-        # -- Header: centered logo + PRAMAAN wordmark ----------------------
-        band_top = page_h - design.MARGIN_TB
-        brand_size = 30.0
-        canvas.saveState()
-        canvas.setFillColor(navy)
-        canvas.setFont("Helvetica-Bold", brand_size)
-        brand_w = canvas.stringWidth(design.BRAND_NAME, "Helvetica-Bold", brand_size)
+        # -- Header: centered logo + PRAMAAN wordmark (first page only) ----
+        if page_no == 1:
+            band_top = page_h - design.MARGIN_TB
+            brand_size = 30.0
+            canvas.saveState()
+            canvas.setFillColor(navy)
+            canvas.setFont("Helvetica-Bold", brand_size)
+            brand_w = canvas.stringWidth(design.BRAND_NAME, "Helvetica-Bold", brand_size)
 
-        logo = context.branding_logo_path
-        logo_size = 40.0
-        gap = 10.0
-        total_w = (logo_size + gap + brand_w) if logo else brand_w
-        x0 = (page_w - total_w) / 2
-        text_y = band_top - 48.0
+            logo = context.branding_logo_path
+            logo_size = 40.0
+            gap = 10.0
+            
+            text_logo = context.text_logo_path
+            final_brand_w = brand_w
+            
+            # Determine rendered dimensions from image aspect ratio if possible
+            if text_logo and Path(text_logo).exists():
+                try:
+                    from reportlab.lib.utils import ImageReader
+                    img = ImageReader(str(text_logo))
+                    img_w, img_h = img.getSize()
+                    # Increase branding until it has correct visual prominence (e.g. 1.5x font size)
+                    target_h = brand_size * 1.5
+                    final_brand_w = (img_w / img_h) * target_h
+                except Exception:
+                    pass
 
-        if logo and Path(logo).exists():
-            try:
-                canvas.drawImage(
-                    str(logo), x0, text_y - 8.0,
-                    width=logo_size, height=logo_size,
-                    preserveAspectRatio=True, mask="auto",
-                )
-                canvas.drawString(x0 + logo_size + gap, text_y, design.BRAND_NAME)
-            except Exception:
+            total_w = (logo_size + gap + final_brand_w) if logo else final_brand_w
+            x0 = (page_w - total_w) / 2
+            text_y = band_top - 48.0
+
+            if logo and Path(logo).exists():
+                try:
+                    canvas.drawImage(
+                        str(logo), x0, text_y - 8.0,
+                        width=logo_size, height=logo_size,
+                        preserveAspectRatio=True, mask="auto",
+                    )
+                    
+                    if text_logo and Path(text_logo).exists():
+                        try:
+                            canvas.drawImage(
+                                str(text_logo), x0 + logo_size + gap, text_y - 8.0,
+                                width=final_brand_w, height=brand_size * 1.5,
+                                preserveAspectRatio=True, mask="auto",
+                            )
+                        except Exception:
+                            canvas.drawString(x0 + logo_size + gap, text_y, design.BRAND_NAME)
+                    else:
+                        canvas.drawString(x0 + logo_size + gap, text_y, design.BRAND_NAME)
+                except Exception:
+                    canvas.drawCentredString(page_w / 2, text_y, design.BRAND_NAME)
+            else:
                 canvas.drawCentredString(page_w / 2, text_y, design.BRAND_NAME)
-        else:
-            canvas.drawCentredString(page_w / 2, text_y, design.BRAND_NAME)
 
-        # Hairline under the header band
-        rule_y = page_h - design.MARGIN_TB - design.HEADER_BAND + 16.0
-        canvas.setStrokeColor(border)
-        canvas.setLineWidth(0.5)
-        canvas.line(context.margins.left_pt, rule_y,
-                    page_w - context.margins.right_pt, rule_y)
+            # Hairline under the header band
+            rule_y = page_h - design.MARGIN_TB - design.HEADER_BAND + 16.0
+            canvas.setStrokeColor(border)
+            canvas.setLineWidth(0.5)
+            canvas.line(context.margins.left_pt, rule_y,
+                        page_w - context.margins.right_pt, rule_y)
+            canvas.restoreState()
 
         # -- Footer: generated timestamp (center) + page number (right) ---
+        canvas.saveState()
         canvas.setFillColor(gray)
         canvas.setFont("Helvetica", design.SIZE_FOOTER)
         canvas.drawCentredString(page_w / 2, design.FOOTER_BASELINE, footer_line)
@@ -284,22 +314,22 @@ class PdfRenderer(BaseReportRenderer):
         return {
             "h1": ParagraphStyle(
                 "H1", parent=base["Heading2"], fontName="Helvetica-Bold",
-                fontSize=design.SIZE_HEADING, leading=design.SIZE_HEADING + 4,
-                spaceBefore=10, spaceAfter=8, textColor=hx(design.NAVY),
+                fontSize=design.SIZE_HEADING, leading=design.SIZE_HEADING + 2,
+                spaceBefore=6, spaceAfter=4, textColor=hx(design.NAVY),
             ),
             "h2": ParagraphStyle(
                 "H2", parent=base["Heading3"], fontName="Helvetica-Bold",
-                fontSize=13, leading=16, spaceBefore=6, spaceAfter=5,
+                fontSize=13, leading=15, spaceBefore=4, spaceAfter=3,
                 textColor=hx(design.NAVY),
             ),
             "body": ParagraphStyle(
                 "Body", parent=base["Normal"], fontSize=design.SIZE_BODY,
-                leading=design.SIZE_BODY * 1.4, spaceAfter=6,
+                leading=design.SIZE_BODY * 1.3, spaceAfter=4,
                 textColor=hx(design.BODY),
             ),
             "body_center": ParagraphStyle(
                 "BodyC", parent=base["Normal"], fontSize=design.SIZE_BODY,
-                leading=design.SIZE_BODY * 1.4, alignment=TA_CENTER,
+                leading=design.SIZE_BODY * 1.3, alignment=TA_CENTER,
                 textColor=hx(design.BODY),
             ),
             "muted": ParagraphStyle(
@@ -317,7 +347,7 @@ class PdfRenderer(BaseReportRenderer):
             ),
             "mono": ParagraphStyle(
                 "Mono", parent=base["Normal"], fontName="Courier",
-                fontSize=design.SIZE_HASH, leading=design.SIZE_HASH + 2.0,
+                fontSize=design.SIZE_HASH, leading=design.SIZE_HASH + 1.0,
                 textColor=hx(design.INK),
             ),
             "ov_label": ParagraphStyle(
@@ -343,23 +373,23 @@ class PdfRenderer(BaseReportRenderer):
             "card_eyebrow": ParagraphStyle(
                 "CardEyebrow", parent=base["Normal"], fontName="Helvetica-Bold",
                 fontSize=design.SIZE_CARD_EYEBROW,
-                leading=design.SIZE_CARD_EYEBROW + 3,
+                leading=design.SIZE_CARD_EYEBROW + 1,
                 textColor=hx(design.NAVY_LIGHT),
             ),
             "card_filename": ParagraphStyle(
                 "CardFilename", parent=base["Normal"], fontName="Helvetica-Bold",
                 fontSize=design.SIZE_CARD_FILENAME,
-                leading=design.SIZE_CARD_FILENAME + 3,
+                leading=design.SIZE_CARD_FILENAME + 1,
                 textColor=hx(design.WHITE),
             ),
             "card_label": ParagraphStyle(
                 "CardLabel", parent=base["Normal"], fontName="Helvetica-Bold",
-                fontSize=design.SIZE_CARD_LABEL, leading=design.SIZE_CARD_LABEL + 3,
+                fontSize=design.SIZE_CARD_LABEL, leading=design.SIZE_CARD_LABEL + 1,
                 textColor=hx(design.LABEL),
             ),
             "card_value": ParagraphStyle(
                 "CardValue", parent=base["Normal"],
-                fontSize=design.SIZE_CARD_VALUE, leading=design.SIZE_CARD_VALUE + 3,
+                fontSize=design.SIZE_CARD_VALUE, leading=design.SIZE_CARD_VALUE + 1,
                 textColor=hx(design.INK),
             ),
         }
@@ -409,10 +439,10 @@ class PdfRenderer(BaseReportRenderer):
             data, style_cmds = [], [
                 ("GRID", (0, 0), (-1, -1), 0.5, hx(design.BORDER)),
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 6),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-                ("TOPPADDING", (0, 0), (-1, -1), 4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ("LEFTPADDING", (0, 0), (-1, -1), 4),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                ("TOPPADDING", (0, 0), (-1, -1), 2),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
                 ("BACKGROUND", (0, 0), (0, -1), hx(design.FILL_LABEL)),
             ]
             for i, (label, value) in enumerate(block.pairs):
@@ -442,8 +472,8 @@ class PdfRenderer(BaseReportRenderer):
                 ("GRID", (0, 0), (-1, -1), 0.5, hx(design.BORDER)),
                 ("BACKGROUND", (0, 0), (-1, -1), hx(design.FILL_KPI)),
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ("TOPPADDING", (0, 0), (-1, -1), 4),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
             ]))
             return [tbl], 0, 0
 
@@ -531,10 +561,10 @@ class PdfRenderer(BaseReportRenderer):
             ("BACKGROUND", (0, 0), (1, 0), hx(design.NAVY)),
             ("BACKGROUND", (0, 1), (0, -1), hx(design.FILL_CARD_LABEL)),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 6),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-            ("TOPPADDING", (0, 0), (-1, -1), 4),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+            ("LEFTPADDING", (0, 0), (-1, -1), 4),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+            ("TOPPADDING", (0, 0), (-1, -1), 2),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
         ]
         # zebra on value column: odd data rows F8FAFC, even white
         for i in range(1, len(data)):

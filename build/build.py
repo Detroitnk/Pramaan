@@ -117,7 +117,14 @@ def build_exe(clean: bool = True) -> None:
         print("[build] Running pre-build clean (cleaning __pycache__ and dist/)...")
         subprocess.run([sys.executable, "clean.py"], check=True, cwd=str(PROJECT_ROOT))
 
-    cmd = ["pyinstaller", str(SPEC), "--noconfirm"]
+    cmd = [
+    sys.executable,
+    "-m",
+    "PyInstaller",
+    str(SPEC),
+    "--noconfirm",
+    ]
+    
     if clean:
         cmd.append("--clean")
     print(f"[build] {' '.join(cmd)}")

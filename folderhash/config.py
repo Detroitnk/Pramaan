@@ -8,7 +8,7 @@ from __future__ import annotations
 
 #: Application identity.
 APP_NAME: str = "FolderHash"
-APP_VERSION: str = "1.1.0"
+APP_VERSION: str = "1.7.0"
 
 #: Number of bytes read per iteration while hashing (1 MiB).
 #: Files are never loaded into memory in full.

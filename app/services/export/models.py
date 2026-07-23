@@ -7,6 +7,21 @@ from dataclasses import dataclass, field
 from typing import Any
 
 @dataclass
+class CaseDetails:
+    """Mandatory case metadata collected in the Export Dialog.
+
+    Single source of truth for all case-related metadata across the export
+    pipeline (ExportDialog → ExportRequest → ReportDataMapper → ReportData →
+    PDF/DOCX renderers).
+    """
+    identifier_type: str = ""        # e.g. "FIR" or "TIP"
+    identifier_value: str = ""
+    date: str = ""
+    section: str = ""
+    police_station: str = ""
+    investigating_officer: str = ""
+
+@dataclass
 class EvidenceRecord:
     """Forensic metadata for a specific evidence item or acquisition."""
     evidence_number: str = ""
@@ -66,3 +81,6 @@ class ReportData:
     
     # Cryptographic Baseline
     manifest_dict: dict[str, Any]
+
+    # Case metadata (single source of truth; optional for non-case exports)
+    case_details: CaseDetails | None = None

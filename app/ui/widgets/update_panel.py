@@ -49,11 +49,41 @@ logger = logging.getLogger(__name__)
 _UNKNOWN = "—"  # em dash
 
 #: Friendly, traceback-free message per UpdateCheckResult.error_kind.
+#: New kinds added by the diagnostics sub-classification (v1.8.0) degrade
+#: gracefully via the ``_ERROR_MESSAGES.get(..., _ERROR_MESSAGES["unknown"])``
+#: fallback in ``_render_error``.
 _ERROR_MESSAGES: dict[str, tuple[str, str]] = {
     # kind -> (short status, detailed friendly message)
     "offline": (
         "Offline",
         "No internet connection. Please check your network and try again.",
+    ),
+    "dns_failure": (
+        "DNS error",
+        "Could not resolve the update server hostname. Check your DNS settings or try again.",
+    ),
+    "cert_failure": (
+        "Certificate error",
+        "The server's security certificate could not be verified. "
+        "Check your system date/time and network security settings.",
+    ),
+    "tls_failure": (
+        "TLS error",
+        "A secure connection could not be established. "
+        "Your network or firewall may be blocking encrypted traffic.",
+    ),
+    "timeout": (
+        "Timed out",
+        "The connection timed out. The server may be slow or unreachable right now.",
+    ),
+    "connection_refused": (
+        "Connection refused",
+        "The server actively refused the connection. A firewall or proxy may be blocking access.",
+    ),
+    "proxy_error": (
+        "Proxy error",
+        "A proxy is configured but the connection failed. "
+        "Check your proxy settings or try a direct connection.",
     ),
     "rate_limit": (
         "Rate limited",

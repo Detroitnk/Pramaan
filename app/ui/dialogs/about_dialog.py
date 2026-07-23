@@ -51,6 +51,24 @@ class AboutDialog(QDialog):
         subtitle.setProperty("role", "secondary")
         layout.addWidget(subtitle)
 
+        # Safe-mode badge (v1.8.0) — shown when --safe-mode is active
+        from app.diagnostics import runtime as _diag_runtime
+
+        if _diag_runtime.is_safe_mode():
+            safe_badge = QLabel("SAFE MODE")
+            safe_badge.setStyleSheet(
+                "QLabel {"
+                "  background-color: #f59e0b;"
+                "  color: #000000;"
+                "  font-weight: bold;"
+                "  font-size: 11px;"
+                "  padding: 2px 10px;"
+                "  border-radius: 4px;"
+                "}"
+            )
+            safe_badge.setAlignment(Qt.AlignmentFlag.AlignLeft)
+            layout.addWidget(safe_badge)
+
         form = QFormLayout()
         form.setSpacing(8)
         form.addRow(self._key("Version"), self._value(DESKTOP_VERSION))

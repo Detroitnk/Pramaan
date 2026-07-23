@@ -60,6 +60,7 @@ class RenderingContext:
     page_size: PageDimensions
     margins: MarginDefinitions
     branding_logo_path: str | None = None
+    text_logo_path: str | None = None
 
     @property
     def content_width_pt(self) -> float:

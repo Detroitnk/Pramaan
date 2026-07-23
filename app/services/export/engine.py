@@ -54,6 +54,7 @@ class ExportService:
         
         # 3. Context & Pagination Layer (Blocks -> Physical Pages)
         logo = Path(__file__).resolve().parents[3] / "assets" / "branding" / "report_logo.png"
+        text_logo = Path(__file__).resolve().parents[3] / "assets" / "branding" / "TextLogo.png"
         context = RenderingContext(
             theme=LIGHT_THEME,
             locale="en-US",
@@ -66,6 +67,7 @@ class ExportService:
                 left_pt=90, right_pt=90,
             ),
             branding_logo_path=str(logo) if logo.exists() else None,
+            text_logo_path=str(text_logo) if text_logo.exists() else None,
         )
         pages = self.pagination_engine.paginate(blocks, context)
         

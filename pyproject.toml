@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "folderhash-desktop"
-version = "1.1.0"
+version = "1.8.0"
 description = "Pramaan -- professional Windows desktop application for digital forensics file integrity."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,6 +13,7 @@ authors = [{ name = "Nishant Kumar" }]
 keywords = ["forensics", "hashing", "integrity", "desktop", "sha256"]
 dependencies = [
     "PySide6>=6.7",
+    "psutil>=5.9",
 ]
 
 [project.optional-dependencies]

@@ -36,12 +36,64 @@ if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
 
+def _parse_args() -> "argparse.Namespace":
+    """Parse CLI flags, stripping them from ``sys.argv`` for QApplication."""
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        prog="pramaan",
+        description="Pramaan — Digital Integrity Suite",
+        add_help=False,  # avoid conflict with Qt's own --help
+    )
+    parser.add_argument(
+        "--safe-mode",
+        action="store_true",
+        default=False,
+        help="Start in safe mode (skip update check, disable auto-features).",
+    )
+    parser.add_argument(
+        "--diagnostic",
+        action="store_true",
+        default=False,
+        help="Enable diagnostic checkpoint logging to diagnostics.log.",
+    )
+    parser.add_argument(
+        "--self-test",
+        action="store_true",
+        default=False,
+        help="Run headless self-diagnostics and exit (0=pass, 1=warn, 2=fail).",
+    )
+
+    args, remaining = parser.parse_known_args()
+    # Replace sys.argv so QApplication(sys.argv) never sees our flags.
+    sys.argv = [sys.argv[0]] + remaining
+    return args
+
+
 def main() -> int:
     """Construct and run the application. Returns the process exit code."""
+    args = _parse_args()
+
+    # Set global runtime flags immediately (before any app imports that
+    # might query them).
+    from app.diagnostics.runtime import set_safe_mode, set_diagnostic_mode
+
+    set_safe_mode(args.safe_mode)
+    set_diagnostic_mode(args.diagnostic)
+
+    # --self-test: headless path — never imports Qt.
+    if args.self_test:
+        from app.diagnostics.self_test import run_headless
+
+        return run_headless()
+
     from app.application import FolderHashApp
     from app.constants import EXIT_CRASH
 
-    application = FolderHashApp()
+    application = FolderHashApp(
+        safe_mode=args.safe_mode,
+        diagnostic=args.diagnostic,
+    )
     try:
         return application.run()
     except SystemExit as exc:  # allow clean sys.exit() to pass through

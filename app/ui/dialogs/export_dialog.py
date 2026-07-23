@@ -28,11 +28,12 @@ import logging
 import os
 from pathlib import Path
 
-from PySide6.QtCore import QSize, Qt, Signal, QThread
+from PySide6.QtCore import QDate, QSize, Qt, Signal, QThread
 from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
     QComboBox,
+    QDateEdit,
     QDialog,
     QFileDialog,
     QFrame,
@@ -41,6 +42,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QPushButton,
+    QRadioButton,
     QScrollArea,
     QStackedWidget,
     QVBoxLayout,
@@ -59,6 +61,7 @@ from app.services.export_service import (
     generate_export_filename,
 )
 from app.services.export.facade import ExportFacade
+from app.services.export.models import CaseDetails
 from app.ui.icons import make_icon, make_pixmap
 from app.ui.themes.light import LIGHT_THEME
 from app.services.session_cache_service import SessionCacheService
@@ -235,6 +238,9 @@ class ExportDialog(QDialog):
         self._initial_source = initial_source
         self._source_combo: QComboBox | None = None
         self._source_stack: QStackedWidget | None = None
+        # Case Details persist for the lifetime of this dialog session so the
+        # form survives reopening / multi-format export without resetting.
+        self._case_details: CaseDetails | None = None
 
         self.setWindowTitle("Advanced Export Center" if self._selector_mode == ExportDialog.SelectorMode.ADVANCED else "Export Center")
         self.setMinimumSize(620, 580)
@@ -319,18 +325,22 @@ class ExportDialog(QDialog):
         # 0.5 Summary Card (Milestone 4.2).
         body.addWidget(self._build_summary_section())
 
-        # 1. Export Source.
+        # 1. Case Details (mandatory case metadata) — placed at the very top of
+        #    the section stack, ahead of Export Source.
+        body.addWidget(self._build_case_details_section())
+
+        # 2. Export Source.
         body.addWidget(self._build_source_section(), 1)
 
-        # 2. Export Format.
+        # 3. Export Format.
         body.addWidget(self._build_format_section())
-
-        # 3. Metadata.
-        self._metadata_section_widget = self._build_metadata_section()
-        body.addWidget(self._metadata_section_widget)
 
         # 4. Destination.
         body.addWidget(self._build_destination_section())
+
+        # 5. Metadata.
+        self._metadata_section_widget = self._build_metadata_section()
+        body.addWidget(self._metadata_section_widget)
 
         # Action buttons (outside scroll area).
         actions = QHBoxLayout()
@@ -416,6 +426,188 @@ class ExportDialog(QDialog):
         algos = ", ".join(session.algorithms) if session.algorithms else "Manifest"
         files = session.total_files
         return f"{prefix}{folder_name} ({algos}) — {files:,} files"
+
+    # -- Section: Case Details (mandatory case metadata) ----------------------
+
+    def _build_case_details_section(self) -> QFrame:
+        """Build the Case Details card collecting mandatory case metadata.
+
+        Fields: FIR/TIP identifier type (chips), Identifier Number, Date
+        (calendar popup), Section, Police Station, Investigating Officer.
+
+        The card lives at the top of the section stack and gates the Export
+        button: every field must be non-empty (whitespace trimmed) and an
+        identifier type must be selected before export is permitted.  Field
+        state is bound to this dialog instance so it survives reopening the
+        dialog / exporting multiple formats within the same session.
+        """
+        card = QFrame()
+        card.setProperty("role", "card")
+        layout = QVBoxLayout(card)
+        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setSpacing(12)
+
+        header = QHBoxLayout()
+        header.setSpacing(8)
+        icon = QLabel()
+        icon.setPixmap(make_pixmap("info", tone="accent", size=16))
+        header.addWidget(icon)
+        title = QLabel("Case Details")
+        title.setProperty("role", "h3")
+        header.addWidget(title)
+        header.addStretch()
+        layout.addLayout(header)
+
+        sep = QFrame()
+        sep.setProperty("role", "separator")
+        sep.setFixedHeight(1)
+        layout.addWidget(sep)
+
+        form = QGridLayout()
+        form.setHorizontalSpacing(12)
+        form.setVerticalSpacing(10)
+        form.setContentsMargins(0, 4, 0, 0)
+        form.setColumnStretch(1, 1)
+
+        def _field_label(text: str) -> QLabel:
+            lbl = QLabel(text)
+            lbl.setProperty("role", "muted")
+            return lbl
+
+        # Row 0 — Identifier Type (FIR / TIP chip buttons).
+        # Uses the existing "algo-chip" design token (Single Source of Truth);
+        # QButtonGroup enforces exclusivity across the checkable push buttons.
+        self._case_type_group = QButtonGroup(self)
+        type_row = QHBoxLayout()
+        type_row.setSpacing(8)
+        self._case_fir_radio = QPushButton("FIR")
+        self._case_tip_radio = QPushButton("TIP")
+        for _chip in (self._case_fir_radio, self._case_tip_radio):
+            _chip.setCheckable(True)
+            _chip.setProperty("role", "algo-chip")
+            _chip.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._case_type_group.addButton(self._case_fir_radio)
+        self._case_type_group.addButton(self._case_tip_radio)
+        type_row.addWidget(self._case_fir_radio)
+        type_row.addWidget(self._case_tip_radio)
+        type_row.addStretch()
+        form.addWidget(_field_label("Type"), 0, 0)
+        form.addLayout(type_row, 0, 1)
+
+        # Row 1 — Identifier Number (single line edit for both FIR / TIP).
+        self._case_identifier_edit = QLineEdit()
+        self._case_identifier_edit.setMinimumHeight(34)
+        self._case_identifier_edit.setPlaceholderText("Identifier number")
+        form.addWidget(_field_label("Identifier Number"), 1, 0)
+        form.addWidget(self._case_identifier_edit, 1, 1)
+
+        # Row 2 — Date (QDateEdit with calendar popup).
+        self._case_date_edit = QDateEdit()
+        self._case_date_edit.setMinimumHeight(34)
+        self._case_date_edit.setCalendarPopup(True)
+        self._case_date_edit.setDisplayFormat("dd MMMM yyyy")
+        self._case_date_edit.setDate(QDate.currentDate())
+        form.addWidget(_field_label("Date"), 2, 0)
+        form.addWidget(self._case_date_edit, 2, 1)
+
+        # Row 3 — Section.
+        self._case_section_edit = QLineEdit()
+        self._case_section_edit.setMinimumHeight(34)
+        self._case_section_edit.setPlaceholderText("Section")
+        form.addWidget(_field_label("Section"), 3, 0)
+        form.addWidget(self._case_section_edit, 3, 1)
+
+        # Row 4 — Police Station.
+        self._case_station_edit = QLineEdit()
+        self._case_station_edit.setMinimumHeight(34)
+        self._case_station_edit.setPlaceholderText("Police station")
+        form.addWidget(_field_label("Police Station"), 4, 0)
+        form.addWidget(self._case_station_edit, 4, 1)
+
+        # Row 5 — Investigating Officer.
+        self._case_officer_edit = QLineEdit()
+        self._case_officer_edit.setMinimumHeight(34)
+        self._case_officer_edit.setPlaceholderText("Investigating officer name")
+        form.addWidget(_field_label("Investigating Officer"), 5, 0)
+        form.addWidget(self._case_officer_edit, 5, 1)
+
+        layout.addLayout(form)
+
+        # Restore any previously entered values (session persistence across
+        # dialog reopen / multi-format export).
+        self._restore_case_details()
+
+        # Real-time validation — refresh the export button as the user edits.
+        self._case_fir_radio.toggled.connect(self._on_case_details_changed)
+        self._case_tip_radio.toggled.connect(self._on_case_details_changed)
+        self._case_identifier_edit.textChanged.connect(self._on_case_details_changed)
+        self._case_date_edit.dateChanged.connect(self._on_case_details_changed)
+        self._case_section_edit.textChanged.connect(self._on_case_details_changed)
+        self._case_station_edit.textChanged.connect(self._on_case_details_changed)
+        self._case_officer_edit.textChanged.connect(self._on_case_details_changed)
+
+        return card
+
+    def _restore_case_details(self) -> None:
+        """Repopulate the Case Details widgets from the persisted object."""
+        stored = getattr(self, "_case_details", None)
+        if stored is None:
+            # Default selection: FIR (a type must always be chosen).
+            self._case_fir_radio.setChecked(True)
+            return
+
+        if stored.identifier_type == "TIP":
+            self._case_tip_radio.setChecked(True)
+        else:
+            self._case_fir_radio.setChecked(True)
+        self._case_identifier_edit.setText(stored.identifier_value)
+        self._case_section_edit.setText(stored.section)
+        self._case_station_edit.setText(stored.police_station)
+        self._case_officer_edit.setText(stored.investigating_officer)
+        if stored.date:
+            parsed = QDate.fromString(stored.date, "dd-MM-yyyy")
+            if parsed.isValid():
+                self._case_date_edit.setDate(parsed)
+
+    def _selected_identifier_type(self) -> str | None:
+        """Return the selected identifier type ("FIR"/"TIP") or None."""
+        if getattr(self, "_case_fir_radio", None) and self._case_fir_radio.isChecked():
+            return "FIR"
+        if getattr(self, "_case_tip_radio", None) and self._case_tip_radio.isChecked():
+            return "TIP"
+        return None
+
+    def _case_details_valid(self) -> bool:
+        """True only when every mandatory Case Details field is valid."""
+        if not hasattr(self, "_case_identifier_edit"):
+            return False
+        if self._selected_identifier_type() is None:
+            return False
+        for edit in (
+            self._case_identifier_edit,
+            self._case_section_edit,
+            self._case_station_edit,
+            self._case_officer_edit,
+        ):
+            if not edit.text().strip():
+                return False
+        return True
+
+    def _build_case_details(self) -> CaseDetails:
+        """Construct the single-source-of-truth CaseDetails object."""
+        return CaseDetails(
+            identifier_type=self._selected_identifier_type() or "",
+            identifier_value=self._case_identifier_edit.text().strip(),
+            date=self._case_date_edit.date().toString("dd-MM-yyyy"),
+            section=self._case_section_edit.text().strip(),
+            police_station=self._case_station_edit.text().strip(),
+            investigating_officer=self._case_officer_edit.text().strip(),
+        )
+
+    def _on_case_details_changed(self, *args) -> None:
+        """Persist the current Case Details and refresh export readiness."""
+        self._case_details = self._build_case_details()
+        self._update_export_button()
 
     # -- Section: Source (v1.1.0 M4.1 UX) ------------------------------------
 
@@ -961,7 +1153,8 @@ class ExportDialog(QDialog):
         has_path = bool(path_text) and Path(path_text).parent.is_dir() if path_text else False
         has_format = len(self._selected_formats()) > 0
         has_source = self._selected_source() is not None
-        self._export_btn.setEnabled(has_path and has_format and has_source)
+        has_case_details = self._case_details_valid()
+        self._export_btn.setEnabled(has_path and has_format and has_source and has_case_details)
 
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
@@ -1061,6 +1254,10 @@ class ExportDialog(QDialog):
         chosen_path = Path(self._path_edit.text().strip())
         requests = []
 
+        # Single source of truth for case metadata — built once and shared
+        # unchanged across every per-format ExportRequest.
+        case_details = self._build_case_details()
+
         for fmt in formats:
             # Honour the user's chosen path literally for a single format.
             # For the (multi-format) case, keep the chosen location/stem and
@@ -1088,6 +1285,7 @@ class ExportDialog(QDialog):
                 selected_results=results_for_export if source in (ExportSource.SELECTED_FILES, ExportSource.FILTERED_RESULTS) else [],
                 selected_group=group,
                 author=self._manifest_author,
+                case_details=case_details,
             )
             requests.append(request)
 
