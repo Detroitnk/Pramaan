@@ -45,6 +45,7 @@ def configure_diagnostic_logging(log_dir: Path) -> None:
 
     handler = RotatingFileHandler(
         filename=str(log_dir / "diagnostics.log"),
+        mode="w",
         maxBytes=_MAX_BYTES,
         backupCount=_BACKUP_COUNT,
         encoding="utf-8",

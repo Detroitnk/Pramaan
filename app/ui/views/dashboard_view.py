@@ -66,20 +66,7 @@ class _Card(QFrame):
     def add(self, widget: QWidget) -> None:
         self._layout.addWidget(widget)
 
-    def add_kv(self, key: str, value: str) -> QLabel:
-        row = QHBoxLayout()
-        row.setSpacing(12)
-        k = QLabel(key)
-        k.setProperty("role", "muted")
-        v = QLabel(value)
-        v.setAlignment(Qt.AlignmentFlag.AlignRight)
-        row.addWidget(k)
-        row.addStretch(1)
-        row.addWidget(v)
-        container = QWidget()
-        container.setLayout(row)
-        self._layout.addWidget(container)
-        return v
+
 
 
 class DashboardView(QWidget):
@@ -256,10 +243,6 @@ class DashboardView(QWidget):
         return card
 
     # -- Live updates ---------------------------------------------------------
-    def update_selected_algorithm(self, algorithm: str) -> None:
-        """Deprecated: Algorithm selection is no longer displayed on the Dashboard."""
-        pass
-
     def update_last_scan(self, session: ScanSession) -> None:
         """Populate statistics from a completed scan (real values only)."""
         summary = session.summary

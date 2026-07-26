@@ -264,7 +264,6 @@ def _create_preview_table(model: QAbstractTableModel, checkable: bool = False) -
     table.setShowGrid(False)
 
     header_view = table.horizontalHeader()
-    header_view.setStretchLastSection(True)
     
     if checkable:
         header_view.setSectionResizeMode(1, QHeaderView.ResizeMode.Interactive)

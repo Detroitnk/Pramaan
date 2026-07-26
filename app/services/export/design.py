@@ -44,17 +44,17 @@ SIZE_BRAND = 48.0                 # PRAMAAN header wordmark in DOCX
 
 # --- Page geometry (US Letter, points) -------------------------------------
 PAGE_W = 612.0
-PAGE_H = 792.0
+
 MARGIN_LR = 90.0                  # 1.25 in
 MARGIN_TB = 72.0                  # 1.00 in
 HEADER_BAND = 104.0               # header wordmark zone reserved at page top
 FOOTER_BASELINE = 38.0            # footer text baseline from page bottom
-CONTENT_W = PAGE_W - 2 * MARGIN_LR    # 432 pt
+
 
 # Column widths (points; reference DXA / 20)
 OVERVIEW_LABEL_W = 110.0          # 2200 DXA
 CARD_LABEL_W = 90.0               # 1800 DXA
-LOGO_SIZE = 67.5                  # 0.9375 in square
+
 
 # --- Fixed copy (reference verbatim) ---------------------------------------
 BRAND_NAME = "PRAMAAN"

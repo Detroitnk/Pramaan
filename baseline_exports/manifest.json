@@ -1,0 +1,812 @@
+{
+  "manifest_version": 1,
+  "tool": "FolderHash",
+  "tool_version": "1.7.0",
+  "generated_at": "2026-07-24T13:05:52.787885+00:00",
+  "root": "C:\\Users\\gurja\\Desktop\\ZIP\\folderhash-desktop\\tests",
+  "algorithms": [
+    "SHA256"
+  ],
+  "files": [
+    {
+      "path": "__init__.py",
+      "size": 38,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "bbe2661c826e352fb6b0306f28a70b08cdf7ec94133ff93d54dce28985c9b418"
+      }
+    },
+    {
+      "path": "__pycache__/__init__.cpython-311.pyc",
+      "size": 216,
+      "modified": "2026-07-24T12:46:25.905297+00:00",
+      "hashes": {
+        "SHA256": "1b8b38d05f9c9ee56422a8ec861dc5fdab04fcccd11522d43249b6f487bf1cf2"
+      }
+    },
+    {
+      "path": "__pycache__/conftest.cpython-311-pytest-9.1.1.pyc",
+      "size": 2843,
+      "modified": "2026-07-24T12:46:25.911169+00:00",
+      "hashes": {
+        "SHA256": "ed30d2411c3b297ad4015fabac863f4860df848fabdc61cc468e70b8be60e7d0"
+      }
+    },
+    {
+      "path": "benchmarks/__init__.py",
+      "size": 45,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "30c74e3a616b8c4b012f14a6f72ee0cc5f93f688f2a3df14461c3f07229ea0cb"
+      }
+    },
+    {
+      "path": "benchmarks/benchmark_m6_baseline.py",
+      "size": 2806,
+      "modified": "2026-07-17T13:09:52+00:00",
+      "hashes": {
+        "SHA256": "7a9238f336a00fde5e86b00f57b4945390a49aebccc761ebad8edbd866c97ec2"
+      }
+    },
+    {
+      "path": "conftest.py",
+      "size": 1420,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "27d4dbf54366885da4f57e8ab48e68ff3bb4da1ef5f352bfdafa874c9a565eb8"
+      }
+    },
+    {
+      "path": "integration/__init__.py",
+      "size": 46,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "60f948214c1bd3f686536d2db1c2ec155e893c64a071e055df8be209ea8f529f"
+      }
+    },
+    {
+      "path": "integration/__pycache__/__init__.cpython-311.pyc",
+      "size": 236,
+      "modified": "2026-07-24T12:46:26.270243+00:00",
+      "hashes": {
+        "SHA256": "572c42cc5f630f133780433d7514243a7cbd5782dedc3d7e399c703455f4b9a1"
+      }
+    },
+    {
+      "path": "integration/__pycache__/test_cancellation.cpython-311-pytest-9.1.1.pyc",
+      "size": 16343,
+      "modified": "2026-07-24T12:46:26.288243+00:00",
+      "hashes": {
+        "SHA256": "108e1a80b687d07259dae4da8b85037ed5e34e6a1a3a9e3e98aa5224f32cbea5"
+      }
+    },
+    {
+      "path": "integration/__pycache__/test_cli_engine.cpython-311-pytest-9.1.1.pyc",
+      "size": 26524,
+      "modified": "2026-07-24T12:46:26.660827+00:00",
+      "hashes": {
+        "SHA256": "f46409d96962496a3a0edcbb1ca03d94b3565ff955fa05d23ac6fe31553dcc3c"
+      }
+    },
+    {
+      "path": "integration/__pycache__/test_duplicate_analysis.cpython-311-pytest-9.1.1.pyc",
+      "size": 21191,
+      "modified": "2026-07-24T12:46:26.686188+00:00",
+      "hashes": {
+        "SHA256": "4ec914d2d675c3a40b69b61c70027f87ee7162e589d082328bed9f0010d4baf8"
+      }
+    },
+    {
+      "path": "integration/__pycache__/test_filesystem_edge_cases.cpython-311-pytest-9.1.1.pyc",
+      "size": 25509,
+      "modified": "2026-07-24T12:46:26.706677+00:00",
+      "hashes": {
+        "SHA256": "7dad7460d167bcb9456b78bdd4dd6afe5888e9cb2fecf2cf853ad28644d977c1"
+      }
+    },
+    {
+      "path": "integration/__pycache__/test_scan_pipeline.cpython-311-pytest-9.1.1.pyc",
+      "size": 20933,
+      "modified": "2026-07-24T12:46:26.725328+00:00",
+      "hashes": {
+        "SHA256": "6558dff0ce5fd88d9cd3caef0d7aaa333d1a19369bc6775b6ad914d94f88a740"
+      }
+    },
+    {
+      "path": "integration/test_cancellation.py",
+      "size": 3741,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "fcdf7ed57fe7102217365e68ada5e4349951f04b77b96a46e984568bf3984abc"
+      }
+    },
+    {
+      "path": "integration/test_cli_engine.py",
+      "size": 4707,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "32848a24a91f6b22f06c39260a58d2aa9ef12d9952093e4a58aac87f0c73d504"
+      }
+    },
+    {
+      "path": "integration/test_duplicate_analysis.py",
+      "size": 6111,
+      "modified": "2026-07-13T08:33:58+00:00",
+      "hashes": {
+        "SHA256": "0ecacb395ed299faaf7cd48e265c032713012023fed4c9e16ea29d8cb219e930"
+      }
+    },
+    {
+      "path": "integration/test_filesystem_edge_cases.py",
+      "size": 5087,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "9ab148e91e39c01af851dc38158281ea2900684135b9dbdf87e9a59b3f8181d9"
+      }
+    },
+    {
+      "path": "integration/test_scan_pipeline.py",
+      "size": 3519,
+      "modified": "2026-07-19T19:17:44+00:00",
+      "hashes": {
+        "SHA256": "9a04b6bc1c440e74db10afee0c32638c0e21a22ae05198eb4ecf2fc53dde4d93"
+      }
+    },
+    {
+      "path": "migrations/__pycache__/test_audit.cpython-311-pytest-9.1.1.pyc",
+      "size": 22229,
+      "modified": "2026-07-24T12:46:26.744224+00:00",
+      "hashes": {
+        "SHA256": "075a461ab1ff527428650bb4046c93fad33ee10e19fad313a62dfce525d2a8ea"
+      }
+    },
+    {
+      "path": "migrations/__pycache__/test_failure_injection.cpython-311-pytest-9.1.1.pyc",
+      "size": 7802,
+      "modified": "2026-07-24T12:46:26.821947+00:00",
+      "hashes": {
+        "SHA256": "5c496fed704b111de4540183fd74d245cac2d67b35f048fbb1edbcb85a37a6b2"
+      }
+    },
+    {
+      "path": "migrations/__pycache__/test_manager.cpython-311-pytest-9.1.1.pyc",
+      "size": 10859,
+      "modified": "2026-07-24T12:46:26.848793+00:00",
+      "hashes": {
+        "SHA256": "f72e62639bc8fd43948d19e503e9e08e27644117a6f3425d194b5d4ab7123c4a"
+      }
+    },
+    {
+      "path": "migrations/__pycache__/test_metadata.cpython-311-pytest-9.1.1.pyc",
+      "size": 12652,
+      "modified": "2026-07-24T12:46:26.870088+00:00",
+      "hashes": {
+        "SHA256": "2a2fe78e347f06543c083f8eca0db5058aa05c861c301684de8fb86072a979a4"
+      }
+    },
+    {
+      "path": "migrations/__pycache__/test_registry.cpython-311-pytest-9.1.1.pyc",
+      "size": 6083,
+      "modified": "2026-07-24T12:46:26.887823+00:00",
+      "hashes": {
+        "SHA256": "50acbff21b0b75738fa0274878287cdf6fc60a5156176af637a9e0efc021db10"
+      }
+    },
+    {
+      "path": "migrations/benchmark.py",
+      "size": 2997,
+      "modified": "2026-07-20T06:13:32+00:00",
+      "hashes": {
+        "SHA256": "7725fd0c3683bd1f633e1a3ca49690876a1b6804a8dd7dbc9bab000b983d2206"
+      }
+    },
+    {
+      "path": "migrations/test_audit.py",
+      "size": 7218,
+      "modified": "2026-07-20T06:18:50+00:00",
+      "hashes": {
+        "SHA256": "1dd4344e8e289cee5b75f6f7f2a682a1fc1ac6da882890fc4d9f46dc160a0d85"
+      }
+    },
+    {
+      "path": "migrations/test_failure_injection.py",
+      "size": 2683,
+      "modified": "2026-07-20T06:11:16+00:00",
+      "hashes": {
+        "SHA256": "ee95c1d472dd3baf5e07f5d043154a31a2ba091f9884a5603dbfc0c0e4bb8ff5"
+      }
+    },
+    {
+      "path": "migrations/test_manager.py",
+      "size": 3154,
+      "modified": "2026-07-20T06:15:22+00:00",
+      "hashes": {
+        "SHA256": "5c145b58e96ec2ec7c1e8d6fb693cfa807bb7b1519a956911509896879d89541"
+      }
+    },
+    {
+      "path": "migrations/test_metadata.py",
+      "size": 3469,
+      "modified": "2026-07-20T05:58:14+00:00",
+      "hashes": {
+        "SHA256": "33013ef1af1369e163b214c019be64a1bc61063ef6c1189a9d68a0f6b0826539"
+      }
+    },
+    {
+      "path": "migrations/test_registry.py",
+      "size": 1813,
+      "modified": "2026-07-20T06:13:48+00:00",
+      "hashes": {
+        "SHA256": "ca14666f2555ec42a2e253777124afb659a45619a2041a8707d35b7eea2d076a"
+      }
+    },
+    {
+      "path": "platform/__init__.py",
+      "size": 43,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "fec60a786b9eb1ca91c3ed3c992353bdb1e7cd22ce4c0e25d290fe518f052b78"
+      }
+    },
+    {
+      "path": "platform/__pycache__/__init__.cpython-311.pyc",
+      "size": 230,
+      "modified": "2026-07-24T12:46:26.899931+00:00",
+      "hashes": {
+        "SHA256": "ce87bea32e5c31cfe0aa2510251c55d561e61927e358bc4b21735e14376a8391"
+      }
+    },
+    {
+      "path": "platform/__pycache__/test_windows.cpython-311-pytest-9.1.1.pyc",
+      "size": 4097,
+      "modified": "2026-07-24T12:46:26.904729+00:00",
+      "hashes": {
+        "SHA256": "eb0ebb6cdbac3ca42e954322364e7f3249789f7b94c00fd77bab5d32c666a8ac"
+      }
+    },
+    {
+      "path": "platform/test_windows.py",
+      "size": 1675,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "05864aefdd0f5322d16230e30bb9ed0f6741264cbedf0feb5961b2fd29caeaae"
+      }
+    },
+    {
+      "path": "security/__init__.py",
+      "size": 43,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "a7ee723fe373aef7d02f70b4e81fb045a01a2e58538d96712c270234a910bef3"
+      }
+    },
+    {
+      "path": "security/__pycache__/__init__.cpython-311.pyc",
+      "size": 230,
+      "modified": "2026-07-24T12:46:26.927479+00:00",
+      "hashes": {
+        "SHA256": "10d1935d9574a2f3b7a4ebfae756d06a281ca53bceb2f8182f3d53f2b42a4a87"
+      }
+    },
+    {
+      "path": "security/__pycache__/test_path_validation.cpython-311-pytest-9.1.1.pyc",
+      "size": 14471,
+      "modified": "2026-07-24T12:46:26.982619+00:00",
+      "hashes": {
+        "SHA256": "4ad84226cb56e4df42028a9b96a7dcb598ce44bb53b3bbb5d10f0b4c45e44716"
+      }
+    },
+    {
+      "path": "security/test_path_validation.py",
+      "size": 3351,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "8341cb1fed08f4aa95d1ba71c90a5ad25338f33748a29f46abb45bd3577e2138"
+      }
+    },
+    {
+      "path": "stress/__init__.py",
+      "size": 41,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "e454196a2b87a2b901c6acdbc39b2491e5329e2f560b532e059de976269a8566"
+      }
+    },
+    {
+      "path": "ui/__init__.py",
+      "size": 37,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "292465f31d5ab17df0fcdabca0c825f3b618a88d60c35488228bb0ccefebb0cc"
+      }
+    },
+    {
+      "path": "ui/__pycache__/__init__.cpython-311.pyc",
+      "size": 218,
+      "modified": "2026-07-24T12:46:26.994664+00:00",
+      "hashes": {
+        "SHA256": "1548c271fa0f34d1b5d813b83f470812bcec5c19c756ecee8386ffd25f8c3226"
+      }
+    },
+    {
+      "path": "ui/__pycache__/test_ui_smoke.cpython-311-pytest-9.1.1.pyc",
+      "size": 5829,
+      "modified": "2026-07-24T12:46:27.007655+00:00",
+      "hashes": {
+        "SHA256": "9583f7973310a53b6ca0f9f697ad447671d8e6226e3fc6557e0bf058650f712a"
+      }
+    },
+    {
+      "path": "ui/test_ui_smoke.py",
+      "size": 1454,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "b63bae110c7144d9e2178a5fce4f7e198ed25ea64d678337038a2dfd955755b1"
+      }
+    },
+    {
+      "path": "unit/__init__.py",
+      "size": 39,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "a1089f292a66c6c171dd7d593ca6b5c6ec689c6ae5c3d71fee0ebea9345cc708"
+      }
+    },
+    {
+      "path": "unit/__pycache__/__init__.cpython-311.pyc",
+      "size": 222,
+      "modified": "2026-07-24T12:46:27.194300+00:00",
+      "hashes": {
+        "SHA256": "ef15260313d326e8d7ca423264c1bcf5406b6e54c422a8ce45a8a0f02ebf9c99"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_acquisition.cpython-311-pytest-9.1.1.pyc",
+      "size": 64545,
+      "modified": "2026-07-24T12:46:27.241745+00:00",
+      "hashes": {
+        "SHA256": "405dadc6d5615a0bda0c4c3a35994ed94a613f869421f42b7af1a0be8fc4056b"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_acquisition_orchestrator.cpython-311-pytest-9.1.1.pyc",
+      "size": 47574,
+      "modified": "2026-07-24T12:46:27.420218+00:00",
+      "hashes": {
+        "SHA256": "176692761e914a0aa77efe889bfbf4546472ad83ef5f73d10e52db02d3e34a31"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_acquisition_reporting.cpython-311-pytest-9.1.1.pyc",
+      "size": 38297,
+      "modified": "2026-07-24T12:46:27.491866+00:00",
+      "hashes": {
+        "SHA256": "cebd8223a040116469b41ba4d9a9f9c305cf08573121c0dedb256cfd569eab7a"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_app_state.cpython-311-pytest-9.1.1.pyc",
+      "size": 16123,
+      "modified": "2026-07-24T12:46:27.543867+00:00",
+      "hashes": {
+        "SHA256": "b74dba3696cb30ed30763f56b5ff2df0292f7533d4bd9ec898bdc182ed405d15"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_config.cpython-311-pytest-9.1.1.pyc",
+      "size": 14816,
+      "modified": "2026-07-24T12:46:27.563811+00:00",
+      "hashes": {
+        "SHA256": "7aa57fe98176567d51eed5563c9217bab80ba4d804c00b83638916149cf4bfa9"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_constants.cpython-311-pytest-9.1.1.pyc",
+      "size": 30873,
+      "modified": "2026-07-24T12:46:27.613433+00:00",
+      "hashes": {
+        "SHA256": "885e3658ceb0a133504a635ff0b65113a53e06e7b3c9868a33e8991a29c8ecf2"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_duplicates.cpython-311-pytest-9.1.1.pyc",
+      "size": 34958,
+      "modified": "2026-07-24T12:46:27.644773+00:00",
+      "hashes": {
+        "SHA256": "b584e8dc4ebd92da04e9af2fa950835f957d589c3ecd296212d5489c519a7b03"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_event_bus.cpython-311-pytest-9.1.1.pyc",
+      "size": 5653,
+      "modified": "2026-07-24T12:46:27.687080+00:00",
+      "hashes": {
+        "SHA256": "567b6f6db42e044ec7236dd9b2412524f72c6cc488cd09e761026fd14f94e4f6"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_export_engine_v2_hardening.cpython-311-pytest-9.1.1.pyc",
+      "size": 81134,
+      "modified": "2026-07-24T12:46:27.793457+00:00",
+      "hashes": {
+        "SHA256": "3a70f53e3896c14dcfdc44a70980053725780963f5c81eeaf7046f91a6a3764a"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_export_history.cpython-311-pytest-9.1.1.pyc",
+      "size": 18126,
+      "modified": "2026-07-24T12:46:28.727609+00:00",
+      "hashes": {
+        "SHA256": "73f3261c253cb0e8a4d6efea9488db8bab29a99be0b4578104b8cac9c5a25068"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_export_service.cpython-311-pytest-9.1.1.pyc",
+      "size": 58315,
+      "modified": "2026-07-24T12:46:28.780135+00:00",
+      "hashes": {
+        "SHA256": "a5a05b5dc2ca6da48308dd2e6e335dd3794706455255f48ff02234fe50d67d5b"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_export_sprint2.cpython-311-pytest-9.1.1.pyc",
+      "size": 28958,
+      "modified": "2026-07-24T12:46:28.820416+00:00",
+      "hashes": {
+        "SHA256": "7aa06363027edd89eb2f9ae0471b468f6ae1ac4a32c6abe10aee78a029a73589"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_forensic_status_preservation.cpython-311-pytest-9.1.1.pyc",
+      "size": 25540,
+      "modified": "2026-07-24T12:46:29.970995+00:00",
+      "hashes": {
+        "SHA256": "b9ba17a6d827de464e7d91307c96faab7b779e24d9242252a520c5a8da507c9e"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_formatters.cpython-311-pytest-9.1.1.pyc",
+      "size": 16472,
+      "modified": "2026-07-24T12:46:30.148703+00:00",
+      "hashes": {
+        "SHA256": "087362ee4b0f1407ea00674e31b476bfa52f3c15902bd8a2ae85337fbd88f152"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_history.cpython-311-pytest-9.1.1.pyc",
+      "size": 12982,
+      "modified": "2026-07-24T12:46:30.205725+00:00",
+      "hashes": {
+        "SHA256": "045f05fbf8277c5478828f17b3cd87f9abeb7e46d5b8736fb5618450340d0aed"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_history_service_limit.cpython-311-pytest-9.1.1.pyc",
+      "size": 9048,
+      "modified": "2026-07-24T12:46:30.221972+00:00",
+      "hashes": {
+        "SHA256": "476916e3309e14ec864c61bcb9b0bda77bc24759812e48153b308cb8b889681e"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_logging.cpython-311-pytest-9.1.1.pyc",
+      "size": 15502,
+      "modified": "2026-07-24T12:46:30.362335+00:00",
+      "hashes": {
+        "SHA256": "3e97d4c71f4b2cfa4751dd2aa161807e0e2a7cf8db3be5d3bdd0cec7a592bba4"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_manifest_completeness.cpython-311-pytest-9.1.1.pyc",
+      "size": 17634,
+      "modified": "2026-07-24T12:46:30.620414+00:00",
+      "hashes": {
+        "SHA256": "912f5e4efa516f32c9f945e5c8f241a2b372cef38e9fdf2530f01a19f1950872"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_manifest_layer.cpython-311-pytest-9.1.1.pyc",
+      "size": 10203,
+      "modified": "2026-07-24T12:46:30.642462+00:00",
+      "hashes": {
+        "SHA256": "bd0331d04f0858893dc591dc84915cfffa8ba6908ca0ed0f647fa98c99d211f2"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_models.cpython-311-pytest-9.1.1.pyc",
+      "size": 8674,
+      "modified": "2026-07-24T12:46:30.661026+00:00",
+      "hashes": {
+        "SHA256": "5e1c494e9eb1d0ec20dc13c2d1059e5befdf7e2ac041e673f5c9acc16f90e965"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_paths.cpython-311-pytest-9.1.1.pyc",
+      "size": 23734,
+      "modified": "2026-07-24T12:46:30.705145+00:00",
+      "hashes": {
+        "SHA256": "d57de15773e907a5512532f4727768e093e2f060d23f4cd54fea3a3cd016fc42"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_reader_engine_parity.cpython-311-pytest-9.1.1.pyc",
+      "size": 27982,
+      "modified": "2026-07-24T12:46:30.752489+00:00",
+      "hashes": {
+        "SHA256": "495aec157c49ce7094c7d39f6049cd8a2022c9fcfb9b10916b52f47d86187916"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_scan_service.cpython-311-pytest-9.1.1.pyc",
+      "size": 20788,
+      "modified": "2026-07-24T12:46:30.795856+00:00",
+      "hashes": {
+        "SHA256": "95e16aae13bd2389310c3fc896f6ef7ea3ead8eb2578ab4578983efb01c9bfa8"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_session_cache.cpython-311-pytest-9.1.1.pyc",
+      "size": 28507,
+      "modified": "2026-07-24T12:46:30.908635+00:00",
+      "hashes": {
+        "SHA256": "77fe4ccb6d9e2669e8825a7c2573138238ddf8bc6a41b34aad2dbabc210f86cc"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_themes.cpython-311-pytest-9.1.1.pyc",
+      "size": 31636,
+      "modified": "2026-07-24T12:46:30.945403+00:00",
+      "hashes": {
+        "SHA256": "b25ff555796cb332bfea1658a33847d0634c65536addff2ed3f649c5ee34d912"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_time_utils.cpython-311-pytest-9.1.1.pyc",
+      "size": 17582,
+      "modified": "2026-07-24T12:46:30.972333+00:00",
+      "hashes": {
+        "SHA256": "1e7d02fe5e815177befee860c2be2f769f72f1480a7b126884a7a4e9c5fae12a"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_validators.cpython-311-pytest-9.1.1.pyc",
+      "size": 12458,
+      "modified": "2026-07-24T12:46:31.015335+00:00",
+      "hashes": {
+        "SHA256": "0627fe9b89d46a96f555d377f1110a6e367058c92ef5266e55a6f480e47b3a8e"
+      }
+    },
+    {
+      "path": "unit/__pycache__/test_verification_models.cpython-311-pytest-9.1.1.pyc",
+      "size": 25496,
+      "modified": "2026-07-24T12:46:31.055715+00:00",
+      "hashes": {
+        "SHA256": "ce1a9f0642159c48545acaebf5686e3c60368496dc2d090b7b3d1ca2a83d12f8"
+      }
+    },
+    {
+      "path": "unit/test_acquisition.py",
+      "size": 9821,
+      "modified": "2026-07-20T09:37:06+00:00",
+      "hashes": {
+        "SHA256": "cd99623eb1450ddc18a5a4ea2132cd6fe43288195166f135470ea4d21e0ad770"
+      }
+    },
+    {
+      "path": "unit/test_acquisition_orchestrator.py",
+      "size": 9895,
+      "modified": "2026-07-20T09:38:50+00:00",
+      "hashes": {
+        "SHA256": "076c138e7d53d2702df8c03e8d72c622387670bb1a5206ad5f8fec762ad92b52"
+      }
+    },
+    {
+      "path": "unit/test_acquisition_reporting.py",
+      "size": 7641,
+      "modified": "2026-07-20T11:48:34+00:00",
+      "hashes": {
+        "SHA256": "410cf7e98fe86bd7325760a16d95ce1350d1cf454bb2e2cac983b9c31e47c37a"
+      }
+    },
+    {
+      "path": "unit/test_app_state.py",
+      "size": 1712,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "d6ad956c599d9e4e8c5655345d5c04ae8f7fdca2866bdba2c786a8487bdbeded"
+      }
+    },
+    {
+      "path": "unit/test_config.py",
+      "size": 1936,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "5445a12e5c6fa29b205e1199080238763213b22c84c3d1667a43d04fe46575bb"
+      }
+    },
+    {
+      "path": "unit/test_constants.py",
+      "size": 2858,
+      "modified": "2026-07-21T19:15:08+00:00",
+      "hashes": {
+        "SHA256": "20af1e729ae0648f29ff09dc2a7c1b296eeee2378677ab535074232cff62371a"
+      }
+    },
+    {
+      "path": "unit/test_duplicates.py",
+      "size": 7299,
+      "modified": "2026-07-19T20:26:06+00:00",
+      "hashes": {
+        "SHA256": "cb6d62eba06e0e11770e9cced9c06b45b7ee47fbfe028b9806d98bae61b80b56"
+      }
+    },
+    {
+      "path": "unit/test_event_bus.py",
+      "size": 1058,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "1bfb2df2aebd9c9e4eac85f35e1457d6315c5e63db6cd844d91e828c5ea22064"
+      }
+    },
+    {
+      "path": "unit/test_export_engine_v2_hardening.py",
+      "size": 17717,
+      "modified": "2026-07-19T14:24:40+00:00",
+      "hashes": {
+        "SHA256": "a893a018dc9c36f6a2ee4c92edb1525b6c357b040b18d269f7f0709d92f5c9e0"
+      }
+    },
+    {
+      "path": "unit/test_export_history.py",
+      "size": 3333,
+      "modified": "2026-07-14T14:34:18+00:00",
+      "hashes": {
+        "SHA256": "8d0e5d34727f59054d004cfe51d8bda66525598ece551d009c79d39663c0e1e3"
+      }
+    },
+    {
+      "path": "unit/test_export_service.py",
+      "size": 15959,
+      "modified": "2026-07-18T06:14:28+00:00",
+      "hashes": {
+        "SHA256": "1ead0946451f798c30f33aa3ce30a68362dbc61eeac469cf555c6dffb7798ad2"
+      }
+    },
+    {
+      "path": "unit/test_export_sprint2.py",
+      "size": 6111,
+      "modified": "2026-07-15T21:22:12+00:00",
+      "hashes": {
+        "SHA256": "9e57b946ccb66d975075f61ef40277a8cafb7bc9eb67562460891c1ffec92eff"
+      }
+    },
+    {
+      "path": "unit/test_forensic_status_preservation.py",
+      "size": 6536,
+      "modified": "2026-07-20T11:16:06+00:00",
+      "hashes": {
+        "SHA256": "dfcb422ce0932b46bf7dd20a9c05e36e1da8d6cdde9f7119dabdcedafa4aa193"
+      }
+    },
+    {
+      "path": "unit/test_formatters.py",
+      "size": 1765,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "091b4538deed38846d4571e6144c3b84f814de6eafb9294061c9080325ed6420"
+      }
+    },
+    {
+      "path": "unit/test_history.py",
+      "size": 1772,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "b052d1a5c43f37771604a7f616a16027b0f1a9f94acad3abc1559fe3b8f7686e"
+      }
+    },
+    {
+      "path": "unit/test_history_service_limit.py",
+      "size": 1516,
+      "modified": "2026-07-19T17:54:38+00:00",
+      "hashes": {
+        "SHA256": "89708e2ed34427f4560a59e3c761b28e436a6743fadd6374887f1cf117b1e3e6"
+      }
+    },
+    {
+      "path": "unit/test_logging.py",
+      "size": 3886,
+      "modified": "2026-07-20T17:35:48+00:00",
+      "hashes": {
+        "SHA256": "16774738a102451cd288ec0725f33313392a5ff8019fc25a08557189a9f29dc4"
+      }
+    },
+    {
+      "path": "unit/test_manifest_completeness.py",
+      "size": 6419,
+      "modified": "2026-07-20T10:50:56+00:00",
+      "hashes": {
+        "SHA256": "db4d3b1713b33268338c27c859789fbe2a4a2e1046dade3134ef6fe8f7167f25"
+      }
+    },
+    {
+      "path": "unit/test_manifest_layer.py",
+      "size": 3077,
+      "modified": "2026-07-15T18:17:24+00:00",
+      "hashes": {
+        "SHA256": "7e1f92be9edaef9ac2aada00967e0379751895aa71e7c466b376b090fc3bee34"
+      }
+    },
+    {
+      "path": "unit/test_models.py",
+      "size": 1171,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "4cf50ee20b6d89422338e0cc62fcef2df06161245265a713a0e9903472fa433f"
+      }
+    },
+    {
+      "path": "unit/test_paths.py",
+      "size": 2841,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "4f99c052c0cbf66c066b61b391a3223d9c9e8f2cb3d162127a7595003e475b12"
+      }
+    },
+    {
+      "path": "unit/test_reader_engine_parity.py",
+      "size": 5600,
+      "modified": "2026-07-20T10:14:40+00:00",
+      "hashes": {
+        "SHA256": "e0ea267aec748adf4710c44c5d7695207729a617e93da08fd72d5e5ac4e8fd6e"
+      }
+    },
+    {
+      "path": "unit/test_scan_service.py",
+      "size": 3309,
+      "modified": "2026-07-19T17:41:44+00:00",
+      "hashes": {
+        "SHA256": "e31c3c3d0ba2c8d8797233ccb542f14d7fbe49159aafe4c50b2243e782cc1e31"
+      }
+    },
+    {
+      "path": "unit/test_session_cache.py",
+      "size": 4289,
+      "modified": "2026-07-19T19:17:20+00:00",
+      "hashes": {
+        "SHA256": "ae02091cfd2bbabe07caaf3dff864097f247a659413b2d0622971cda82e8a8f9"
+      }
+    },
+    {
+      "path": "unit/test_themes.py",
+      "size": 3917,
+      "modified": "2026-07-21T10:38:34+00:00",
+      "hashes": {
+        "SHA256": "5478a92fab4cb86590579d93cd82f027d71ec05f483e889bcd405cf75ad06f78"
+      }
+    },
+    {
+      "path": "unit/test_time_utils.py",
+      "size": 1854,
+      "modified": "2026-07-19T20:54:50+00:00",
+      "hashes": {
+        "SHA256": "aadf68e9d750a00e626fd15faf076108bc017cfe3f607b82ff9822ec4d3bca30"
+      }
+    },
+    {
+      "path": "unit/test_validators.py",
+      "size": 1698,
+      "modified": "2026-07-13T08:16:24+00:00",
+      "hashes": {
+        "SHA256": "76b80103838c50234f61d7d5d94e666a317e0c46504a96ab136ca50ded39bf43"
+      }
+    },
+    {
+      "path": "unit/test_verification_models.py",
+      "size": 2473,
+      "modified": "2026-07-15T18:15:30+00:00",
+      "hashes": {
+        "SHA256": "7837c99360a1c5bc2cf8801ac3af992b72ca004fce5b162bd38683b56b426920"
+      }
+    }
+  ]
+}

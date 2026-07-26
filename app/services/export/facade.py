@@ -17,6 +17,14 @@ from folderhash.manifest import ManifestGenerator
 
 logger = logging.getLogger(__name__)
 
+try:
+    from app.diagnostics.instrumentation import instrument_diagnostic
+except ImportError:
+    def instrument_diagnostic(*args, **kwargs):
+        def decorator(func):
+            return func
+        return decorator
+
 class ExportFacade:
     """Routes export requests to either the Legacy or V2 engine."""
 
@@ -32,6 +40,7 @@ class ExportFacade:
         """
         return os.getenv("PRAMAAN_USE_V2_ENGINE", "1") == "1"
 
+    @instrument_diagnostic("EXPORT", "facade_routing", measure_cpu=True)
     def export(self, request: ExportRequest) -> ExportResult:
         """Perform an export synchronously, routing to the active engine.
         

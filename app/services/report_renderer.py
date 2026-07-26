@@ -28,6 +28,16 @@ from typing import Any
 
 logger = logging.getLogger(__name__)
 
+try:
+    from app.diagnostics.instrumentation import instrument_diagnostic, set_state
+except ImportError:
+    def instrument_diagnostic(*args, **kwargs):
+        def decorator(func):
+            return func
+        return decorator
+    def set_state(state):
+        pass
+
 
 def _display_ts(iso_str: str) -> str:
     """Format an ISO timestamp per the app Display Policy for report bodies.
@@ -80,6 +90,7 @@ class PdfReportRenderer:
     making it extractable by ``ManifestExtractor.extract_from_pdf()``.
     """
 
+    @instrument_diagnostic("EXPORT", "render_pdf", measure_cpu=True)
     def render(
         self,
         manifest_dict: dict[str, Any],
@@ -309,6 +320,7 @@ class DocxReportRenderer:
     #: The part name inside the DOCX ZIP where the manifest is stored.
     MANIFEST_PART_NAME = "/folderhash/manifest.json"
 
+    @instrument_diagnostic("EXPORT", "render_docx", measure_cpu=True)
     def render(
         self,
         manifest_dict: dict[str, Any],

@@ -21,6 +21,16 @@ from app.utils.formatters import format_size, format_duration
 from app.ui.fluent_icons import DialogIcons, make_fluent_icon, make_fluent_pixmap
 
 
+try:
+    from app.diagnostics.instrumentation import instrument_diagnostic, set_state
+except ImportError:
+    def instrument_diagnostic(*args, **kwargs):
+        def decorator(func):
+            return func
+        return decorator
+    def set_state(state):
+        pass
+
 # ---------------------------------------------------------------------------
 # Local helper widgets — designed for future extraction if needed
 # ---------------------------------------------------------------------------
@@ -275,8 +285,17 @@ class CompletionHub(QFrame):
         layout.addLayout(footer)
 
     # --------------------------------------------------------- Data binding
+
+    @instrument_diagnostic("UI", "completion_hub_init")
     def set_summary(self, summary: CompletionSummary) -> None:
         """Populate all fields from the completed scan summary."""
+        try:
+            from app.diagnostics.instrumentation import set_session_id, set_state
+            if getattr(summary, "session_id", None):
+                set_session_id(summary.session_id)
+            set_state("Completion Hub")
+        except ImportError:
+            pass
         self._summary = summary
 
         from app.utils.formatters import shorten_path

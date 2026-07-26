@@ -50,6 +50,16 @@ from PySide6.QtWidgets import (
 )
 
 from folderhash.utils import format_duration, format_size
+
+try:
+    from app.diagnostics.instrumentation import CheckpointTracker, QtEventTracker
+except ImportError:
+    class CheckpointTracker:
+        def __init__(self, n): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+    class QtEventTracker(CheckpointTracker):
+        pass
 from app.models.duplicates import DuplicateAnalysis, DuplicateGroup
 from app.models.scan_session import ScanSession
 from app.services.export_service import (
@@ -129,23 +139,6 @@ _FORMAT_INFO: dict[ExportFormat, dict[str, str]] = {
 }
 
 
-def _resolve_theme_colors():
-    """Resolve current theme colors for inline QSS.
-
-    Uses the ThemeManager if available (app running), or falls back to
-    LIGHT_THEME tokens for headless / test scenarios.
-    """
-    try:
-        from app.ui.themes.theme_manager import ThemeManager
-        # Import the global theme manager if it exists.
-        import app.ui.themes as _themes_mod
-        mgr = getattr(_themes_mod, "_manager", None)
-        if mgr is not None:
-            return mgr.theme.colors
-    except Exception:  # noqa: BLE001
-        pass
-    return LIGHT_THEME.colors
-
 
 class ExportWorker(QThread):
     finished_exports = Signal(list)
@@ -156,16 +149,39 @@ class ExportWorker(QThread):
         self.requests = requests
         
     def run(self):
-        results = []
-        for req in self.requests:
-            try:
-                res = self.service.export(req)
-                results.append(res)
-            except Exception as e:
-                from app.services.export_service import ExportResult
-                err_res = ExportResult(success=False, request=req, path=req.destination, message=f"Unexpected error: {str(e)}")
-                results.append(err_res)
-        self.finished_exports.emit(results)
+        try:
+            from app.diagnostics.instrumentation import DiagnosticTracker, log_event, set_state, set_session_id
+            set_state("Exporting")
+            if self.requests and getattr(self.requests[0].session, "session_id", None):
+                set_session_id(self.requests[0].session.session_id)
+        except ImportError:
+            DiagnosticTracker = None
+            log_event = None
+
+        def _do_export():
+            results = []
+            for req in self.requests:
+                if log_event:
+                    log_event("EXPORT", "export_format_start", sub_stage=req.format.value)
+                try:
+                    res = self.service.export(req)
+                    results.append(res)
+                except Exception as e:
+                    from app.services.export_service import ExportResult
+                    err_res = ExportResult(success=False, request=req, path=req.destination, message=f"Unexpected error: {str(e)}")
+                    results.append(err_res)
+                    if log_event:
+                        log_event("EXPORT", "export_format_error", sub_stage=req.format.value, error=str(e))
+                else:
+                    if log_event:
+                        log_event("EXPORT", "export_format_success", sub_stage=req.format.value)
+            self.finished_exports.emit(results)
+
+        if DiagnosticTracker:
+            with DiagnosticTracker("EXPORT", "export_batch"):
+                _do_export()
+        else:
+            _do_export()
 
 
 class ExportDialog(QDialog):
@@ -211,6 +227,10 @@ class ExportDialog(QDialog):
         self._history = history_service
         # SET-003: naming pattern / author come from settings and flow into the
         # filename generator and export request respectively.
+        
+        self._init_tracker = CheckpointTracker("ExportDialog_constructor")
+        self._init_tracker.__enter__()
+        
         self._naming_pattern = naming_pattern
         self._manifest_author = manifest_author
         self._service = ExportFacade()
@@ -251,21 +271,24 @@ class ExportDialog(QDialog):
             | Qt.WindowType.WindowTitleHint
         )
 
-        self._build_ui()
+        with CheckpointTracker("Widget_creation"):
+            self._build_ui()
 
         # ---- Deferred signal connections (BUG-001 fix) ----
         # Connect signals AFTER all sections are built so no handler can
         # access a widget that hasn't been created yet.
         # Connect signals AFTER all sections are built
-        self._source_combo.currentIndexChanged.connect(self._on_source_changed)
-        self._path_edit.textChanged.connect(self._on_destination_changed)
-        if self._session_cache:
-            self._scan_combo.currentIndexChanged.connect(self._on_scan_selection_changed)
+        with CheckpointTracker("Signal_connections"):
+            self._source_combo.currentIndexChanged.connect(self._on_source_changed)
+            self._path_edit.textChanged.connect(self._on_destination_changed)
+            if self._session_cache:
+                self._scan_combo.currentIndexChanged.connect(self._on_scan_selection_changed)
 
-        self._update_summary_card()
-        self._update_export_button()
-        self._on_source_changed()
-        self._on_format_changed()
+        with CheckpointTracker("Synchronous_init"):
+            self._update_summary_card()
+            self._update_export_button()
+            self._on_source_changed()
+            self._on_format_changed()
 
         # Explicit accessibility tab order
         if self._selector_mode == ExportDialog.SelectorMode.STANDARD:
@@ -284,6 +307,8 @@ class ExportDialog(QDialog):
         QWidget.setTabOrder(self._path_edit, self._browse_btn)
         QWidget.setTabOrder(self._browse_btn, self._cancel_btn)
         QWidget.setTabOrder(self._cancel_btn, self._export_btn)
+        
+        self._init_tracker.__exit__(None, None, None)
 
     # -- UI construction ------------------------------------------------------
 
@@ -641,28 +666,29 @@ class ExportDialog(QDialog):
         # Stacked widget for contextual panels
         self._source_stack = QStackedWidget()
         
-        # Entire Scan panel
-        self._entire_scan_panel = EntireScanPanel(self._export_session)
-        self._source_stack.addWidget(self._entire_scan_panel)
-        
-        # Duplicate Analysis panel
-        self._duplicate_analysis_panel = DuplicateAnalysisPanel(self._export_session)
-        self._source_stack.addWidget(self._duplicate_analysis_panel)
-        
-        # Selected files panel
-        self._sel_files_panel = SelectedFilesPanel(self._export_session)
-        self._sel_files_panel.selection_changed.connect(self._update_summary_card)
-        self._source_stack.addWidget(self._sel_files_panel)
-        
-        # Filter panel
-        self._filter_panel = FilterPanel(self._export_session)
-        self._filter_panel.filter_changed.connect(self._update_summary_card)
-        self._source_stack.addWidget(self._filter_panel)
-        
-        # Duplicate group panel
-        self._group_panel = DuplicateGroupPanel(self._export_session)
-        self._group_panel.group_selected.connect(self._update_summary_card)
-        self._source_stack.addWidget(self._group_panel)
+        with CheckpointTracker("Layout_creation_and_Tables"):
+            # Entire Scan panel
+            self._entire_scan_panel = EntireScanPanel(self._export_session)
+            self._source_stack.addWidget(self._entire_scan_panel)
+            
+            # Duplicate Analysis panel
+            self._duplicate_analysis_panel = DuplicateAnalysisPanel(self._export_session)
+            self._source_stack.addWidget(self._duplicate_analysis_panel)
+            
+            # Selected files panel
+            self._sel_files_panel = SelectedFilesPanel(self._export_session)
+            self._sel_files_panel.selection_changed.connect(self._update_summary_card)
+            self._source_stack.addWidget(self._sel_files_panel)
+            
+            # Filter panel
+            self._filter_panel = FilterPanel(self._export_session)
+            self._filter_panel.filter_changed.connect(self._update_summary_card)
+            self._source_stack.addWidget(self._filter_panel)
+            
+            # Duplicate group panel
+            self._group_panel = DuplicateGroupPanel(self._export_session)
+            self._group_panel.group_selected.connect(self._update_summary_card)
+            self._source_stack.addWidget(self._group_panel)
         
         layout.addWidget(self._source_stack)
         self._source_stack.hide()
@@ -1157,11 +1183,32 @@ class ExportDialog(QDialog):
         self._export_btn.setEnabled(has_path and has_format and has_source and has_case_details)
 
     def resizeEvent(self, event) -> None:
-        super().resizeEvent(event)
-        from app.ui.dialogs.export_panels import ResponsiveTableView
-        if hasattr(self, "_source_stack") and self._source_stack and self._source_stack.currentWidget():
-            for table in self._source_stack.currentWidget().findChildren(ResponsiveTableView):
-                table.adjust_height()
+        with QtEventTracker("ExportDialog_resizeEvent"):
+            super().resizeEvent(event)
+            from app.ui.dialogs.export_panels import ResponsiveTableView
+            if hasattr(self, "_source_stack") and self._source_stack and self._source_stack.currentWidget():
+                for table in self._source_stack.currentWidget().findChildren(ResponsiveTableView):
+                    table.adjust_height()
+
+    def showEvent(self, event) -> None:
+        with QtEventTracker("ExportDialog_showEvent"):
+            super().showEvent(event)
+
+    def paintEvent(self, event) -> None:
+        with QtEventTracker("ExportDialog_paintEvent"):
+            super().paintEvent(event)
+
+    def event(self, event) -> bool:
+        with QtEventTracker(f"ExportDialog_event_{event.type().name}"):
+            return super().event(event)
+
+    def eventFilter(self, obj, event) -> bool:
+        with QtEventTracker(f"ExportDialog_eventFilter_{event.type().name}"):
+            return super().eventFilter(obj, event)
+
+    def timerEvent(self, event) -> None:
+        with QtEventTracker("ExportDialog_timerEvent"):
+            super().timerEvent(event)
 
     def closeEvent(self, event) -> None:
         if hasattr(self, "_worker") and self._worker and self._worker.isRunning():
@@ -1291,14 +1338,15 @@ class ExportDialog(QDialog):
 
         self._set_exporting_state(True)
         
-        if hasattr(self, "_worker") and self._worker:
-            if self._worker.isRunning():
-                return
-            self._worker.deleteLater()
-            
-        self._worker = ExportWorker(self._service, requests, self)
-        self._worker.finished_exports.connect(self._on_export_finished)
-        self._worker.start()
+        with CheckpointTracker("Export_Worker_launch"):
+            if hasattr(self, "_worker") and self._worker:
+                if self._worker.isRunning():
+                    return
+                self._worker.deleteLater()
+                
+            self._worker = ExportWorker(self._service, requests, self)
+            self._worker.finished_exports.connect(self._on_export_finished)
+            self._worker.start()
 
     @property
     def export_folder(self) -> str:

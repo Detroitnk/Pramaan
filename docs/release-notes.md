@@ -2,6 +2,18 @@
 
 ---
 
+## v1.8.1 — Layout Stability Hotfix
+
+**Release date:** July 2026
+**Desktop version:** 1.8.1
+**CLI engine version:** 1.7.0
+
+### 🐞 Bug Fixes
+
+- **Export Center Freeze**: Fixed a UI freeze (infinite layout oscillation) occurring when exactly 2 files and 2 hash algorithms were selected. Resolved a dual-stretch integer math conflict in `ResponsiveTableView`.
+
+---
+
 ## v1.8.0 — Support & Diagnostics Platform
 
 **Release date:** July 2026

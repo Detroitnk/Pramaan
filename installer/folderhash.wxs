@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FolderHash Desktop -- WiX MSI script (Version 1.8.0).
+<!-- FolderHash Desktop -- WiX MSI script (Version 1.8.1).
      Harvest dist\FolderHash with heat.exe, then build with candle + light.
      See .ai-docs/WINDOWS_PACKAGING.md. -->
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
   <Product Id="*"
            Name="Pramaan"
            Language="1033"
-           Version="1.8.0.0"
+           Version="1.8.1.0"
            Manufacturer="Nishant Kumar"
            UpgradeCode="F0LDE8A5-DE5C-40D0-9E17-000000000001">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" />

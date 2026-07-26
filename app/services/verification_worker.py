@@ -66,6 +66,21 @@ class VerificationWorker(AbstractWorker):
         self.session.error = message
 
     def _run_impl(self) -> None:
+        try:
+            from app.diagnostics.instrumentation import DiagnosticTracker, set_session_id, set_state, log_event
+            set_session_id(self.session.session_id)
+            set_state("Verifying")
+        except ImportError:
+            DiagnosticTracker = None
+            log_event = None
+
+        if DiagnosticTracker:
+            with DiagnosticTracker("VERIFY", "verify_execution", measure_cpu=True):
+                self._do_run_impl(log_event)
+        else:
+            self._do_run_impl(None)
+
+    def _do_run_impl(self, log_event) -> None:
         stats = self.session.statistics
         root_path = Path(self.session.target_directory)
         algorithms = self._verifier._resolve_algorithms(self.manifest.algorithms)
@@ -157,6 +172,8 @@ class VerificationWorker(AbstractWorker):
                 "errors": stats.errors,
             },
         )
+        if log_event:
+            log_event("VERIFY", "verify_complete", verified=stats.verified_files, errors=stats.errors)
 
     def _record_result(self, result: FileVerifyResult, stats: VerificationStatistics) -> None:
         """Add a result to the session and update statistics."""
