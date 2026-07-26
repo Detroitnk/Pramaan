@@ -95,7 +95,6 @@ class ExportView(QWidget):
 
         # -- Page header -------------------------------------------------------
         header = QVBoxLayout()
-        # Defer exception: Spacing 4 has no semantic token
         header.setSpacing(4)
         title = QLabel("Export")
         title.setProperty("role", "h1")
@@ -112,13 +111,11 @@ class ExportView(QWidget):
         hero.setProperty("role", "card")
         hero_layout = QVBoxLayout(hero)
         hero_layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
-        # Defer exception: Spacing 14 has no semantic token
         hero_layout.setSpacing(14)
 
         hero_header = QHBoxLayout()
         hero_header.setSpacing(t.spacing.field_gap)
         hero_icon = QLabel()
-        # Defer exception: Size 24 has no semantic token yet
         hero_icon.setPixmap(make_pixmap("download", tone="accent", size=24))
         hero_header.addWidget(hero_icon)
         hero_title = QLabel("Export Center")
@@ -152,7 +149,6 @@ class ExportView(QWidget):
         root.addWidget(formats_label)
 
         formats_row = QHBoxLayout()
-        # Defer exception: Spacing 12 has no semantic token
         formats_row.setSpacing(12)
 
         format_data = [
@@ -199,13 +195,11 @@ class ExportView(QWidget):
             fmt_card.setAccessibleDescription(desc)
             
             fmt_layout = QVBoxLayout(fmt_card)
-            # Defer exception: Margins 20, 16 have no semantic token
             fmt_layout.setContentsMargins(20, 16, 20, 16)
             fmt_layout.setSpacing(t.spacing.field_gap)
 
             # Recommend badge for PDF
             header_layout = QHBoxLayout()
-            # Defer exception: Spacing 8 has no semantic token
             header_layout.setSpacing(8)
             name = QLabel(fmt_name)
             name.setProperty("role", "h3")
@@ -232,13 +226,10 @@ class ExportView(QWidget):
         self._recent_card = QFrame()
         self._recent_card.setProperty("role", "card")
         recent_layout = QVBoxLayout(self._recent_card)
-        # Defer exception: Margins 20, 16 have no semantic token
         recent_layout.setContentsMargins(20, 16, 20, 16)
-        # Defer exception: Spacing 8 has no semantic token
         recent_layout.setSpacing(8)
 
         recent_header = QHBoxLayout()
-        # Defer exception: Spacing 8 has no semantic token
         recent_header.setSpacing(8)
         recent_icon = QLabel()
         recent_icon.setPixmap(make_pixmap("clock", tone="accent", size=t.sizing.icon_md))
@@ -255,7 +246,6 @@ class ExportView(QWidget):
         recent_layout.addWidget(sep)
 
         self._recent_list_layout = QVBoxLayout()
-        # Defer exception: Spacing 4 has no semantic token
         self._recent_list_layout.setSpacing(4)
         recent_layout.addLayout(self._recent_list_layout)
 
@@ -369,7 +359,6 @@ class ExportView(QWidget):
 
             # Name & Location
             name_layout = QVBoxLayout()
-            # Defer exception: Spacing 2 has no semantic token
             name_layout.setSpacing(2)
             name_label = ElidedLabel(entry["file_name"])
             name_label.setProperty("role", "mono")
@@ -389,7 +378,6 @@ class ExportView(QWidget):
                 time_str = "Unknown"
                 
             dt_layout = QVBoxLayout()
-            # Defer exception: Spacing 2 has no semantic token
             dt_layout.setSpacing(2)
             date_label = QLabel(date_str)
             date_label.setProperty("role", "muted")
@@ -407,7 +395,6 @@ class ExportView(QWidget):
 
             # Actions
             actions_layout = QHBoxLayout()
-            # Defer exception: Spacing 4 has no semantic token
             actions_layout.setSpacing(4)
             
             fm = self.fontMetrics()

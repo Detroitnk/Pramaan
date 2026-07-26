@@ -73,7 +73,6 @@ class _DropZone(QFrame):
 
         # Header.
         header = QHBoxLayout()
-        # Defer exception: Spacing 8 has no semantic token
         header.setSpacing(8)
         icon_label = QLabel()
         icon_label.setPixmap(make_pixmap("folder-open", tone="accent", size=t.sizing.icon_ml))
@@ -86,7 +85,6 @@ class _DropZone(QFrame):
 
         # Input row.
         input_row = QHBoxLayout()
-        # Defer exception: Spacing 8 has no semantic token
         input_row.setSpacing(8)
 
         self.path_edit = QLineEdit()
@@ -180,7 +178,6 @@ class ScanView(QWidget):
         header = QHBoxLayout()
         header.setSpacing(t.spacing.section_gap)
         title_col = QVBoxLayout()
-        # Defer exception: Spacing 4 has no semantic token
         title_col.setSpacing(4)
         title = QLabel("Folder Hash Scan")
         title.setProperty("role", "h1")
@@ -205,7 +202,6 @@ class ScanView(QWidget):
 
         # Action buttons.
         actions = QHBoxLayout()
-        # Defer exception: Spacing 12 has no semantic token
         actions.setSpacing(12)
         self._start_btn = QPushButton("  Start Scan")
         self._start_btn.setProperty("variant", "primary")

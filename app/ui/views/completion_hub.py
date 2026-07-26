@@ -61,9 +61,7 @@ class _ActionButton(QPushButton):
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
         layout = QHBoxLayout(self)
-        # Defer exception: Margins 16, 12 have no semantic token
         layout.setContentsMargins(16, 12, 16, 12)
-        # Defer exception: Spacing 12 has no semantic token
         layout.setSpacing(12)
 
         # Icon
@@ -76,7 +74,6 @@ class _ActionButton(QPushButton):
 
         # Text column
         text_col = QVBoxLayout()
-        # Defer exception: Spacing 1 has no semantic token
         text_col.setSpacing(1)
         text_col.setContentsMargins(0, 0, 0, 0)
 
@@ -122,7 +119,6 @@ class CompletionHub(QFrame):
     def _build_ui(self) -> None:
         t = current_theme()
         layout = QVBoxLayout(self)
-        # Defer exception: Margins 24, 24 have no semantic token
         layout.setContentsMargins(24, 24, 24, 24)
         layout.setSpacing(t.spacing.section_spacing)
 
@@ -139,7 +135,6 @@ class CompletionHub(QFrame):
         title_row.addWidget(self._header_icon, 0, Qt.AlignmentFlag.AlignVCenter)
 
         title_text = QVBoxLayout()
-        # Defer exception: Spacing 2 has no semantic token
         title_text.setSpacing(2)
 
         self._title_label = QLabel("Scan Completed")
@@ -166,9 +161,7 @@ class CompletionHub(QFrame):
         self._folder_frame.setFixedHeight(76)
 
         folder_lay = QHBoxLayout(self._folder_frame)
-        # Defer exception: Margins 16, 14 have no semantic token
         folder_lay.setContentsMargins(16, 14, 16, 14)
-        # Defer exception: Spacing 12 has no semantic token
         folder_lay.setSpacing(12)
 
         folder_icon = QLabel()
@@ -177,7 +170,6 @@ class CompletionHub(QFrame):
         folder_lay.addWidget(folder_icon, 0, Qt.AlignmentFlag.AlignVCenter)
 
         folder_text = QVBoxLayout()
-        # Defer exception: Spacing 2 has no semantic token
         folder_text.setSpacing(2)
 
         self._path_label = QLabel()
@@ -224,9 +216,7 @@ class CompletionHub(QFrame):
         self._warning_frame = QFrame()
         self._warning_frame.setProperty("role", "card")
         warn_lay = QHBoxLayout(self._warning_frame)
-        # Defer exception: Margins 16, 12 have no semantic token
         warn_lay.setContentsMargins(16, 12, 16, 12)
-        # Defer exception: Spacing 12 has no semantic token
         warn_lay.setSpacing(12)
 
         warn_icon = QLabel()
@@ -235,7 +225,6 @@ class CompletionHub(QFrame):
         warn_lay.addWidget(warn_icon, 0, Qt.AlignmentFlag.AlignTop)
 
         warn_text = QVBoxLayout()
-        # Defer exception: Spacing 2 has no semantic token
         warn_text.setSpacing(2)
         self._warning_title = QLabel("Evidence Acquisition Warning")
         self._warning_title.setProperty("role", "h3")
@@ -276,7 +265,6 @@ class CompletionHub(QFrame):
 
         # -- Footer -------------------------------------------------------
         footer = QHBoxLayout()
-        # Defer exception: Spacing 8 has no semantic token
         footer.setSpacing(8)
 
         sid_label = QLabel("Session ID:")

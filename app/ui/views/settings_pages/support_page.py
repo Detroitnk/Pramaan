@@ -77,6 +77,8 @@ class _StatusCard(QWidget):
 
     def __init__(self, label: str, parent=None):
         super().__init__(parent)
+        from app.ui.themes.theme_manager import current_theme
+        t = current_theme()
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 8, 12, 8)
         layout.setSpacing(2)
@@ -110,6 +112,8 @@ class _ResultRow(QWidget):
 
     def __init__(self, name: str, status: str, detail: str, elapsed_ms: float, parent=None):
         super().__init__(parent)
+        from app.ui.themes.theme_manager import current_theme
+        t = current_theme()
         layout = QHBoxLayout(self)
         layout.setContentsMargins(8, 2, 8, 2)
         layout.setSpacing(8)
@@ -158,6 +162,8 @@ class SupportPage(BaseSettingsPage):
     # -- UI construction ----------------------------------------------------
 
     def _build_ui(self) -> None:
+        from app.ui.themes.theme_manager import current_theme
+        t = current_theme()
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QScrollArea.Shape.NoFrame)
@@ -167,7 +173,7 @@ class SupportPage(BaseSettingsPage):
         container.setProperty("role", "transparent")
         main = QVBoxLayout(container)
         main.setContentsMargins(0, 0, 16, 0)
-        main.setSpacing(24)
+        main.setSpacing(t.spacing.section_spacing)
 
         # 1. System Health Dashboard
         main.addWidget(self._build_health_section())
@@ -196,6 +202,15 @@ class SupportPage(BaseSettingsPage):
         page_layout = QVBoxLayout(self)
         page_layout.setContentsMargins(0, 0, 0, 0)
         page_layout.addWidget(scroll)
+
+    def _add_section(self, main_layout: QVBoxLayout, title: str, 
+                     description: str, widgets: list[QWidget]) -> QVBoxLayout:
+        # Create a unified visual card for each section
+        card = QGroupBox(title)
+        card.setProperty("role", "card")
+        cards_layout = QVBoxLayout(card)
+        cards_layout.setSpacing(8)
+        return cards_layout
 
     # -- Section 1: Health Dashboard ----------------------------------------
 

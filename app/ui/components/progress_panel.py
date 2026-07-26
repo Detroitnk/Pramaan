@@ -45,6 +45,9 @@ class ProgressPanel(QFrame):
         super().__init__(parent)
         self.setProperty("role", "card")
         self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
+        
+        from app.ui.themes.theme_manager import current_theme
+        t = current_theme()
 
         outer = QVBoxLayout(self)
         outer.setContentsMargins(20, 18, 20, 18)
@@ -52,7 +55,7 @@ class ProgressPanel(QFrame):
 
         # Header row: title + percentage + control buttons.
         header = QHBoxLayout()
-        header.setSpacing(12)
+        header.setSpacing(t.spacing.field_gap)
         title = QLabel("Scanning")
         title.setProperty("role", "h3")
         header.addWidget(title)
@@ -99,9 +102,11 @@ class ProgressPanel(QFrame):
         outer.addLayout(metrics_row)
 
     def _tool(self, icon_name: str, tooltip: str, enabled: bool) -> QToolButton:
+        from app.ui.themes.theme_manager import current_theme
+        t = current_theme()
         btn = QToolButton()
         btn.setIcon(make_icon(icon_name))
-        btn.setIconSize(QSize(16, 16))
+        btn.setIconSize(QSize(t.sizing.icon_sm, t.sizing.icon_sm))
         btn.setEnabled(enabled)
         btn.setToolTip(tooltip)
         return btn

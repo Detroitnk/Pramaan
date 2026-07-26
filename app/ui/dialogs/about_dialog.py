@@ -60,7 +60,6 @@ class AboutDialog(QDialog):
         if _diag_runtime.is_safe_mode():
             safe_badge = QLabel("SAFE MODE")
             safe_badge.setProperty("role", "chip")
-            # Defer exception: #000000 kept literal for contrast; #f59e0b migrated to status_warning
             safe_badge.setStyleSheet(
                 f"QLabel {{ background-color: {t.colors.status_warning}; color: #000000; }}"
             )

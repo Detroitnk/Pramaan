@@ -61,7 +61,6 @@ class _FolderDropZone(QFrame):
 
         # Header.
         header = QHBoxLayout()
-        # Defer exception: Spacing 8 has no semantic layout token.
         header.setSpacing(8)
         icon_label = QLabel()
         icon_label.setPixmap(make_pixmap("folder-open", tone="accent", size=t.sizing.icon_ml))
@@ -74,7 +73,6 @@ class _FolderDropZone(QFrame):
 
         # Input row.
         input_row = QHBoxLayout()
-        # Defer exception: Spacing 8 has no semantic layout token.
         input_row.setSpacing(8)
 
         self.path_edit = QLineEdit()
@@ -127,7 +125,6 @@ class _FileDropZone(QFrame):
 
         # Header.
         header = QHBoxLayout()
-        # Defer exception: Spacing 8 has no semantic layout token.
         header.setSpacing(8)
         icon_label = QLabel()
         icon_label.setPixmap(make_pixmap("file-document", tone="accent", size=t.sizing.icon_ml))
@@ -140,7 +137,6 @@ class _FileDropZone(QFrame):
 
         # Input row.
         input_row = QHBoxLayout()
-        # Defer exception: Spacing 8 has no semantic layout token.
         input_row.setSpacing(8)
 
         self.path_edit = QLineEdit()
@@ -215,7 +211,6 @@ class VerifyView(QWidget):
         header = QHBoxLayout()
         header.setSpacing(t.spacing.section_gap)
         title_col = QVBoxLayout()
-        # Defer exception: Spacing 4 has no semantic layout token.
         title_col.setSpacing(4)
         title = QLabel("Verify Folder Integrity")
         title.setProperty("role", "h1")
@@ -259,7 +254,6 @@ class VerifyView(QWidget):
 
         # Action buttons.
         actions = QHBoxLayout()
-        # Defer exception: Spacing 12 has no semantic layout token.
         actions.setSpacing(12)
         self._start_btn = QPushButton("  Verify Folder")
         self._start_btn.setProperty("variant", "primary")

@@ -67,9 +67,11 @@ class DuplicatesView(QFrame):
         self._groups_model = DuplicateGroupsModel()
         self._files_model = DuplicateFilesModel()
 
+        from app.ui.themes.theme_manager import current_theme
+        t = current_theme()
         root = QVBoxLayout(self)
-        root.setContentsMargins(28, 28, 28, 28)
-        root.setSpacing(12)
+        root.setContentsMargins(t.spacing.dialog_margin, t.spacing.dialog_margin, t.spacing.dialog_margin, t.spacing.dialog_margin)
+        root.setSpacing(t.spacing.field_gap)
 
         # Header with search.
         header = QVBoxLayout()
@@ -162,7 +164,7 @@ class DuplicatesView(QFrame):
         self._empty_container = QWidget()
         empty_layout = QVBoxLayout(self._empty_container)
         empty_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        empty_layout.setSpacing(16)
+        empty_layout.setSpacing(t.spacing.section_gap)
         
         empty_icon = QLabel()
         empty_icon.setPixmap(make_pixmap("copy", tone="muted", size=48))
