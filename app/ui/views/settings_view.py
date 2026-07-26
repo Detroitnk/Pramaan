@@ -94,9 +94,11 @@ class SettingsView(QWidget):
             self._update_actions()
 
     def _build_ui(self) -> None:
+        from app.ui.themes.theme_manager import current_theme
+        t = current_theme()
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(28, 28, 28, 28)
-        layout.setSpacing(16)
+        layout.setContentsMargins(t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin)
+        layout.setSpacing(t.spacing.section_gap)
 
         # Header
         header_layout = QHBoxLayout()
@@ -108,7 +110,7 @@ class SettingsView(QWidget):
 
         # Body: sidebar + content
         body_layout = QHBoxLayout()
-        body_layout.setSpacing(16)
+        body_layout.setSpacing(t.spacing.section_gap)
 
         self._sidebar = QListWidget()
         self._sidebar.setProperty("role", "sidebar")

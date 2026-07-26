@@ -33,6 +33,8 @@ class GeneralPage(BaseSettingsPage):
         self._history_service = history_service
 
     def _build_ui(self) -> None:
+        from app.ui.themes.theme_manager import current_theme
+        t = current_theme()
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QScrollArea.Shape.NoFrame)
@@ -42,7 +44,7 @@ class GeneralPage(BaseSettingsPage):
         container.setProperty("role", "transparent")
         main_layout = QVBoxLayout(container)
         main_layout.setContentsMargins(0, 0, 16, 0)
-        main_layout.setSpacing(24)
+        main_layout.setSpacing(t.spacing.section_spacing)
 
         # Appearance Group
         appearance_group = QGroupBox("Appearance")

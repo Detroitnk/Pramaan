@@ -74,7 +74,6 @@ class HashDetailsDialog(QDialog):
 
         t = current_theme()
         body = QVBoxLayout(content)
-        # Defer exception: Margins (28, 24, 28, 16) have no single semantic equivalent.
         body.setContentsMargins(28, 24, 28, 16)
         body.setSpacing(t.spacing.section_gap)
 
@@ -115,7 +114,6 @@ class HashDetailsDialog(QDialog):
             hash_card = QFrame()
             hash_card.setProperty("role", "card")
             hash_layout = QVBoxLayout(hash_card)
-            # Defer exception: Margins (20, 16, 20, 16) have no single semantic equivalent.
             hash_layout.setContentsMargins(20, 16, 20, 16)
             hash_layout.setSpacing(t.spacing.field_gap)
 
@@ -196,9 +194,11 @@ class HashDetailsDialog(QDialog):
 
     def _hash_row(self, algo: str, digest: str) -> QWidget:
         """Create an algorithm + digest + copy button row."""
+        from app.ui.themes.theme_manager import current_theme
+        t = current_theme()
+        
         container = QWidget()
         row = QHBoxLayout(container)
-        # Defer exception: (0, 4, 0, 4) has no single semantic equivalent.
         row.setContentsMargins(0, 4, 0, 4)
         row.setSpacing(t.spacing.field_gap)
 
