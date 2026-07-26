@@ -9,6 +9,14 @@ from app.models.exportable_session import ExportableSession
 from app.models.duplicates import DuplicateGroup
 from app.services.export_service import ExportFormat, ExportMetadata, ExportSource
 
+try:
+    from app.diagnostics.instrumentation import instrument_diagnostic
+except ImportError:
+    def instrument_diagnostic(*args, **kwargs):
+        def decorator(func):
+            return func
+        return decorator
+
 @dataclass
 class ExportSession:
     """Manages the state of an export configuration."""
@@ -30,9 +38,16 @@ class ExportSession:
     selected_files: set[str] = field(default_factory=set) # set of file path strings
     filter_text: str = ""
     selected_group_id: str | None = None
-    
+
+    @instrument_diagnostic("EXPORT", "preview_generation", measure_cpu=True)
     def get_results_for_preview(self) -> list:
         """Return the current list of result objects based on active configuration."""
+        try:
+            from app.diagnostics.instrumentation import set_session_id
+            if getattr(self, "session_id", None):
+                set_session_id(self.session_id)
+        except ImportError:
+            pass
         if not self.scan_session.results:
             return []
             

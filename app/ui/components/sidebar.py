@@ -43,6 +43,7 @@ from app.constants import (
 from app.models.history import PinnedFolder, ScanHistoryEntry
 from app.ui.icons import make_icon, make_pixmap
 from app.utils.formatters import format_duration
+from app.ui.themes.theme_manager import current_theme
 
 #: Icon per navigation view.
 _NAV_ICONS: dict[str, str] = {
@@ -102,7 +103,8 @@ class Sidebar(QFrame):
         layout.setSpacing(4)
 
         layout.addWidget(self._brand())
-        layout.addSpacing(20)
+        t = current_theme()
+        layout.addSpacing(t.spacing.section_spacing)
 
         self._buttons: dict[str, QPushButton] = {}
         self._group = QButtonGroup(self)
@@ -239,21 +241,23 @@ class Sidebar(QFrame):
         return row
 
     def _nav_button(self, view_id: str, label: str) -> QPushButton:
+        t = current_theme()
         btn = QPushButton(f"  {label}")
         btn.setProperty("role", "nav")
         btn.setCheckable(True)
-        btn.setIcon(make_icon(_NAV_ICONS.get(view_id, "home"), tone="muted", size=18))
-        btn.setIconSize(QSize(18, 18))
+        btn.setIcon(make_icon(_NAV_ICONS.get(view_id, "home"), tone="muted", size=t.sizing.icon_ml))
+        btn.setIconSize(QSize(t.sizing.icon_ml, t.sizing.icon_ml))
         btn.setCursor(Qt.CursorShape.PointingHandCursor)
         btn.clicked.connect(lambda _=False, v=view_id: self.navigate.emit(v))
         return btn
 
     def _folder_button(self, label: str, path: str, icon_name: str) -> QPushButton:
         """A compact sidebar button for a folder entry."""
+        t = current_theme()
         btn = QPushButton(f"  {label}")
         btn.setProperty("role", "nav")
-        btn.setIcon(make_icon(icon_name, tone="muted", size=16))
-        btn.setIconSize(QSize(16, 16))
+        btn.setIcon(make_icon(icon_name, tone="muted", size=t.sizing.icon_md))
+        btn.setIconSize(QSize(t.sizing.icon_md, t.sizing.icon_md))
         btn.setCursor(Qt.CursorShape.PointingHandCursor)
         btn.setToolTip(path)
         return btn
@@ -277,15 +281,16 @@ class Sidebar(QFrame):
 
     # -- Context menus --------------------------------------------------------
     def _pinned_context_menu(self, pos, pinned: PinnedFolder, button: QPushButton) -> None:
+        t = current_theme()
         menu = QMenu(button)
 
         scan = QAction("Scan Now", menu)
-        scan.setIcon(make_icon("folder-scan", size=16))
+        scan.setIcon(make_icon("folder-scan", size=t.sizing.icon_md))
         scan.triggered.connect(lambda: self.scan_folder_requested.emit(pinned.path))
         menu.addAction(scan)
 
         open_f = QAction("Open Folder", menu)
-        open_f.setIcon(make_icon("folder-open", size=16))
+        open_f.setIcon(make_icon("folder-open", size=t.sizing.icon_md))
         open_f.triggered.connect(lambda: self._open_folder(pinned.path))
         menu.addAction(open_f)
 
@@ -302,20 +307,21 @@ class Sidebar(QFrame):
         menu.exec(button.mapToGlobal(pos))
 
     def _recent_context_menu(self, pos, entry: ScanHistoryEntry, button: QPushButton) -> None:
+        t = current_theme()
         menu = QMenu(button)
 
         scan = QAction("Scan Again", menu)
-        scan.setIcon(make_icon("folder-scan", size=16))
+        scan.setIcon(make_icon("folder-scan", size=t.sizing.icon_md))
         scan.triggered.connect(lambda: self.scan_folder_requested.emit(entry.folder))
         menu.addAction(scan)
 
         pin = QAction("Pin", menu)
-        pin.setIcon(make_icon("pin", size=16))
+        pin.setIcon(make_icon("pin", size=t.sizing.icon_md))
         pin.triggered.connect(lambda: self.pin_requested.emit(entry.folder))
         menu.addAction(pin)
 
         open_f = QAction("Open Folder", menu)
-        open_f.setIcon(make_icon("folder-open", size=16))
+        open_f.setIcon(make_icon("folder-open", size=t.sizing.icon_md))
         open_f.triggered.connect(lambda: self._open_folder(entry.folder))
         menu.addAction(open_f)
 
@@ -343,6 +349,7 @@ class Sidebar(QFrame):
     # -- State ----------------------------------------------------------------
     def set_active(self, view_id: str) -> None:
         """Mark ``view_id`` active: apply the pill highlight + accent icon."""
+        t = current_theme()
         for vid, btn in self._buttons.items():
             active = vid == view_id
             btn.setChecked(active)
@@ -351,7 +358,7 @@ class Sidebar(QFrame):
                 make_icon(
                     _NAV_ICONS.get(vid, "home"),
                     tone="accent" if active else "muted",
-                    size=18,
+                    size=t.sizing.icon_ml,
                 )
             )
             btn.style().unpolish(btn)

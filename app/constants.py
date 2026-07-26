@@ -32,7 +32,7 @@ DOCUMENTATION_URL: str = "https://github.com/Detroitnk/Pramaan#readme"
 try:
     from app._version import __version__ as _DESKTOP_VERSION
 except ImportError:
-    _DESKTOP_VERSION = "1.8.0"
+    _DESKTOP_VERSION = "1.8.1"
 
 DESKTOP_VERSION: str = _DESKTOP_VERSION
 #: CLI engine version -- imported from the bundled engine, never hard-coded.

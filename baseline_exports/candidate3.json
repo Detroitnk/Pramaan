@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Forensics Report — N/A</title>
+<style>* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       background: #0d1117; color: #c9d1d9; padding: 2rem; }
+h1 { color: #58a6ff; margin-bottom: 0.2rem; }
+h2 { color: #79c0ff; margin: 1.5rem 0 0.5rem; font-size: 1.1rem; }
+.meta-grid { display: grid; grid-template-columns: 1fr 1fr;
+             gap: 0.3rem 2rem; margin-bottom: 1.5rem; font-size: 0.9rem; }
+.meta-grid dt { color: #8b949e; }
+.meta-grid dd { color: #c9d1d9; margin-left: 0; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th { background: #161b22; color: #58a6ff; padding: 0.6rem 0.8rem;
+     text-align: left; font-weight: 600; position: sticky; top: 0; }
+td { padding: 0.5rem 0.8rem; border-bottom: 1px solid #21262d;
+     word-break: break-all; font-size: 0.85rem; }
+tr:hover td { background: #161b22; }
+.ok { color: #3fb950; } .error { color: #f85149; }
+.summary-table { width: auto; margin-top: 1rem; }
+.summary-table td { padding: 0.3rem 1rem; border-bottom: none; }
+.summary-table td:first-child { color: #8b949e; }
+.badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px;
+         font-size: 0.75rem; font-weight: 600; }
+.badge-case { background: #1f6feb33; color: #58a6ff; border: 1px solid #1f6feb; }
+footer { margin-top: 2rem; color: #484f58; font-size: 0.75rem; }
+</style>
+</head><body>
+<h1>Digital Forensics Report</h1>
+<h2>Investigation Metadata</h2>
+<dl class="meta-grid">
+<dt>Case ID</dt><dd>N/A</dd>
+<dt>Examiner</dt><dd>N/A</dd>
+<dt>Evidence Name</dt><dd>N/A</dd>
+<dt>Acquisition Date</dt><dd>2026-07-24 13:48:11 UTC</dd>
+<dt>Tool</dt><dd>FolderHash v1.7.0</dd>
+<dt>Generated</dt><dd>2026-07-24 13:48:11 UTC</dd>
+<dt>Hostname</dt><dd>NISHANT</dd>
+<dt>Platform</dt><dd>Windows-11-10.0.26200-SP0</dd>
+</dl>
+<h2>Scan Results — C:\Users\gurja\Desktop\ZIP\folderhash-desktop\tests</h2>
+<table><thead><tr><th>File</th><th>Size</th><th>Status</th>
+<th>SHA256</th>
+</tr></thead><tbody>
+<tr><td>__init__.py</td><td>38 B</td><td class="ok">hashed</td>
+<td>bbe2661c826e352fb6b0306f28a70b08cdf7ec94133ff93d54dce28985c9b418</td>
+</tr>
+<tr><td>benchmarks/__init__.py</td><td>45 B</td><td class="ok">hashed</td>
+<td>30c74e3a616b8c4b012f14a6f72ee0cc5f93f688f2a3df14461c3f07229ea0cb</td>
+</tr>
+<tr><td>benchmarks/benchmark_m6_baseline.py</td><td>2.7 KB</td><td class="ok">hashed</td>
+<td>7a9238f336a00fde5e86b00f57b4945390a49aebccc761ebad8edbd866c97ec2</td>
+</tr>
+<tr><td>conftest.py</td><td>1.4 KB</td><td class="ok">hashed</td>
+<td>27d4dbf54366885da4f57e8ab48e68ff3bb4da1ef5f352bfdafa874c9a565eb8</td>
+</tr>
+<tr><td>integration/__init__.py</td><td>46 B</td><td class="ok">hashed</td>
+<td>60f948214c1bd3f686536d2db1c2ec155e893c64a071e055df8be209ea8f529f</td>
+</tr>
+<tr><td>integration/test_cancellation.py</td><td>3.7 KB</td><td class="ok">hashed</td>
+<td>fcdf7ed57fe7102217365e68ada5e4349951f04b77b96a46e984568bf3984abc</td>
+</tr>
+<tr><td>integration/test_cli_engine.py</td><td>4.6 KB</td><td class="ok">hashed</td>
+<td>32848a24a91f6b22f06c39260a58d2aa9ef12d9952093e4a58aac87f0c73d504</td>
+</tr>
+<tr><td>integration/test_duplicate_analysis.py</td><td>6.0 KB</td><td class="ok">hashed</td>
+<td>0ecacb395ed299faaf7cd48e265c032713012023fed4c9e16ea29d8cb219e930</td>
+</tr>
+<tr><td>integration/test_filesystem_edge_cases.py</td><td>5.0 KB</td><td class="ok">hashed</td>
+<td>9ab148e91e39c01af851dc38158281ea2900684135b9dbdf87e9a59b3f8181d9</td>
+</tr>
+<tr><td>integration/test_scan_pipeline.py</td><td>3.4 KB</td><td class="ok">hashed</td>
+<td>9a04b6bc1c440e74db10afee0c32638c0e21a22ae05198eb4ecf2fc53dde4d93</td>
+</tr>
+<tr><td>migrations/benchmark.py</td><td>2.9 KB</td><td class="ok">hashed</td>
+<td>7725fd0c3683bd1f633e1a3ca49690876a1b6804a8dd7dbc9bab000b983d2206</td>
+</tr>
+<tr><td>migrations/test_audit.py</td><td>7.0 KB</td><td class="ok">hashed</td>
+<td>1dd4344e8e289cee5b75f6f7f2a682a1fc1ac6da882890fc4d9f46dc160a0d85</td>
+</tr>
+<tr><td>migrations/test_failure_injection.py</td><td>2.6 KB</td><td class="ok">hashed</td>
+<td>ee95c1d472dd3baf5e07f5d043154a31a2ba091f9884a5603dbfc0c0e4bb8ff5</td>
+</tr>
+<tr><td>migrations/test_manager.py</td><td>3.1 KB</td><td class="ok">hashed</td>
+<td>5c145b58e96ec2ec7c1e8d6fb693cfa807bb7b1519a956911509896879d89541</td>
+</tr>
+<tr><td>migrations/test_metadata.py</td><td>3.4 KB</td><td class="ok">hashed</td>
+<td>33013ef1af1369e163b214c019be64a1bc61063ef6c1189a9d68a0f6b0826539</td>
+</tr>
+<tr><td>migrations/test_registry.py</td><td>1.8 KB</td><td class="ok">hashed</td>
+<td>ca14666f2555ec42a2e253777124afb659a45619a2041a8707d35b7eea2d076a</td>
+</tr>
+<tr><td>platform/__init__.py</td><td>43 B</td><td class="ok">hashed</td>
+<td>fec60a786b9eb1ca91c3ed3c992353bdb1e7cd22ce4c0e25d290fe518f052b78</td>
+</tr>
+<tr><td>platform/test_windows.py</td><td>1.6 KB</td><td class="ok">hashed</td>
+<td>05864aefdd0f5322d16230e30bb9ed0f6741264cbedf0feb5961b2fd29caeaae</td>
+</tr>
+<tr><td>security/__init__.py</td><td>43 B</td><td class="ok">hashed</td>
+<td>a7ee723fe373aef7d02f70b4e81fb045a01a2e58538d96712c270234a910bef3</td>
+</tr>
+<tr><td>security/test_path_validation.py</td><td>3.3 KB</td><td class="ok">hashed</td>
+<td>8341cb1fed08f4aa95d1ba71c90a5ad25338f33748a29f46abb45bd3577e2138</td>
+</tr>
+<tr><td>stress/__init__.py</td><td>41 B</td><td class="ok">hashed</td>
+<td>e454196a2b87a2b901c6acdbc39b2491e5329e2f560b532e059de976269a8566</td>
+</tr>
+<tr><td>ui/__init__.py</td><td>37 B</td><td class="ok">hashed</td>
+<td>292465f31d5ab17df0fcdabca0c825f3b618a88d60c35488228bb0ccefebb0cc</td>
+</tr>
+<tr><td>ui/test_ui_smoke.py</td><td>1.4 KB</td><td class="ok">hashed</td>
+<td>b63bae110c7144d9e2178a5fce4f7e198ed25ea64d678337038a2dfd955755b1</td>
+</tr>
+<tr><td>unit/__init__.py</td><td>39 B</td><td class="ok">hashed</td>
+<td>a1089f292a66c6c171dd7d593ca6b5c6ec689c6ae5c3d71fee0ebea9345cc708</td>
+</tr>
+<tr><td>unit/test_acquisition.py</td><td>9.6 KB</td><td class="ok">hashed</td>
+<td>cd99623eb1450ddc18a5a4ea2132cd6fe43288195166f135470ea4d21e0ad770</td>
+</tr>
+<tr><td>unit/test_acquisition_orchestrator.py</td><td>9.7 KB</td><td class="ok">hashed</td>
+<td>076c138e7d53d2702df8c03e8d72c622387670bb1a5206ad5f8fec762ad92b52</td>
+</tr>
+<tr><td>unit/test_acquisition_reporting.py</td><td>7.5 KB</td><td class="ok">hashed</td>
+<td>410cf7e98fe86bd7325760a16d95ce1350d1cf454bb2e2cac983b9c31e47c37a</td>
+</tr>
+<tr><td>unit/test_app_state.py</td><td>1.7 KB</td><td class="ok">hashed</td>
+<td>d6ad956c599d9e4e8c5655345d5c04ae8f7fdca2866bdba2c786a8487bdbeded</td>
+</tr>
+<tr><td>unit/test_config.py</td><td>1.9 KB</td><td class="ok">hashed</td>
+<td>5445a12e5c6fa29b205e1199080238763213b22c84c3d1667a43d04fe46575bb</td>
+</tr>
+<tr><td>unit/test_constants.py</td><td>2.8 KB</td><td class="ok">hashed</td>
+<td>20af1e729ae0648f29ff09dc2a7c1b296eeee2378677ab535074232cff62371a</td>
+</tr>
+<tr><td>unit/test_duplicates.py</td><td>7.1 KB</td><td class="ok">hashed</td>
+<td>cb6d62eba06e0e11770e9cced9c06b45b7ee47fbfe028b9806d98bae61b80b56</td>
+</tr>
+<tr><td>unit/test_event_bus.py</td><td>1.0 KB</td><td class="ok">hashed</td>
+<td>1bfb2df2aebd9c9e4eac85f35e1457d6315c5e63db6cd844d91e828c5ea22064</td>
+</tr>
+<tr><td>unit/test_export_engine_v2_hardening.py</td><td>17.3 KB</td><td class="ok">hashed</td>
+<td>a893a018dc9c36f6a2ee4c92edb1525b6c357b040b18d269f7f0709d92f5c9e0</td>
+</tr>
+<tr><td>unit/test_export_history.py</td><td>3.3 KB</td><td class="ok">hashed</td>
+<td>8d0e5d34727f59054d004cfe51d8bda66525598ece551d009c79d39663c0e1e3</td>
+</tr>
+<tr><td>unit/test_export_service.py</td><td>15.6 KB</td><td class="ok">hashed</td>
+<td>1ead0946451f798c30f33aa3ce30a68362dbc61eeac469cf555c6dffb7798ad2</td>
+</tr>
+<tr><td>unit/test_export_sprint2.py</td><td>6.0 KB</td><td class="ok">hashed</td>
+<td>9e57b946ccb66d975075f61ef40277a8cafb7bc9eb67562460891c1ffec92eff</td>
+</tr>
+<tr><td>unit/test_forensic_status_preservation.py</td><td>6.4 KB</td><td class="ok">hashed</td>
+<td>dfcb422ce0932b46bf7dd20a9c05e36e1da8d6cdde9f7119dabdcedafa4aa193</td>
+</tr>
+<tr><td>unit/test_formatters.py</td><td>1.7 KB</td><td class="ok">hashed</td>
+<td>091b4538deed38846d4571e6144c3b84f814de6eafb9294061c9080325ed6420</td>
+</tr>
+<tr><td>unit/test_history.py</td><td>1.7 KB</td><td class="ok">hashed</td>
+<td>b052d1a5c43f37771604a7f616a16027b0f1a9f94acad3abc1559fe3b8f7686e</td>
+</tr>
+<tr><td>unit/test_history_service_limit.py</td><td>1.5 KB</td><td class="ok">hashed</td>
+<td>89708e2ed34427f4560a59e3c761b28e436a6743fadd6374887f1cf117b1e3e6</td>
+</tr>
+<tr><td>unit/test_logging.py</td><td>3.8 KB</td><td class="ok">hashed</td>
+<td>16774738a102451cd288ec0725f33313392a5ff8019fc25a08557189a9f29dc4</td>
+</tr>
+<tr><td>unit/test_manifest_completeness.py</td><td>6.3 KB</td><td class="ok">hashed</td>
+<td>db4d3b1713b33268338c27c859789fbe2a4a2e1046dade3134ef6fe8f7167f25</td>
+</tr>
+<tr><td>unit/test_manifest_layer.py</td><td>3.0 KB</td><td class="ok">hashed</td>
+<td>7e1f92be9edaef9ac2aada00967e0379751895aa71e7c466b376b090fc3bee34</td>
+</tr>
+<tr><td>unit/test_models.py</td><td>1.1 KB</td><td class="ok">hashed</td>
+<td>4cf50ee20b6d89422338e0cc62fcef2df06161245265a713a0e9903472fa433f</td>
+</tr>
+<tr><td>unit/test_paths.py</td><td>2.8 KB</td><td class="ok">hashed</td>
+<td>4f99c052c0cbf66c066b61b391a3223d9c9e8f2cb3d162127a7595003e475b12</td>
+</tr>
+<tr><td>unit/test_reader_engine_parity.py</td><td>5.5 KB</td><td class="ok">hashed</td>
+<td>e0ea267aec748adf4710c44c5d7695207729a617e93da08fd72d5e5ac4e8fd6e</td>
+</tr>
+<tr><td>unit/test_scan_service.py</td><td>3.2 KB</td><td class="ok">hashed</td>
+<td>e31c3c3d0ba2c8d8797233ccb542f14d7fbe49159aafe4c50b2243e782cc1e31</td>
+</tr>
+<tr><td>unit/test_session_cache.py</td><td>4.2 KB</td><td class="ok">hashed</td>
+<td>ae02091cfd2bbabe07caaf3dff864097f247a659413b2d0622971cda82e8a8f9</td>
+</tr>
+<tr><td>unit/test_themes.py</td><td>3.8 KB</td><td class="ok">hashed</td>
+<td>5478a92fab4cb86590579d93cd82f027d71ec05f483e889bcd405cf75ad06f78</td>
+</tr>
+<tr><td>unit/test_time_utils.py</td><td>1.8 KB</td><td class="ok">hashed</td>
+<td>aadf68e9d750a00e626fd15faf076108bc017cfe3f607b82ff9822ec4d3bca30</td>
+</tr>
+<tr><td>unit/test_validators.py</td><td>1.7 KB</td><td class="ok">hashed</td>
+<td>76b80103838c50234f61d7d5d94e666a317e0c46504a96ab136ca50ded39bf43</td>
+</tr>
+<tr><td>unit/test_verification_models.py</td><td>2.4 KB</td><td class="ok">hashed</td>
+<td>7837c99360a1c5bc2cf8801ac3af992b72ca004fce5b162bd38683b56b426920</td>
+</tr>
+</tbody></table>
+<h2>Summary</h2>
+<table class="summary-table">
+<tr><td>Folders scanned</td><td>9</td></tr>
+<tr><td>Files discovered</td><td>52</td></tr>
+<tr><td>Successfully hashed</td><td>52</td></tr>
+<tr><td>Skipped</td><td>0</td></tr>
+<tr><td>Errors</td><td>0</td></tr>
+<tr><td>Elapsed time</td><td>0.04 s</td></tr>
+</table>
+<footer>Generated by FolderHash v1.7.0 on 2026-07-24 13:48:11 UTC</footer>
+</body></html>

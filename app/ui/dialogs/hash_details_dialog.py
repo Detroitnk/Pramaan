@@ -19,10 +19,11 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QPushButton,
-    QScrollArea,
     QVBoxLayout,
     QWidget,
 )
+
+from app.ui.themes.theme_manager import current_theme
 
 from folderhash.models import FileStatus, HashResult
 
@@ -71,9 +72,11 @@ class HashDetailsDialog(QDialog):
         scroll.setWidget(content)
         root.addWidget(scroll, 1)
 
+        t = current_theme()
         body = QVBoxLayout(content)
+        # Defer exception: Margins (28, 24, 28, 16) have no single semantic equivalent.
         body.setContentsMargins(28, 24, 28, 16)
-        body.setSpacing(16)
+        body.setSpacing(t.spacing.section_gap)
 
         # -- File Info Section ------------------------------------------------
         info_card = QFrame()
@@ -112,13 +115,14 @@ class HashDetailsDialog(QDialog):
             hash_card = QFrame()
             hash_card.setProperty("role", "card")
             hash_layout = QVBoxLayout(hash_card)
+            # Defer exception: Margins (20, 16, 20, 16) have no single semantic equivalent.
             hash_layout.setContentsMargins(20, 16, 20, 16)
-            hash_layout.setSpacing(10)
+            hash_layout.setSpacing(t.spacing.field_gap)
 
             hash_header = QHBoxLayout()
             hash_header.setSpacing(8)
             hash_icon = QLabel()
-            hash_icon.setPixmap(make_pixmap("hash", tone="accent", size=16))
+            hash_icon.setPixmap(make_pixmap("hash", tone="accent", size=t.sizing.icon_md))
             hash_header.addWidget(hash_icon)
             hash_title = QLabel("Hash Digests")
             hash_title.setProperty("role", "h3")
@@ -152,24 +156,24 @@ class HashDetailsDialog(QDialog):
         if result.digests:
             copy_all = QPushButton("  Copy All Hashes")
             copy_all.setProperty("variant", "primary")
-            copy_all.setIcon(make_icon("copy", tone="on_accent"))
-            copy_all.setIconSize(QSize(14, 14))
+            copy_all.setIcon(make_icon("copy", tone="on_accent", size=t.sizing.icon_sm))
+            copy_all.setIconSize(QSize(t.sizing.icon_sm, t.sizing.icon_sm))
             copy_all.setCursor(Qt.CursorShape.PointingHandCursor)
             copy_all.clicked.connect(self._copy_all)
             actions.addWidget(copy_all)
 
         open_folder = QPushButton("  Open Folder")
         open_folder.setProperty("variant", "ghost")
-        open_folder.setIcon(make_icon("folder-open"))
-        open_folder.setIconSize(QSize(14, 14))
+        open_folder.setIcon(make_icon("folder-open", size=t.sizing.icon_sm))
+        open_folder.setIconSize(QSize(t.sizing.icon_sm, t.sizing.icon_sm))
         open_folder.setCursor(Qt.CursorShape.PointingHandCursor)
         open_folder.clicked.connect(self._open_folder)
         actions.addWidget(open_folder)
 
         reveal = QPushButton("  Reveal File")
         reveal.setProperty("variant", "ghost")
-        reveal.setIcon(make_icon("arrow-right"))
-        reveal.setIconSize(QSize(14, 14))
+        reveal.setIcon(make_icon("arrow-right", size=t.sizing.icon_sm))
+        reveal.setIconSize(QSize(t.sizing.icon_sm, t.sizing.icon_sm))
         reveal.setCursor(Qt.CursorShape.PointingHandCursor)
         reveal.clicked.connect(self._reveal_file)
         actions.addWidget(reveal)
@@ -194,8 +198,9 @@ class HashDetailsDialog(QDialog):
         """Create an algorithm + digest + copy button row."""
         container = QWidget()
         row = QHBoxLayout(container)
+        # Defer exception: (0, 4, 0, 4) has no single semantic equivalent.
         row.setContentsMargins(0, 4, 0, 4)
-        row.setSpacing(10)
+        row.setSpacing(t.spacing.field_gap)
 
         algo_label = QLabel(algo)
         algo_label.setProperty("role", "chip")
@@ -210,8 +215,8 @@ class HashDetailsDialog(QDialog):
         row.addWidget(digest_label, 1)
 
         copy_btn = QPushButton()
-        copy_btn.setIcon(make_icon("copy", tone="muted", size=14))
-        copy_btn.setIconSize(QSize(14, 14))
+        copy_btn.setIcon(make_icon("copy", tone="muted", size=t.sizing.icon_sm))
+        copy_btn.setIconSize(QSize(t.sizing.icon_sm, t.sizing.icon_sm))
         
         fm = self.fontMetrics()
         min_dim = fm.height() * 1.5

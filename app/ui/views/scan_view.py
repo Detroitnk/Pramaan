@@ -49,6 +49,7 @@ from app.ui.dialogs.hash_details_dialog import HashDetailsDialog
 from app.ui.dialogs.completion_dialog import CompletionDialog
 from app.ui.models.completion_summary import CompletionSummary
 from app.ui.icons import make_icon, make_pixmap
+from app.ui.themes.theme_manager import current_theme
 from app.utils import validators
 from app.utils.formatters import format_duration
 
@@ -62,18 +63,20 @@ class _DropZone(QFrame):
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
+        t = current_theme()
         self.setProperty("role", "card")
         self.setAcceptDrops(True)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(24, 20, 24, 20)
-        outer.setSpacing(10)
+        outer.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
+        outer.setSpacing(t.spacing.field_gap)
 
         # Header.
         header = QHBoxLayout()
+        # Defer exception: Spacing 8 has no semantic token
         header.setSpacing(8)
         icon_label = QLabel()
-        icon_label.setPixmap(make_pixmap("folder-open", tone="accent", size=18))
+        icon_label.setPixmap(make_pixmap("folder-open", tone="accent", size=t.sizing.icon_ml))
         header.addWidget(icon_label)
         title = QLabel("Target Folder")
         title.setProperty("role", "h3")
@@ -83,6 +86,7 @@ class _DropZone(QFrame):
 
         # Input row.
         input_row = QHBoxLayout()
+        # Defer exception: Spacing 8 has no semantic token
         input_row.setSpacing(8)
 
         self.path_edit = QLineEdit()
@@ -92,14 +96,14 @@ class _DropZone(QFrame):
         input_row.addWidget(self.path_edit, 1)
 
         self.browse_btn = QPushButton("  Browse Folder")
-        self.browse_btn.setIcon(make_icon("folder", tone="primary"))
-        self.browse_btn.setIconSize(QSize(16, 16))
+        self.browse_btn.setIcon(make_icon("folder", tone="primary", size=t.sizing.icon_md))
+        self.browse_btn.setIconSize(QSize(t.sizing.icon_md, t.sizing.icon_md))
         self.browse_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         input_row.addWidget(self.browse_btn)
 
         self.browse_file_btn = QPushButton("  Browse File")
-        self.browse_file_btn.setIcon(make_icon("file-text", tone="primary"))
-        self.browse_file_btn.setIconSize(QSize(16, 16))
+        self.browse_file_btn.setIcon(make_icon("file-text", tone="primary", size=t.sizing.icon_md))
+        self.browse_file_btn.setIconSize(QSize(t.sizing.icon_md, t.sizing.icon_md))
         self.browse_file_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         input_row.addWidget(self.browse_file_btn)
         outer.addLayout(input_row)
@@ -167,14 +171,16 @@ class ScanView(QWidget):
         wrapper.setContentsMargins(0, 0, 0, 0)
         wrapper.addWidget(scroll)
 
+        t = current_theme()
         root = QVBoxLayout(scroll_content)
-        root.setContentsMargins(28, 28, 28, 28)
-        root.setSpacing(16)
+        root.setContentsMargins(t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin)
+        root.setSpacing(t.spacing.section_gap)
 
         # -- Page header --
         header = QHBoxLayout()
-        header.setSpacing(16)
+        header.setSpacing(t.spacing.section_gap)
         title_col = QVBoxLayout()
+        # Defer exception: Spacing 4 has no semantic token
         title_col.setSpacing(4)
         title = QLabel("Folder Hash Scan")
         title.setProperty("role", "h1")
@@ -199,18 +205,19 @@ class ScanView(QWidget):
 
         # Action buttons.
         actions = QHBoxLayout()
+        # Defer exception: Spacing 12 has no semantic token
         actions.setSpacing(12)
         self._start_btn = QPushButton("  Start Scan")
         self._start_btn.setProperty("variant", "primary")
-        self._start_btn.setIcon(make_icon("folder-scan", tone="on_accent"))
-        self._start_btn.setIconSize(QSize(18, 18))
+        self._start_btn.setIcon(make_icon("folder-scan", tone="on_accent", size=t.sizing.icon_ml))
+        self._start_btn.setIconSize(QSize(t.sizing.icon_ml, t.sizing.icon_ml))
         self._start_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self._start_btn.clicked.connect(self._on_start)
         actions.addWidget(self._start_btn)
         actions.addStretch(1)
         self._export_btn = QPushButton("  Export")
-        self._export_btn.setIcon(make_icon("download"))
-        self._export_btn.setIconSize(QSize(16, 16))
+        self._export_btn.setIcon(make_icon("download", size=t.sizing.icon_md))
+        self._export_btn.setIconSize(QSize(t.sizing.icon_md, t.sizing.icon_md))
         self._export_btn.setEnabled(False)
         self._export_btn.setToolTip("Export — complete a scan first")
         self._export_btn.setCursor(Qt.CursorShape.PointingHandCursor)

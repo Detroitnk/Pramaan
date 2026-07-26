@@ -23,6 +23,7 @@ from PySide6.QtCore import (
 from PySide6.QtWidgets import QFrame, QGraphicsOpacityEffect, QHBoxLayout, QLabel, QWidget
 
 from app.ui.icons import make_pixmap
+from app.ui.themes.theme_manager import current_theme
 
 #: Icon names per variant.
 _VARIANT_ICON: dict[str, str] = {
@@ -50,16 +51,17 @@ class _Toast(QFrame):
         self.setMaximumWidth(420)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
+        t = current_theme()
         layout = QHBoxLayout(self)
         layout.setContentsMargins(14, 10, 18, 10)
-        layout.setSpacing(10)
+        layout.setSpacing(t.spacing.field_gap)
 
         # Icon.
         icon_name = _VARIANT_ICON.get(variant, "info")
         tone = "accent" if variant == "info" else "primary"
         icon_label = QLabel()
-        icon_label.setPixmap(make_pixmap(icon_name, tone=tone, size=16))
-        icon_label.setFixedSize(16, 16)
+        icon_label.setPixmap(make_pixmap(icon_name, tone=tone, size=t.sizing.icon_md))
+        icon_label.setFixedSize(t.sizing.icon_md, t.sizing.icon_md)
         layout.addWidget(icon_label)
 
         text = QLabel(message)

@@ -204,9 +204,3 @@ def format_path_display(relative_path: str | None, absolute_path: str | None) ->
     if relative_path:
         return str(relative_path)
     return str(absolute_path) if absolute_path else ""
-
-
-def get_warning_color() -> QColor:
-    """Get the warning color (orange for highlighting wasted space, etc.)."""
-    return _STATUS_COLORS["warning"]
-

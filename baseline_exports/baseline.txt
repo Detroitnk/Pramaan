@@ -1,0 +1,413 @@
+Folder: C:\Users\gurja\Desktop\ZIP\folderhash-desktop\tests
+Selected algorithms: SHA256
+----------------------------------------
+__init__.py
+Size: 38 B
+SHA256: bbe2661c826e352fb6b0306f28a70b08cdf7ec94133ff93d54dce28985c9b418
+----------------------------------------
+__pycache__/__init__.cpython-311.pyc
+Size: 216 B
+SHA256: 1b8b38d05f9c9ee56422a8ec861dc5fdab04fcccd11522d43249b6f487bf1cf2
+----------------------------------------
+__pycache__/conftest.cpython-311-pytest-9.1.1.pyc
+Size: 2.8 KB
+SHA256: ed30d2411c3b297ad4015fabac863f4860df848fabdc61cc468e70b8be60e7d0
+----------------------------------------
+benchmarks/__init__.py
+Size: 45 B
+SHA256: 30c74e3a616b8c4b012f14a6f72ee0cc5f93f688f2a3df14461c3f07229ea0cb
+----------------------------------------
+benchmarks/benchmark_m6_baseline.py
+Size: 2.7 KB
+SHA256: 7a9238f336a00fde5e86b00f57b4945390a49aebccc761ebad8edbd866c97ec2
+----------------------------------------
+conftest.py
+Size: 1.4 KB
+SHA256: 27d4dbf54366885da4f57e8ab48e68ff3bb4da1ef5f352bfdafa874c9a565eb8
+----------------------------------------
+integration/__init__.py
+Size: 46 B
+SHA256: 60f948214c1bd3f686536d2db1c2ec155e893c64a071e055df8be209ea8f529f
+----------------------------------------
+integration/__pycache__/__init__.cpython-311.pyc
+Size: 236 B
+SHA256: 572c42cc5f630f133780433d7514243a7cbd5782dedc3d7e399c703455f4b9a1
+----------------------------------------
+integration/__pycache__/test_cancellation.cpython-311-pytest-9.1.1.pyc
+Size: 16.0 KB
+SHA256: 108e1a80b687d07259dae4da8b85037ed5e34e6a1a3a9e3e98aa5224f32cbea5
+----------------------------------------
+integration/__pycache__/test_cli_engine.cpython-311-pytest-9.1.1.pyc
+Size: 25.9 KB
+SHA256: f46409d96962496a3a0edcbb1ca03d94b3565ff955fa05d23ac6fe31553dcc3c
+----------------------------------------
+integration/__pycache__/test_duplicate_analysis.cpython-311-pytest-9.1.1.pyc
+Size: 20.7 KB
+SHA256: 4ec914d2d675c3a40b69b61c70027f87ee7162e589d082328bed9f0010d4baf8
+----------------------------------------
+integration/__pycache__/test_filesystem_edge_cases.cpython-311-pytest-9.1.1.pyc
+Size: 24.9 KB
+SHA256: 7dad7460d167bcb9456b78bdd4dd6afe5888e9cb2fecf2cf853ad28644d977c1
+----------------------------------------
+integration/__pycache__/test_scan_pipeline.cpython-311-pytest-9.1.1.pyc
+Size: 20.4 KB
+SHA256: 6558dff0ce5fd88d9cd3caef0d7aaa333d1a19369bc6775b6ad914d94f88a740
+----------------------------------------
+integration/test_cancellation.py
+Size: 3.7 KB
+SHA256: fcdf7ed57fe7102217365e68ada5e4349951f04b77b96a46e984568bf3984abc
+----------------------------------------
+integration/test_cli_engine.py
+Size: 4.6 KB
+SHA256: 32848a24a91f6b22f06c39260a58d2aa9ef12d9952093e4a58aac87f0c73d504
+----------------------------------------
+integration/test_duplicate_analysis.py
+Size: 6.0 KB
+SHA256: 0ecacb395ed299faaf7cd48e265c032713012023fed4c9e16ea29d8cb219e930
+----------------------------------------
+integration/test_filesystem_edge_cases.py
+Size: 5.0 KB
+SHA256: 9ab148e91e39c01af851dc38158281ea2900684135b9dbdf87e9a59b3f8181d9
+----------------------------------------
+integration/test_scan_pipeline.py
+Size: 3.4 KB
+SHA256: 9a04b6bc1c440e74db10afee0c32638c0e21a22ae05198eb4ecf2fc53dde4d93
+----------------------------------------
+migrations/__pycache__/test_audit.cpython-311-pytest-9.1.1.pyc
+Size: 21.7 KB
+SHA256: 075a461ab1ff527428650bb4046c93fad33ee10e19fad313a62dfce525d2a8ea
+----------------------------------------
+migrations/__pycache__/test_failure_injection.cpython-311-pytest-9.1.1.pyc
+Size: 7.6 KB
+SHA256: 5c496fed704b111de4540183fd74d245cac2d67b35f048fbb1edbcb85a37a6b2
+----------------------------------------
+migrations/__pycache__/test_manager.cpython-311-pytest-9.1.1.pyc
+Size: 10.6 KB
+SHA256: f72e62639bc8fd43948d19e503e9e08e27644117a6f3425d194b5d4ab7123c4a
+----------------------------------------
+migrations/__pycache__/test_metadata.cpython-311-pytest-9.1.1.pyc
+Size: 12.4 KB
+SHA256: 2a2fe78e347f06543c083f8eca0db5058aa05c861c301684de8fb86072a979a4
+----------------------------------------
+migrations/__pycache__/test_registry.cpython-311-pytest-9.1.1.pyc
+Size: 5.9 KB
+SHA256: 50acbff21b0b75738fa0274878287cdf6fc60a5156176af637a9e0efc021db10
+----------------------------------------
+migrations/benchmark.py
+Size: 2.9 KB
+SHA256: 7725fd0c3683bd1f633e1a3ca49690876a1b6804a8dd7dbc9bab000b983d2206
+----------------------------------------
+migrations/test_audit.py
+Size: 7.0 KB
+SHA256: 1dd4344e8e289cee5b75f6f7f2a682a1fc1ac6da882890fc4d9f46dc160a0d85
+----------------------------------------
+migrations/test_failure_injection.py
+Size: 2.6 KB
+SHA256: ee95c1d472dd3baf5e07f5d043154a31a2ba091f9884a5603dbfc0c0e4bb8ff5
+----------------------------------------
+migrations/test_manager.py
+Size: 3.1 KB
+SHA256: 5c145b58e96ec2ec7c1e8d6fb693cfa807bb7b1519a956911509896879d89541
+----------------------------------------
+migrations/test_metadata.py
+Size: 3.4 KB
+SHA256: 33013ef1af1369e163b214c019be64a1bc61063ef6c1189a9d68a0f6b0826539
+----------------------------------------
+migrations/test_registry.py
+Size: 1.8 KB
+SHA256: ca14666f2555ec42a2e253777124afb659a45619a2041a8707d35b7eea2d076a
+----------------------------------------
+platform/__init__.py
+Size: 43 B
+SHA256: fec60a786b9eb1ca91c3ed3c992353bdb1e7cd22ce4c0e25d290fe518f052b78
+----------------------------------------
+platform/__pycache__/__init__.cpython-311.pyc
+Size: 230 B
+SHA256: ce87bea32e5c31cfe0aa2510251c55d561e61927e358bc4b21735e14376a8391
+----------------------------------------
+platform/__pycache__/test_windows.cpython-311-pytest-9.1.1.pyc
+Size: 4.0 KB
+SHA256: eb0ebb6cdbac3ca42e954322364e7f3249789f7b94c00fd77bab5d32c666a8ac
+----------------------------------------
+platform/test_windows.py
+Size: 1.6 KB
+SHA256: 05864aefdd0f5322d16230e30bb9ed0f6741264cbedf0feb5961b2fd29caeaae
+----------------------------------------
+security/__init__.py
+Size: 43 B
+SHA256: a7ee723fe373aef7d02f70b4e81fb045a01a2e58538d96712c270234a910bef3
+----------------------------------------
+security/__pycache__/__init__.cpython-311.pyc
+Size: 230 B
+SHA256: 10d1935d9574a2f3b7a4ebfae756d06a281ca53bceb2f8182f3d53f2b42a4a87
+----------------------------------------
+security/__pycache__/test_path_validation.cpython-311-pytest-9.1.1.pyc
+Size: 14.1 KB
+SHA256: 4ad84226cb56e4df42028a9b96a7dcb598ce44bb53b3bbb5d10f0b4c45e44716
+----------------------------------------
+security/test_path_validation.py
+Size: 3.3 KB
+SHA256: 8341cb1fed08f4aa95d1ba71c90a5ad25338f33748a29f46abb45bd3577e2138
+----------------------------------------
+stress/__init__.py
+Size: 41 B
+SHA256: e454196a2b87a2b901c6acdbc39b2491e5329e2f560b532e059de976269a8566
+----------------------------------------
+ui/__init__.py
+Size: 37 B
+SHA256: 292465f31d5ab17df0fcdabca0c825f3b618a88d60c35488228bb0ccefebb0cc
+----------------------------------------
+ui/__pycache__/__init__.cpython-311.pyc
+Size: 218 B
+SHA256: 1548c271fa0f34d1b5d813b83f470812bcec5c19c756ecee8386ffd25f8c3226
+----------------------------------------
+ui/__pycache__/test_ui_smoke.cpython-311-pytest-9.1.1.pyc
+Size: 5.7 KB
+SHA256: 9583f7973310a53b6ca0f9f697ad447671d8e6226e3fc6557e0bf058650f712a
+----------------------------------------
+ui/test_ui_smoke.py
+Size: 1.4 KB
+SHA256: b63bae110c7144d9e2178a5fce4f7e198ed25ea64d678337038a2dfd955755b1
+----------------------------------------
+unit/__init__.py
+Size: 39 B
+SHA256: a1089f292a66c6c171dd7d593ca6b5c6ec689c6ae5c3d71fee0ebea9345cc708
+----------------------------------------
+unit/__pycache__/__init__.cpython-311.pyc
+Size: 222 B
+SHA256: ef15260313d326e8d7ca423264c1bcf5406b6e54c422a8ce45a8a0f02ebf9c99
+----------------------------------------
+unit/__pycache__/test_acquisition.cpython-311-pytest-9.1.1.pyc
+Size: 63.0 KB
+SHA256: 405dadc6d5615a0bda0c4c3a35994ed94a613f869421f42b7af1a0be8fc4056b
+----------------------------------------
+unit/__pycache__/test_acquisition_orchestrator.cpython-311-pytest-9.1.1.pyc
+Size: 46.5 KB
+SHA256: 176692761e914a0aa77efe889bfbf4546472ad83ef5f73d10e52db02d3e34a31
+----------------------------------------
+unit/__pycache__/test_acquisition_reporting.cpython-311-pytest-9.1.1.pyc
+Size: 37.4 KB
+SHA256: cebd8223a040116469b41ba4d9a9f9c305cf08573121c0dedb256cfd569eab7a
+----------------------------------------
+unit/__pycache__/test_app_state.cpython-311-pytest-9.1.1.pyc
+Size: 15.7 KB
+SHA256: b74dba3696cb30ed30763f56b5ff2df0292f7533d4bd9ec898bdc182ed405d15
+----------------------------------------
+unit/__pycache__/test_config.cpython-311-pytest-9.1.1.pyc
+Size: 14.5 KB
+SHA256: 7aa57fe98176567d51eed5563c9217bab80ba4d804c00b83638916149cf4bfa9
+----------------------------------------
+unit/__pycache__/test_constants.cpython-311-pytest-9.1.1.pyc
+Size: 30.1 KB
+SHA256: 885e3658ceb0a133504a635ff0b65113a53e06e7b3c9868a33e8991a29c8ecf2
+----------------------------------------
+unit/__pycache__/test_duplicates.cpython-311-pytest-9.1.1.pyc
+Size: 34.1 KB
+SHA256: b584e8dc4ebd92da04e9af2fa950835f957d589c3ecd296212d5489c519a7b03
+----------------------------------------
+unit/__pycache__/test_event_bus.cpython-311-pytest-9.1.1.pyc
+Size: 5.5 KB
+SHA256: 567b6f6db42e044ec7236dd9b2412524f72c6cc488cd09e761026fd14f94e4f6
+----------------------------------------
+unit/__pycache__/test_export_engine_v2_hardening.cpython-311-pytest-9.1.1.pyc
+Size: 79.2 KB
+SHA256: 3a70f53e3896c14dcfdc44a70980053725780963f5c81eeaf7046f91a6a3764a
+----------------------------------------
+unit/__pycache__/test_export_history.cpython-311-pytest-9.1.1.pyc
+Size: 17.7 KB
+SHA256: 73f3261c253cb0e8a4d6efea9488db8bab29a99be0b4578104b8cac9c5a25068
+----------------------------------------
+unit/__pycache__/test_export_service.cpython-311-pytest-9.1.1.pyc
+Size: 56.9 KB
+SHA256: a5a05b5dc2ca6da48308dd2e6e335dd3794706455255f48ff02234fe50d67d5b
+----------------------------------------
+unit/__pycache__/test_export_sprint2.cpython-311-pytest-9.1.1.pyc
+Size: 28.3 KB
+SHA256: 7aa06363027edd89eb2f9ae0471b468f6ae1ac4a32c6abe10aee78a029a73589
+----------------------------------------
+unit/__pycache__/test_forensic_status_preservation.cpython-311-pytest-9.1.1.pyc
+Size: 24.9 KB
+SHA256: b9ba17a6d827de464e7d91307c96faab7b779e24d9242252a520c5a8da507c9e
+----------------------------------------
+unit/__pycache__/test_formatters.cpython-311-pytest-9.1.1.pyc
+Size: 16.1 KB
+SHA256: 087362ee4b0f1407ea00674e31b476bfa52f3c15902bd8a2ae85337fbd88f152
+----------------------------------------
+unit/__pycache__/test_history.cpython-311-pytest-9.1.1.pyc
+Size: 12.7 KB
+SHA256: 045f05fbf8277c5478828f17b3cd87f9abeb7e46d5b8736fb5618450340d0aed
+----------------------------------------
+unit/__pycache__/test_history_service_limit.cpython-311-pytest-9.1.1.pyc
+Size: 8.8 KB
+SHA256: 476916e3309e14ec864c61bcb9b0bda77bc24759812e48153b308cb8b889681e
+----------------------------------------
+unit/__pycache__/test_logging.cpython-311-pytest-9.1.1.pyc
+Size: 15.1 KB
+SHA256: 3e97d4c71f4b2cfa4751dd2aa161807e0e2a7cf8db3be5d3bdd0cec7a592bba4
+----------------------------------------
+unit/__pycache__/test_manifest_completeness.cpython-311-pytest-9.1.1.pyc
+Size: 17.2 KB
+SHA256: 912f5e4efa516f32c9f945e5c8f241a2b372cef38e9fdf2530f01a19f1950872
+----------------------------------------
+unit/__pycache__/test_manifest_layer.cpython-311-pytest-9.1.1.pyc
+Size: 10.0 KB
+SHA256: bd0331d04f0858893dc591dc84915cfffa8ba6908ca0ed0f647fa98c99d211f2
+----------------------------------------
+unit/__pycache__/test_models.cpython-311-pytest-9.1.1.pyc
+Size: 8.5 KB
+SHA256: 5e1c494e9eb1d0ec20dc13c2d1059e5befdf7e2ac041e673f5c9acc16f90e965
+----------------------------------------
+unit/__pycache__/test_paths.cpython-311-pytest-9.1.1.pyc
+Size: 23.2 KB
+SHA256: d57de15773e907a5512532f4727768e093e2f060d23f4cd54fea3a3cd016fc42
+----------------------------------------
+unit/__pycache__/test_reader_engine_parity.cpython-311-pytest-9.1.1.pyc
+Size: 27.3 KB
+SHA256: 495aec157c49ce7094c7d39f6049cd8a2022c9fcfb9b10916b52f47d86187916
+----------------------------------------
+unit/__pycache__/test_scan_service.cpython-311-pytest-9.1.1.pyc
+Size: 20.3 KB
+SHA256: 95e16aae13bd2389310c3fc896f6ef7ea3ead8eb2578ab4578983efb01c9bfa8
+----------------------------------------
+unit/__pycache__/test_session_cache.cpython-311-pytest-9.1.1.pyc
+Size: 27.8 KB
+SHA256: 77fe4ccb6d9e2669e8825a7c2573138238ddf8bc6a41b34aad2dbabc210f86cc
+----------------------------------------
+unit/__pycache__/test_themes.cpython-311-pytest-9.1.1.pyc
+Size: 30.9 KB
+SHA256: b25ff555796cb332bfea1658a33847d0634c65536addff2ed3f649c5ee34d912
+----------------------------------------
+unit/__pycache__/test_time_utils.cpython-311-pytest-9.1.1.pyc
+Size: 17.2 KB
+SHA256: 1e7d02fe5e815177befee860c2be2f769f72f1480a7b126884a7a4e9c5fae12a
+----------------------------------------
+unit/__pycache__/test_validators.cpython-311-pytest-9.1.1.pyc
+Size: 12.2 KB
+SHA256: 0627fe9b89d46a96f555d377f1110a6e367058c92ef5266e55a6f480e47b3a8e
+----------------------------------------
+unit/__pycache__/test_verification_models.cpython-311-pytest-9.1.1.pyc
+Size: 24.9 KB
+SHA256: ce1a9f0642159c48545acaebf5686e3c60368496dc2d090b7b3d1ca2a83d12f8
+----------------------------------------
+unit/test_acquisition.py
+Size: 9.6 KB
+SHA256: cd99623eb1450ddc18a5a4ea2132cd6fe43288195166f135470ea4d21e0ad770
+----------------------------------------
+unit/test_acquisition_orchestrator.py
+Size: 9.7 KB
+SHA256: 076c138e7d53d2702df8c03e8d72c622387670bb1a5206ad5f8fec762ad92b52
+----------------------------------------
+unit/test_acquisition_reporting.py
+Size: 7.5 KB
+SHA256: 410cf7e98fe86bd7325760a16d95ce1350d1cf454bb2e2cac983b9c31e47c37a
+----------------------------------------
+unit/test_app_state.py
+Size: 1.7 KB
+SHA256: d6ad956c599d9e4e8c5655345d5c04ae8f7fdca2866bdba2c786a8487bdbeded
+----------------------------------------
+unit/test_config.py
+Size: 1.9 KB
+SHA256: 5445a12e5c6fa29b205e1199080238763213b22c84c3d1667a43d04fe46575bb
+----------------------------------------
+unit/test_constants.py
+Size: 2.8 KB
+SHA256: 20af1e729ae0648f29ff09dc2a7c1b296eeee2378677ab535074232cff62371a
+----------------------------------------
+unit/test_duplicates.py
+Size: 7.1 KB
+SHA256: cb6d62eba06e0e11770e9cced9c06b45b7ee47fbfe028b9806d98bae61b80b56
+----------------------------------------
+unit/test_event_bus.py
+Size: 1.0 KB
+SHA256: 1bfb2df2aebd9c9e4eac85f35e1457d6315c5e63db6cd844d91e828c5ea22064
+----------------------------------------
+unit/test_export_engine_v2_hardening.py
+Size: 17.3 KB
+SHA256: a893a018dc9c36f6a2ee4c92edb1525b6c357b040b18d269f7f0709d92f5c9e0
+----------------------------------------
+unit/test_export_history.py
+Size: 3.3 KB
+SHA256: 8d0e5d34727f59054d004cfe51d8bda66525598ece551d009c79d39663c0e1e3
+----------------------------------------
+unit/test_export_service.py
+Size: 15.6 KB
+SHA256: 1ead0946451f798c30f33aa3ce30a68362dbc61eeac469cf555c6dffb7798ad2
+----------------------------------------
+unit/test_export_sprint2.py
+Size: 6.0 KB
+SHA256: 9e57b946ccb66d975075f61ef40277a8cafb7bc9eb67562460891c1ffec92eff
+----------------------------------------
+unit/test_forensic_status_preservation.py
+Size: 6.4 KB
+SHA256: dfcb422ce0932b46bf7dd20a9c05e36e1da8d6cdde9f7119dabdcedafa4aa193
+----------------------------------------
+unit/test_formatters.py
+Size: 1.7 KB
+SHA256: 091b4538deed38846d4571e6144c3b84f814de6eafb9294061c9080325ed6420
+----------------------------------------
+unit/test_history.py
+Size: 1.7 KB
+SHA256: b052d1a5c43f37771604a7f616a16027b0f1a9f94acad3abc1559fe3b8f7686e
+----------------------------------------
+unit/test_history_service_limit.py
+Size: 1.5 KB
+SHA256: 89708e2ed34427f4560a59e3c761b28e436a6743fadd6374887f1cf117b1e3e6
+----------------------------------------
+unit/test_logging.py
+Size: 3.8 KB
+SHA256: 16774738a102451cd288ec0725f33313392a5ff8019fc25a08557189a9f29dc4
+----------------------------------------
+unit/test_manifest_completeness.py
+Size: 6.3 KB
+SHA256: db4d3b1713b33268338c27c859789fbe2a4a2e1046dade3134ef6fe8f7167f25
+----------------------------------------
+unit/test_manifest_layer.py
+Size: 3.0 KB
+SHA256: 7e1f92be9edaef9ac2aada00967e0379751895aa71e7c466b376b090fc3bee34
+----------------------------------------
+unit/test_models.py
+Size: 1.1 KB
+SHA256: 4cf50ee20b6d89422338e0cc62fcef2df06161245265a713a0e9903472fa433f
+----------------------------------------
+unit/test_paths.py
+Size: 2.8 KB
+SHA256: 4f99c052c0cbf66c066b61b391a3223d9c9e8f2cb3d162127a7595003e475b12
+----------------------------------------
+unit/test_reader_engine_parity.py
+Size: 5.5 KB
+SHA256: e0ea267aec748adf4710c44c5d7695207729a617e93da08fd72d5e5ac4e8fd6e
+----------------------------------------
+unit/test_scan_service.py
+Size: 3.2 KB
+SHA256: e31c3c3d0ba2c8d8797233ccb542f14d7fbe49159aafe4c50b2243e782cc1e31
+----------------------------------------
+unit/test_session_cache.py
+Size: 4.2 KB
+SHA256: ae02091cfd2bbabe07caaf3dff864097f247a659413b2d0622971cda82e8a8f9
+----------------------------------------
+unit/test_themes.py
+Size: 3.8 KB
+SHA256: 5478a92fab4cb86590579d93cd82f027d71ec05f483e889bcd405cf75ad06f78
+----------------------------------------
+unit/test_time_utils.py
+Size: 1.8 KB
+SHA256: aadf68e9d750a00e626fd15faf076108bc017cfe3f607b82ff9822ec4d3bca30
+----------------------------------------
+unit/test_validators.py
+Size: 1.7 KB
+SHA256: 76b80103838c50234f61d7d5d94e666a317e0c46504a96ab136ca50ded39bf43
+----------------------------------------
+unit/test_verification_models.py
+Size: 2.4 KB
+SHA256: 7837c99360a1c5bc2cf8801ac3af992b72ca004fce5b162bd38683b56b426920
+----------------------------------------
+
+Summary
+----------------------------------------
+Folders scanned    : 16
+Files discovered   : 100
+Successfully hashed: 100
+Skipped            : 0
+Errors             : 0
+Elapsed time       : 0.14 s
+----------------------------------------

@@ -7,16 +7,7 @@ from PySide6.QtGui import QFontMetrics, QPixmap
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
 from app.ui.icons import make_pixmap
-
-# Maps semantic variant names to concrete color hex values.
-# Status colors are identical in light and dark themes (defined in ThemeColors defaults),
-# so this mapping is safe without runtime theme access.
-_VARIANT_COLORS: dict[str, str] = {
-    "success": "#16a34a",
-    "warning": "#d97706",
-    "error": "#dc2626",
-    "info": "#2563eb",
-}
+from app.ui.themes.theme_manager import current_theme
 
 
 class StatCard(QFrame):
@@ -64,22 +55,23 @@ class StatCard(QFrame):
         outer_layout.setContentsMargins(0, 0, 0, 0)
         outer_layout.setSpacing(0)
 
+        t = current_theme()
         content_widget = QWidget()
         content_layout = QHBoxLayout(content_widget)
         content_layout.setContentsMargins(14, 10, 14, 10)
-        content_layout.setSpacing(10)
+        content_layout.setSpacing(t.spacing.field_gap)
 
         # Icon — plain inline label, no circular background
         self._icon_label = None
         if isinstance(icon_name, QPixmap):
             self._icon_label = QLabel()
             self._icon_label.setPixmap(icon_name)
-            self._icon_label.setFixedSize(18, 18)
+            self._icon_label.setFixedSize(t.sizing.icon_ml, t.sizing.icon_ml)
             content_layout.addWidget(self._icon_label, 0, Qt.AlignmentFlag.AlignVCenter)
         elif icon_name:
             self._icon_label = QLabel()
-            self._icon_label.setPixmap(make_pixmap(icon_name, tone=tone, size=18))
-            self._icon_label.setFixedSize(18, 18)
+            self._icon_label.setPixmap(make_pixmap(icon_name, tone=tone, size=t.sizing.icon_ml))
+            self._icon_label.setFixedSize(t.sizing.icon_ml, t.sizing.icon_ml)
             content_layout.addWidget(self._icon_label, 0, Qt.AlignmentFlag.AlignVCenter)
 
         # Text stack: value on top, caption below
@@ -102,9 +94,15 @@ class StatCard(QFrame):
         content_layout.addLayout(text_box, 1)
         outer_layout.addWidget(content_widget, 1)
 
-        # Colored bottom border — concrete hex values, no var() references
-        if variant != "default" and variant in _VARIANT_COLORS:
-            color = _VARIANT_COLORS[variant]
+        # Colored bottom border — semantic token values, no var() references
+        _variant_colors = {
+            "success": t.colors.status_success,
+            "warning": t.colors.status_warning,
+            "error": t.colors.status_error,
+            "info": t.colors.status_info,
+        }
+        if variant != "default" and variant in _variant_colors:
+            color = _variant_colors[variant]
             self._bottom_border = QFrame()
             self._bottom_border.setFixedHeight(3)
             self._bottom_border.setStyleSheet(

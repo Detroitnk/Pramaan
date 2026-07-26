@@ -9,6 +9,17 @@ and clean hover/press states.
 Soft shadows are *not* expressed here (Qt QSS has no ``box-shadow``); they are
 applied by :mod:`app.ui.effects`. Keeping :meth:`build_stylesheet` free of any Qt
 import also lets it be unit-tested headlessly.
+
+Global accessor
+~~~~~~~~~~~~~~~
+After the first :meth:`ThemeManager.apply` call, layout and component code can
+retrieve the active theme anywhere via::
+
+    from app.ui.themes.theme_manager import current_theme
+    s = current_theme().spacing
+
+This avoids passing the theme through every constructor while keeping a single
+source of truth.
 """
 
 from __future__ import annotations
@@ -22,6 +33,21 @@ from app.ui.themes.light import LIGHT_THEME
 logger = logging.getLogger(__name__)
 
 _THEMES: dict[str, Theme] = {"dark": DARK_THEME, "light": LIGHT_THEME}
+
+# ---------------------------------------------------------------------------
+# Module-level theme accessor
+# ---------------------------------------------------------------------------
+
+_current_theme: Theme = LIGHT_THEME
+
+
+def current_theme() -> Theme:
+    """Return the currently active theme.
+
+    Safe to call from any layout or component code.  Returns ``LIGHT_THEME``
+    until :meth:`ThemeManager.apply` has been called at least once.
+    """
+    return _current_theme
 
 
 class ThemeManager:
@@ -55,8 +81,11 @@ class ThemeManager:
         theme (icons are built during window construction, which happens after
         this call in the startup sequence).
         """
+        global _current_theme  # noqa: PLW0603
+
         theme = self.resolve(name)
         self._theme = theme
+        _current_theme = theme
         app.setStyleSheet(self.build_stylesheet(theme, font_size, density))
 
         # Recolor icons to the theme (lazy import keeps this module Qt-free for
@@ -73,7 +102,15 @@ class ThemeManager:
             status_error=theme.colors.status_error,
             status_info=theme.colors.status_info,
         )
-        logger.info("Theme changed", extra={"theme": theme.name})
+        logger.info(
+            "Theme changed\n"
+            "  UI Typography\n"
+            "    Primary : %s\n"
+            "    Mono    : %s",
+            theme.typography.font_family,
+            theme.typography.mono_family,
+            extra={"theme": theme.name}
+        )
         return theme
 
     def build_stylesheet(self, theme: Theme, font_size: int = 13, density: str = "comfortable") -> str:
@@ -81,16 +118,15 @@ class ThemeManager:
         c = theme.colors
         t = theme.typography
         s = theme.spacing
-        r = theme.radius
-        rsm = theme.radius_sm
-        rlg = theme.radius_lg
-        
+        rad = theme.radius
+        sz = theme.sizing
+
         # Apply scaling based on density
         scale = 0.75 if density == "compact" else (1.25 if density == "spacious" else 1.0)
         s_xs = max(1, int(s.xs * scale))
         s_sm = max(2, int(s.sm * scale))
         s_md = max(4, int(s.md * scale))
-        
+
         # Apply font size offsets
         font_diff = font_size - t.body
         t_body = max(1, font_size)
@@ -98,7 +134,10 @@ class ThemeManager:
         t_heading_1 = max(1, t.heading_1 + font_diff)
         t_heading_2 = max(1, t.heading_2 + font_diff)
         t_heading_3 = max(1, t.heading_3 + font_diff)
+        t_title = max(1, t.title + font_diff)
+        t_body_small = max(9, t.body_small + font_diff)
         t_caption = max(9, t.caption + font_diff)
+        t_overline = max(8, t.overline + font_diff)
         t_mono = max(9, t.mono + font_diff)
 
         return f"""
@@ -118,33 +157,36 @@ QToolTip {{
     color: {c.text_primary};
     border: 1px solid {c.border};
     padding: {s_xs}px {s_sm}px;
-    border-radius: {rsm}px;
+    border-radius: {rad.sm}px;
 }}
 
 /* ---- Typographic roles ---- */
 QLabel {{ background: transparent; }}
-QLabel[role="display"]   {{ font-size: {t_display}px;   font-weight: {t.weight_bold}; }}
-QLabel[role="h1"]        {{ font-size: {t_heading_1}px; font-weight: {t.weight_bold}; }}
-QLabel[role="h2"]        {{ font-size: {t_heading_2}px; font-weight: {t.weight_semibold}; }}
-QLabel[role="h3"]        {{ font-size: {t_heading_3}px; font-weight: {t.weight_semibold}; }}
-QLabel[role="secondary"] {{ color: {c.text_secondary}; }}
-QLabel[role="muted"]     {{ color: {c.text_muted}; }}
-QLabel[role="caption"]   {{ color: {c.text_muted}; font-size: {t_caption}px; font-weight: {t.weight_medium}; }}
-QLabel[role="stat"]      {{ font-size: {t_display}px; font-weight: {t.weight_bold}; color: {c.text_primary}; }}
-QLabel[role="mono"]      {{ font-family: {t.mono_family}; font-size: {t_mono}px; color: {c.text_secondary}; }}
-QLabel[role="error"]     {{ font-size: {t_heading_3}px; font-weight: {t.weight_bold}; color: {c.status_error}; }}
-QLabel[role="success"]   {{ font-size: {t_heading_3}px; font-weight: {t.weight_bold}; color: {c.status_success}; }}
+QLabel[role="display"]    {{ font-size: {t_display}px;   font-weight: {t.weight_bold}; }}
+QLabel[role="h1"]         {{ font-size: {t_heading_1}px; font-weight: {t.weight_bold}; }}
+QLabel[role="h2"]         {{ font-size: {t_heading_2}px; font-weight: {t.weight_semibold}; }}
+QLabel[role="h3"]         {{ font-size: {t_heading_3}px; font-weight: {t.weight_semibold}; }}
+QLabel[role="title"]      {{ font-size: {t_title}px;     font-weight: {t.weight_semibold}; }}
+QLabel[role="bodyStrong"] {{ font-weight: {t.weight_semibold}; }}
+QLabel[role="secondary"]  {{ color: {c.text_secondary}; }}
+QLabel[role="muted"]      {{ color: {c.text_muted}; }}
+QLabel[role="caption"]    {{ color: {c.text_muted}; font-size: {t_caption}px; font-weight: {t.weight_medium}; }}
+QLabel[role="overline"]   {{ color: {c.text_muted}; font-size: {t_overline}px; font-weight: {t.weight_semibold}; letter-spacing: 1px; text-transform: uppercase; }}
+QLabel[role="stat"]       {{ font-size: {t_display}px; font-weight: {t.weight_bold}; color: {c.text_primary}; }}
+QLabel[role="mono"]       {{ font-family: {t.mono_family}; font-size: {t_mono}px; color: {c.text_secondary}; }}
+QLabel[role="error"]      {{ font-size: {t_heading_3}px; font-weight: {t.weight_bold}; color: {c.status_error}; }}
+QLabel[role="success"]    {{ font-size: {t_heading_3}px; font-weight: {t.weight_bold}; color: {c.status_success}; }}
 
 /* ============================ Cards ============================ */
 QFrame[role="card"], QFrame[role="panel"] {{
     background-color: {c.bg_surface};
     border: 1px solid {c.border};
-    border-radius: {rlg}px;
+    border-radius: {rad.lg}px;
 }}
 QFrame[role="tile"] {{
     background-color: {c.bg_surface};
     border: 1px solid {c.border};
-    border-radius: {r}px;
+    border-radius: {rad.md}px;
 }}
 QFrame[role="separator"] {{ background-color: {c.border}; max-height: 1px; border: none; }}
 
@@ -152,7 +194,7 @@ QFrame[role="separator"] {{ background-color: {c.border}; max-height: 1px; borde
 QFrame[role="source-option"] {{
     background-color: {c.bg_surface};
     border: 1px solid {c.border};
-    border-radius: {r}px;
+    border-radius: {rad.md}px;
 }}
 QFrame[role="source-option"]:hover {{ background-color: {c.bg_hover}; border-color: {c.border_strong}; }}
 QFrame[role="source-option"][checked="true"] {{
@@ -165,7 +207,7 @@ QPushButton[role="format-option"] {{
     background-color: {c.bg_surface};
     color: {c.text_primary};
     border: 1px solid {c.border};
-    border-radius: {rlg}px;
+    border-radius: {rad.lg}px;
     text-align: left;
     padding: 12px;
 }}
@@ -178,7 +220,7 @@ QPushButton[role="algo-chip"] {{
     background-color: {c.bg_surface};
     color: {c.text_secondary};
     border: 1px solid {c.border};
-    border-radius: {r}px;
+    border-radius: {rad.md}px;
     padding: 6px 12px;
     text-align: left;
     font-weight: 500;
@@ -186,20 +228,20 @@ QPushButton[role="algo-chip"] {{
 QPushButton[role="algo-chip"]:hover {{ border-color: {c.border_strong}; }}
 QPushButton[role="algo-chip"]:checked {{
     background-color: {c.accent};
-    color: white;
+    color: {c.text_on_accent};
     border: 1px solid {c.accent};
 }}
 QPushButton[role="algo-chip"]:disabled {{ opacity: 0.5; }}
 
-QFrame[role="summary-card"] {{ background-color: {c.bg_subtle}; border: 1px solid {c.border}; border-radius: {rlg}px; }}
-QFrame[role="preview-card"] {{ background-color: {c.bg_subtle}; border: 1px solid {c.border}; border-radius: {rlg}px; }}
+QFrame[role="summary-card"] {{ background-color: {c.bg_subtle}; border: 1px solid {c.border}; border-radius: {rad.lg}px; }}
+QFrame[role="preview-card"] {{ background-color: {c.bg_subtle}; border: 1px solid {c.border}; border-radius: {rad.lg}px; }}
 
 /* ============================ Buttons ============================ */
 QPushButton {{
     background-color: {c.bg_surface};
     color: {c.text_primary};
     border: 1px solid {c.border};
-    border-radius: {rsm}px;
+    border-radius: {rad.sm}px;
     padding: 8px 24px;
     font-weight: {t.weight_medium};
 }}
@@ -212,7 +254,7 @@ QPushButton[variant="primary"] {{
     background-color: {c.accent};
     color: {c.text_on_accent};
     border: 1px solid {c.accent};
-    border-radius: {rsm}px;
+    border-radius: {rad.sm}px;
     padding: 8px 24px;
     font-weight: {t.weight_semibold};
 }}
@@ -240,7 +282,7 @@ QToolButton {{
     background-color: transparent;
     color: {c.text_secondary};
     border: 1px solid transparent;
-    border-radius: {rsm}px;
+    border-radius: {rad.sm}px;
     padding: 7px 12px;
     font-weight: {t.weight_medium};
 }}
@@ -268,7 +310,7 @@ QPushButton[role="nav"] {{
     background-color: transparent;
     color: {c.text_secondary};
     border: none;
-    border-radius: {rsm}px;
+    border-radius: {rad.sm}px;
     padding: 9px 12px;
     text-align: left;
     font-weight: {t.weight_medium};
@@ -285,7 +327,7 @@ QLineEdit, QSpinBox, QComboBox {{
     background-color: {c.bg_subtle};
     color: {c.text_primary};
     border: 1px solid {c.border};
-    border-radius: {rsm}px;
+    border-radius: {rad.sm}px;
     padding: 9px 12px;
     selection-background-color: {c.accent};
     selection-color: {c.text_on_accent};
@@ -296,7 +338,7 @@ QComboBox::drop-down {{ border: none; width: 26px; }}
 QComboBox QAbstractItemView {{
     background-color: {c.bg_elevated};
     border: 1px solid {c.border};
-    border-radius: {rsm}px;
+    border-radius: {rad.sm}px;
     selection-background-color: {c.accent_subtle};
     selection-color: {c.accent};
     padding: {s_xs}px;
@@ -306,7 +348,7 @@ QComboBox QAbstractItemView {{
 /* ============================ Checkboxes ============================ */
 QCheckBox {{ spacing: {s_sm}px; color: {c.text_primary}; padding: 3px 0; }}
 QCheckBox::indicator {{
-    width: 18px; height: 18px;
+    width: {sz.checkbox_size}px; height: {sz.checkbox_size}px;
     border: 1.5px solid {c.border_strong};
     border-radius: 5px;
     background-color: {c.bg_surface};
@@ -327,7 +369,7 @@ QTableView {{
     outline: none;
 }}
 QTableView::item {{
-    padding: 12px 16px;
+    padding: {s.table_cell_v}px {s.table_cell_h}px;
     border: none;
     border-bottom: 1px solid {c.bg_subtle};
 }}
@@ -337,7 +379,7 @@ QHeaderView {{ background-color: transparent; border: none; }}
 QHeaderView::section {{
     background-color: {c.bg_surface};
     color: {c.text_muted};
-    padding: 12px 16px;
+    padding: {s.table_cell_v}px {s.table_cell_h}px;
     border: none;
     border-bottom: 1px solid {c.border_strong};
     border-right: 1px solid transparent;
@@ -347,23 +389,12 @@ QHeaderView::section {{
 QHeaderView::section:hover {{ color: {c.text_secondary}; background-color: {c.bg_hover}; }}
 QTableCornerButton::section {{ background-color: {c.bg_surface}; border: none; }}
 
-/* Calendar popup: reset the aggressive data-table padding/borders that
-   otherwise bleed in from QTableView/QAbstractItemView and crush the cells. */
-QCalendarWidget QAbstractItemView:item {{
-    padding: 0px;
-    border: none;
-    min-height: 0px;
-}}
-QCalendarWidget QWidget {{
-    min-height: 0px;
-}}
-
 /* ============================ Progress ============================ */
 QProgressBar {{
     background-color: {c.bg_subtle};
     border: none;
     border-radius: 5px;
-    height: 8px;
+    height: {sz.progress_height}px;
     text-align: center;
     color: transparent;
 }}
@@ -371,13 +402,13 @@ QProgressBar::chunk {{ background-color: {c.accent}; border-radius: 5px; }}
 QProgressBar[variant="success"]::chunk {{ background-color: {c.status_success}; }}
 
 /* ============================ Scrollbars ============================ */
-QScrollBar:vertical {{ background: transparent; width: 10px; margin: 2px; }}
+QScrollBar:vertical {{ background: transparent; width: {sz.scrollbar_width}px; margin: 2px; }}
 QScrollBar::handle:vertical {{ background: {c.border_strong}; border-radius: 3px; min-height: 28px; }}
 QScrollBar::handle:vertical:hover {{ background: {c.text_muted}; }}
 QScrollBar::handle:vertical:pressed {{ background: {c.text_secondary}; }}
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0; }}
 QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{ background: transparent; }}
-QScrollBar:horizontal {{ background: transparent; height: 10px; margin: 2px; }}
+QScrollBar:horizontal {{ background: transparent; height: {sz.scrollbar_width}px; margin: 2px; }}
 QScrollBar::handle:horizontal {{ background: {c.border_strong}; border-radius: 3px; min-width: 28px; }}
 QScrollBar::handle:horizontal:hover {{ background: {c.text_muted}; }}
 QScrollBar::handle:horizontal:pressed {{ background: {c.text_secondary}; }}
@@ -386,16 +417,16 @@ QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {{ background: 
 
 /* ============================ Menus ============================ */
 QMenuBar {{ background-color: {c.bg_surface}; color: {c.text_secondary}; border-bottom: 1px solid {c.border}; padding: 2px 4px; }}
-QMenuBar::item {{ background: transparent; padding: 6px 12px; border-radius: {rsm}px; }}
+QMenuBar::item {{ background: transparent; padding: 6px 12px; border-radius: {rad.sm}px; }}
 QMenuBar::item:selected {{ background-color: {c.bg_hover}; color: {c.text_primary}; }}
 QMenu {{
     background-color: {c.bg_elevated};
     color: {c.text_primary};
     border: 1px solid {c.border};
-    border-radius: {r}px;
+    border-radius: {rad.md}px;
     padding: {s_xs}px;
 }}
-QMenu::item {{ padding: 8px 22px; border-radius: {rsm}px; }}
+QMenu::item {{ padding: 8px 22px; border-radius: {rad.sm}px; }}
 QMenu::item:selected {{ background-color: {c.accent_subtle}; color: {c.accent}; }}
 QMenu::separator {{ height: 1px; background: {c.border}; margin: {s_xs}px {s_sm}px; }}
 
@@ -410,16 +441,16 @@ QLabel[status="info"]    {{ color: {c.status_info};    font-weight: {t.weight_se
 QLabel[status="neutral"] {{ color: {c.status_neutral}; font-weight: {t.weight_semibold}; }}
 
 /* Status dot indicator (small colored pill). */
-QLabel[dot="ready"]    {{ color: {c.status_success}; font-size: 14px; }}
-QLabel[dot="busy"]     {{ color: {c.accent};         font-size: 14px; }}
-QLabel[dot="error"]    {{ color: {c.status_error};   font-size: 14px; }}
-QLabel[dot="idle"]     {{ color: {c.text_muted};     font-size: 14px; }}
+QLabel[dot="ready"]    {{ color: {c.status_success}; font-size: {t_title}px; }}
+QLabel[dot="busy"]     {{ color: {c.accent};         font-size: {t_title}px; }}
+QLabel[dot="error"]    {{ color: {c.status_error};   font-size: {t_title}px; }}
+QLabel[dot="idle"]     {{ color: {c.text_muted};     font-size: {t_title}px; }}
 
 /* Chip (algorithm family header / soft badge). */
 QLabel[role="chip"] {{
     color: {c.accent};
     background-color: {c.accent_subtle};
-    border-radius: {rsm}px;
+    border-radius: {rad.sm}px;
     padding: 3px 10px;
     font-size: {t_caption}px;
     font-weight: {t.weight_semibold};

@@ -37,6 +37,7 @@ from app.ui.components.progress_panel import ProgressPanel
 from app.ui.dialogs.error_dialog import ErrorDialog
 from app.ui.dialogs.hash_details_dialog import HashDetailsDialog
 from app.ui.icons import make_icon, make_pixmap
+from app.ui.themes.theme_manager import current_theme
 from app.utils import validators
 from app.utils.formatters import format_duration
 
@@ -50,18 +51,20 @@ class _FolderDropZone(QFrame):
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
+        t = current_theme()
         self.setProperty("role", "card")
         self.setAcceptDrops(True)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(24, 20, 24, 20)
-        outer.setSpacing(10)
+        outer.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
+        outer.setSpacing(t.spacing.field_gap)
 
         # Header.
         header = QHBoxLayout()
+        # Defer exception: Spacing 8 has no semantic layout token.
         header.setSpacing(8)
         icon_label = QLabel()
-        icon_label.setPixmap(make_pixmap("folder-open", tone="accent", size=18))
+        icon_label.setPixmap(make_pixmap("folder-open", tone="accent", size=t.sizing.icon_ml))
         header.addWidget(icon_label)
         title = QLabel("Folder to Verify")
         title.setProperty("role", "h3")
@@ -71,6 +74,7 @@ class _FolderDropZone(QFrame):
 
         # Input row.
         input_row = QHBoxLayout()
+        # Defer exception: Spacing 8 has no semantic layout token.
         input_row.setSpacing(8)
 
         self.path_edit = QLineEdit()
@@ -80,8 +84,8 @@ class _FolderDropZone(QFrame):
         input_row.addWidget(self.path_edit, 1)
 
         self.browse_btn = QPushButton("  Browse")
-        self.browse_btn.setIcon(make_icon("folder", tone="primary"))
-        self.browse_btn.setIconSize(QSize(16, 16))
+        self.browse_btn.setIcon(make_icon("folder", tone="primary", size=t.sizing.icon_md))
+        self.browse_btn.setIconSize(QSize(t.sizing.icon_md, t.sizing.icon_md))
         self.browse_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         input_row.addWidget(self.browse_btn)
         outer.addLayout(input_row)
@@ -113,18 +117,20 @@ class _FileDropZone(QFrame):
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
+        t = current_theme()
         self.setProperty("role", "card")
         self.setAcceptDrops(True)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(24, 20, 24, 20)
-        outer.setSpacing(10)
+        outer.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
+        outer.setSpacing(t.spacing.field_gap)
 
         # Header.
         header = QHBoxLayout()
+        # Defer exception: Spacing 8 has no semantic layout token.
         header.setSpacing(8)
         icon_label = QLabel()
-        icon_label.setPixmap(make_pixmap("file-document", tone="accent", size=18))
+        icon_label.setPixmap(make_pixmap("file-document", tone="accent", size=t.sizing.icon_ml))
         header.addWidget(icon_label)
         title = QLabel("Reference Report")
         title.setProperty("role", "h3")
@@ -134,6 +140,7 @@ class _FileDropZone(QFrame):
 
         # Input row.
         input_row = QHBoxLayout()
+        # Defer exception: Spacing 8 has no semantic layout token.
         input_row.setSpacing(8)
 
         self.path_edit = QLineEdit()
@@ -143,8 +150,8 @@ class _FileDropZone(QFrame):
         input_row.addWidget(self.path_edit, 1)
 
         self.browse_btn = QPushButton("  Browse")
-        self.browse_btn.setIcon(make_icon("file", tone="primary"))
-        self.browse_btn.setIconSize(QSize(16, 16))
+        self.browse_btn.setIcon(make_icon("file", tone="primary", size=t.sizing.icon_md))
+        self.browse_btn.setIconSize(QSize(t.sizing.icon_md, t.sizing.icon_md))
         self.browse_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         input_row.addWidget(self.browse_btn)
         outer.addLayout(input_row)
@@ -199,14 +206,16 @@ class VerifyView(QWidget):
         wrapper.setContentsMargins(0, 0, 0, 0)
         wrapper.addWidget(scroll)
 
+        t = current_theme()
         root = QVBoxLayout(scroll_content)
-        root.setContentsMargins(28, 28, 28, 28)
-        root.setSpacing(16)
+        root.setContentsMargins(t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin)
+        root.setSpacing(t.spacing.section_gap)
 
         # -- Page header --
         header = QHBoxLayout()
-        header.setSpacing(16)
+        header.setSpacing(t.spacing.section_gap)
         title_col = QVBoxLayout()
+        # Defer exception: Spacing 4 has no semantic layout token.
         title_col.setSpacing(4)
         title = QLabel("Verify Folder Integrity")
         title.setProperty("role", "h1")
@@ -227,8 +236,8 @@ class VerifyView(QWidget):
         self._manifest_info.setProperty("role", "card")
         self._manifest_info.setVisible(False)
         info_layout = QVBoxLayout(self._manifest_info)
-        info_layout.setContentsMargins(24, 20, 24, 20)
-        info_layout.setSpacing(6)
+        info_layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
+        info_layout.setSpacing(t.spacing.inline_gap)
         
         self._info_title = QLabel()
         self._info_title.setProperty("role", "h3")
@@ -250,18 +259,19 @@ class VerifyView(QWidget):
 
         # Action buttons.
         actions = QHBoxLayout()
+        # Defer exception: Spacing 12 has no semantic layout token.
         actions.setSpacing(12)
         self._start_btn = QPushButton("  Verify Folder")
         self._start_btn.setProperty("variant", "primary")
-        self._start_btn.setIcon(make_icon("shield-check", tone="on_accent"))
-        self._start_btn.setIconSize(QSize(18, 18))
+        self._start_btn.setIcon(make_icon("shield-check", tone="on_accent", size=t.sizing.icon_ml))
+        self._start_btn.setIconSize(QSize(t.sizing.icon_ml, t.sizing.icon_ml))
         self._start_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self._start_btn.clicked.connect(self._on_start)
         actions.addWidget(self._start_btn)
         actions.addStretch(1)
         self._export_btn = QPushButton("  Export")
-        self._export_btn.setIcon(make_icon("download"))
-        self._export_btn.setIconSize(QSize(16, 16))
+        self._export_btn.setIcon(make_icon("download", size=t.sizing.icon_md))
+        self._export_btn.setIconSize(QSize(t.sizing.icon_md, t.sizing.icon_md))
         self._export_btn.setEnabled(False)
         self._export_btn.setToolTip("Export — complete a verification first")
         self._export_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -385,6 +395,7 @@ class VerifyView(QWidget):
         self._manifest_info.setVisible(True)
 
     def _show_manifest_info(self, doc: dict) -> None:
+        t = current_theme()
         self._info_title.setText("Reference Report")
         self._info_title.setProperty("role", "success")
         self._info_title.style().unpolish(self._info_title)
@@ -403,11 +414,11 @@ class VerifyView(QWidget):
         root_path = doc.get("root", "Unknown")
         
         lines = [
-            "<span style='color: #107c41; font-weight: bold;'>✓ Report Loaded Successfully</span><br/>",
+            f"<span style='color: {t.colors.status_success}; font-weight: bold;'>✓ Report Loaded Successfully</span><br/>",
             f"<b>Algorithm:</b> {algos} &nbsp;|&nbsp; <b>Created:</b> {date_str}",
             f"<b>Original Folder:</b> {root_path}",
             f"<b>Files to Verify:</b> {file_count:,}",
-            "<br/><span style='color: #107c41;'>✓ Verification Data Valid</span>"
+            f"<br/><span style='color: {t.colors.status_success};'>✓ Verification Data Valid</span>"
         ]
         self._info_text.setText("<br>".join(lines))
         self._manifest_info.setVisible(True)

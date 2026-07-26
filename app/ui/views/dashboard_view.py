@@ -36,6 +36,7 @@ from app.services.export_history_service import ExportHistoryService
 from app.ui.components.pagination import PaginationPanel
 from app.ui.components.stat_card import StatCard
 from app.ui.icons import make_icon, make_pixmap
+from app.ui.themes.theme_manager import current_theme
 from app.utils.formatters import format_duration
 
 
@@ -46,16 +47,17 @@ class _Card(QFrame):
 
     def __init__(self, title: str, icon_name: str | None = None, parent=None) -> None:
         super().__init__(parent)
+        t = current_theme()
         self.setProperty("role", "card")
         self._layout = QVBoxLayout(self)
-        self._layout.setContentsMargins(24, 20, 24, 20)
-        self._layout.setSpacing(16)
+        self._layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
+        self._layout.setSpacing(t.spacing.section_gap)
 
         header = QHBoxLayout()
         header.setSpacing(12)
         if icon_name:
             icon = QLabel()
-            icon.setPixmap(make_pixmap(icon_name, tone="muted", size=16))
+            icon.setPixmap(make_pixmap(icon_name, tone="muted", size=t.sizing.icon_md))
             header.addWidget(icon)
         heading = QLabel(title)
         heading.setProperty("role", "h3")
@@ -66,20 +68,7 @@ class _Card(QFrame):
     def add(self, widget: QWidget) -> None:
         self._layout.addWidget(widget)
 
-    def add_kv(self, key: str, value: str) -> QLabel:
-        row = QHBoxLayout()
-        row.setSpacing(12)
-        k = QLabel(key)
-        k.setProperty("role", "muted")
-        v = QLabel(value)
-        v.setAlignment(Qt.AlignmentFlag.AlignRight)
-        row.addWidget(k)
-        row.addStretch(1)
-        row.addWidget(v)
-        container = QWidget()
-        container.setLayout(row)
-        self._layout.addWidget(container)
-        return v
+
 
 
 class DashboardView(QWidget):
@@ -119,15 +108,16 @@ class DashboardView(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.addWidget(scroll)
 
+        t = current_theme()
         outer = QVBoxLayout(content)
-        outer.setContentsMargins(28, 28, 28, 28)
-        outer.setSpacing(20)
+        outer.setContentsMargins(t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin)
+        outer.setSpacing(t.spacing.section_spacing)
 
         # -- Page header --
         header_widget = QWidget()
         header_layout = QHBoxLayout(header_widget)
         header_layout.setContentsMargins(0, 0, 0, 0)
-        header_layout.setSpacing(16)
+        header_layout.setSpacing(t.spacing.section_gap)
 
         title_col = QVBoxLayout()
         title_col.setSpacing(4)
@@ -143,7 +133,7 @@ class DashboardView(QWidget):
         new_scan_btn = QPushButton("  New Scan")
         new_scan_btn.setProperty("variant", "primary")
         new_scan_btn.setIcon(make_icon("folder-scan", tone="on_accent"))
-        new_scan_btn.setIconSize(QSize(16, 16))
+        new_scan_btn.setIconSize(QSize(t.sizing.icon_md, t.sizing.icon_md))
         new_scan_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         new_scan_btn.clicked.connect(self.new_scan_requested.emit)
         header_layout.addWidget(new_scan_btn, 0, Qt.AlignmentFlag.AlignTop)
@@ -151,7 +141,7 @@ class DashboardView(QWidget):
 
         # -- Hero stat cards row --
         stats_row = QHBoxLayout()
-        stats_row.setSpacing(16)
+        stats_row.setSpacing(t.spacing.section_gap)
         self._hero_files = StatCard("Files Hashed", self.EMPTY_FILES, "database")
         self._hero_errors = StatCard("Errors", self.EMPTY_ERRORS, "alert-triangle")
         self._hero_elapsed = StatCard("Last Scan Time", self.EMPTY_SCAN_TIME, "clock")
@@ -168,8 +158,8 @@ class DashboardView(QWidget):
 
         # -- Two-column cards --
         grid = QGridLayout()
-        grid.setHorizontalSpacing(16)
-        grid.setVerticalSpacing(16)
+        grid.setHorizontalSpacing(t.spacing.section_gap)
+        grid.setVerticalSpacing(t.spacing.section_gap)
 
         grid.addWidget(self._quick_actions_card(), 0, 0, 1, 2)
         grid.addWidget(self._recent_scans_card(), 1, 0, 1, 2)
@@ -179,11 +169,12 @@ class DashboardView(QWidget):
         outer.addStretch(1)
 
     def _quick_actions_card(self) -> _Card:
+        t = current_theme()
         card = _Card("Quick Actions", "activity")
         new_scan = QPushButton("  Start New Scan")
         new_scan.setProperty("variant", "primary")
         new_scan.setIcon(make_icon("folder-scan", tone="on_accent"))
-        new_scan.setIconSize(QSize(16, 16))
+        new_scan.setIconSize(QSize(t.sizing.icon_md, t.sizing.icon_md))
         new_scan.setCursor(Qt.CursorShape.PointingHandCursor)
         new_scan.clicked.connect(self.new_scan_requested.emit)
         card.add(new_scan)
@@ -214,8 +205,9 @@ class DashboardView(QWidget):
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.setSpacing(16)
         
+        t = current_theme()
         icon = QLabel()
-        icon.setPixmap(make_pixmap(icon_name, tone="muted", size=48))
+        icon.setPixmap(make_pixmap(icon_name, tone="muted", size=t.sizing.icon_xxl))
         icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(icon)
         
@@ -256,10 +248,6 @@ class DashboardView(QWidget):
         return card
 
     # -- Live updates ---------------------------------------------------------
-    def update_selected_algorithm(self, algorithm: str) -> None:
-        """Deprecated: Algorithm selection is no longer displayed on the Dashboard."""
-        pass
-
     def update_last_scan(self, session: ScanSession) -> None:
         """Populate statistics from a completed scan (real values only)."""
         summary = session.summary

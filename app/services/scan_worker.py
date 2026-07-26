@@ -54,6 +54,21 @@ class ScanWorker(AbstractWorker):
         self._max_workers = max(1, int(max_workers))
 
     def _run_impl(self) -> None:
+        try:
+            from app.diagnostics.instrumentation import set_session_id, set_state, log_event, DiagnosticTracker
+            set_session_id(self.session.session_id)
+            set_state("Scanning")
+        except ImportError:
+            DiagnosticTracker = None
+            log_event = None
+
+        if DiagnosticTracker:
+            with DiagnosticTracker("SCAN", "scan_execution", measure_cpu=True):
+                self._do_run_impl()
+        else:
+            self._do_run_impl()
+
+    def _do_run_impl(self) -> None:
         summary = ScanSummary()
 
         def on_error(path: Path, reason: str) -> None:
@@ -166,6 +181,11 @@ class ScanWorker(AbstractWorker):
                 "elapsed": round(summary.elapsed_seconds, 2),
             },
         )
+        
+        if 'log_event' in locals() and log_event:
+            log_event("SCAN", "scan_complete", 
+                      file_count=summary.files_hashed, 
+                      total_size_mb=round(self.session.total_bytes / (1024*1024), 2))
 
     def _hash_sequential(
         self,

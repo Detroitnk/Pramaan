@@ -36,19 +36,20 @@ from folderhash.verification.verifier import FileVerifyResult, FileVerifyStatus
 logger = logging.getLogger(__name__)
 
 
-from app.ui.icons import _resolve
+from app.ui.themes.theme_manager import current_theme
 
 def _status_color(status: FileVerifyStatus) -> QColor:
     """Return a display color for a FileVerifyStatus."""
+    t = current_theme()
     if status == FileVerifyStatus.OK:
-        return QColor(_resolve("status_success"))
+        return QColor(t.colors.status_success)
     if status in (FileVerifyStatus.MODIFIED, FileVerifyStatus.HASH_MISMATCH):
-        return QColor(_resolve("status_warning"))
+        return QColor(t.colors.status_warning)
     if status == FileVerifyStatus.MISSING:
-        return QColor(_resolve("status_error"))
+        return QColor(t.colors.status_error)
     if status == FileVerifyStatus.NEW:
-        return QColor(_resolve("status_info"))
-    return QColor(_resolve("muted"))
+        return QColor(t.colors.status_info)
+    return QColor(t.colors.text_muted)
 
 
 class VerificationTableModel(QAbstractTableModel):

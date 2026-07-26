@@ -45,6 +45,14 @@ class StartupController(QObject):
             total_weight = 1
             
         progress = int((self._accumulated_weight / total_weight) * 100)
+        
+        try:
+            from app.diagnostics.instrumentation import log_event, set_state
+            set_state("Startup")
+            log_event("SYSTEM", "startup_step", sub_stage=name)
+        except ImportError:
+            pass
+            
         self.progress_changed.emit(progress, step.description)
         
         # Advance weight for the NEXT calculation
@@ -58,6 +66,11 @@ class StartupController(QObject):
             
     def finish(self) -> None:
         """Complete the startup sequence."""
+        try:
+            from app.diagnostics.instrumentation import log_event
+            log_event("SYSTEM", "startup_finished")
+        except ImportError:
+            pass
         self.progress_changed.emit(100, "Ready")
         
         app = QApplication.instance()

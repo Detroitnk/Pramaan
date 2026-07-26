@@ -103,6 +103,9 @@ class FolderHashApp:
             from app.diagnostics.logging import configure_diagnostic_logging
             configure_diagnostic_logging(paths.logs_dir())
 
+        from app.diagnostics.instrumentation import init_diagnostics, log_system_info
+        init_diagnostics()
+
         sys.excepthook = self._global_exception_handler
         logger.info(
             "Application starting",
@@ -115,6 +118,10 @@ class FolderHashApp:
                 "diagnostic": self._diagnostic,
             },
         )
+        
+        # Emit one-time configuration block for diagnostics
+        log_system_info(version=constants.DESKTOP_VERSION, build_id="unknown")
+        
         windows.initialize()
         
         # --- MIGRATION BARRIER ---
@@ -202,6 +209,15 @@ class FolderHashApp:
         icon_file = app_icon_path()
         if icon_file.exists():
             self._qapp.setWindowIcon(QIcon(str(icon_file)))
+
+        # --- UI Asset Infrastructure (Phase 2) ---
+        # Register bundled fonts, configure the icon pack/cache, and validate
+        # asset health.  Must run before any widgets are created so fonts are
+        # available to the QSS engine and icons resolve from the cache.
+        from app.ui.assets import AssetManager
+
+        self._asset_manager = AssetManager()
+        self._asset_manager.initialize()
 
         # --- Splash Screen Integration ---
         controller = StartupController()
@@ -399,7 +415,7 @@ class FolderHashApp:
         """
         from app.ui.dialogs.confirm_dialog import ConfirmDialog
         import os
-        import signal
+
 
         if self._scan_service is not None and self._scan_service.is_scanning():
             confirmed = ConfirmDialog.ask(
@@ -445,6 +461,13 @@ class FolderHashApp:
         except Exception:  # noqa: BLE001
             logger.warning("Error saving state on shutdown", exc_info=True)
         self._clean_temp()
+        
+        try:
+            from app.diagnostics.instrumentation import generate_diagnostic_package
+            generate_diagnostic_package()
+        except Exception:
+            logger.debug("Failed to generate diagnostic package", exc_info=True)
+            
         logging.shutdown()
 
     @staticmethod

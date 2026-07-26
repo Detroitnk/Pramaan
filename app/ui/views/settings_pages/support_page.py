@@ -82,23 +82,20 @@ class _StatusCard(QWidget):
         layout.setSpacing(2)
 
         self._label = QLabel(label)
-        self._label.setStyleSheet("font-size: 11px; color: #6b7280;")
+        self._label.setProperty("role", "caption")
         layout.addWidget(self._label)
 
         self._value = QLabel("—")
-        self._value.setStyleSheet("font-size: 13px; font-weight: 600;")
+        self._value.setProperty("role", "bodyStrong")
         layout.addWidget(self._value)
 
-        self.setStyleSheet(
-            "QWidget { background: palette(base); border: 1px solid palette(mid);"
-            " border-radius: 6px; }"
-        )
+        self.setProperty("role", "tile")
         self.setMinimumWidth(120)
 
     def set_status(self, text: str, status: str = "pass") -> None:
         color = self._COLORS.get(status, self._COLORS["pending"])
         self._value.setText(text)
-        self._value.setStyleSheet(f"font-size: 13px; font-weight: 600; color: {color};")
+        self._value.setStyleSheet(f"color: {color};")
 
 
 # ---------------------------------------------------------------------------
@@ -121,17 +118,17 @@ class _ResultRow(QWidget):
         color = self._COLORS.get(status, "#6b7280")
 
         status_label = QLabel(icon)
-        status_label.setStyleSheet(f"font-weight: bold; color: {color}; font-size: 12px;")
+        status_label.setStyleSheet(f"color: {color};")
+        status_label.setProperty("role", "bodyStrong")
         status_label.setFixedWidth(50)
         layout.addWidget(status_label)
 
         detail_label = QLabel(f"{name}: {detail}")
-        detail_label.setStyleSheet("font-size: 12px;")
         detail_label.setWordWrap(True)
         layout.addWidget(detail_label, 1)
 
         time_label = QLabel(f"{elapsed_ms:.0f}ms")
-        time_label.setStyleSheet("font-size: 11px; color: #9ca3af;")
+        time_label.setProperty("role", "caption")
         time_label.setFixedWidth(60)
         time_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         layout.addWidget(time_label)
@@ -235,7 +232,7 @@ class SupportPage(BaseSettingsPage):
         btn_row.addWidget(self._health_btn)
         btn_row.addStretch(1)
         self._health_status = QLabel("")
-        self._health_status.setStyleSheet("font-size: 12px; color: #6b7280;")
+        self._health_status.setProperty("role", "caption")
         btn_row.addWidget(self._health_status)
         layout.addLayout(btn_row)
 
@@ -254,7 +251,7 @@ class SupportPage(BaseSettingsPage):
         btn_row.addWidget(self._test_btn)
         btn_row.addStretch(1)
         self._test_status = QLabel("")
-        self._test_status.setStyleSheet("font-size: 12px; color: #6b7280;")
+        self._test_status.setProperty("role", "caption")
         btn_row.addWidget(self._test_status)
         layout.addLayout(btn_row)
 
@@ -276,7 +273,7 @@ class SupportPage(BaseSettingsPage):
         btn_row.addWidget(self._net_btn)
         btn_row.addStretch(1)
         self._net_status = QLabel("")
-        self._net_status.setStyleSheet("font-size: 12px; color: #6b7280;")
+        self._net_status.setProperty("role", "caption")
         btn_row.addWidget(self._net_status)
         layout.addLayout(btn_row)
 
@@ -298,7 +295,7 @@ class SupportPage(BaseSettingsPage):
         btn_row.addWidget(self._export_btn)
         btn_row.addStretch(1)
         self._export_status = QLabel("")
-        self._export_status.setStyleSheet("font-size: 12px; color: #6b7280;")
+        self._export_status.setProperty("role", "caption")
         btn_row.addWidget(self._export_status)
         layout.addLayout(btn_row)
 
@@ -328,7 +325,7 @@ class SupportPage(BaseSettingsPage):
         layout.addLayout(btn_row)
 
         self._log_status = QLabel("")
-        self._log_status.setStyleSheet("font-size: 12px; color: #6b7280;")
+        self._log_status.setProperty("role", "caption")
         layout.addWidget(self._log_status)
 
         return group
@@ -345,7 +342,7 @@ class SupportPage(BaseSettingsPage):
             "A confirmation dialog will appear before each action."
         )
         desc.setWordWrap(True)
-        desc.setStyleSheet("font-size: 12px; color: #6b7280; margin-bottom: 8px;")
+        desc.setProperty("role", "caption")
         layout.addWidget(desc)
 
         btn_row = QHBoxLayout()
@@ -363,7 +360,7 @@ class SupportPage(BaseSettingsPage):
         layout.addLayout(btn_row)
 
         self._repair_status = QLabel("")
-        self._repair_status.setStyleSheet("font-size: 12px; color: #6b7280;")
+        self._repair_status.setProperty("role", "caption")
         layout.addWidget(self._repair_status)
 
         return group
@@ -381,7 +378,7 @@ class SupportPage(BaseSettingsPage):
             "Share this file with support for troubleshooting."
         )
         desc.setWordWrap(True)
-        desc.setStyleSheet("font-size: 12px; color: #6b7280; margin-bottom: 8px;")
+        desc.setProperty("role", "caption")
         layout.addWidget(desc)
 
         btn_row = QHBoxLayout()
@@ -392,7 +389,7 @@ class SupportPage(BaseSettingsPage):
         layout.addLayout(btn_row)
 
         self._zip_status = QLabel("")
-        self._zip_status.setStyleSheet("font-size: 12px; color: #6b7280;")
+        self._zip_status.setProperty("role", "caption")
         self._zip_status.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         layout.addWidget(self._zip_status)
 
@@ -492,7 +489,7 @@ class SupportPage(BaseSettingsPage):
         for section_name, results in report.sections.items():
             # Section header
             header = QLabel(f"  [{section_name.upper()}]")
-            header.setStyleSheet("font-weight: bold; font-size: 12px; margin-top: 4px;")
+            header.setProperty("role", "bodyStrong")
             self._test_results_container.addWidget(header)
             for r in results:
                 self._test_results_container.addWidget(
