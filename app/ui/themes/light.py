@@ -1,7 +1,8 @@
 """Light theme -- the default.
 
-A white-first, neutral-gray palette transitioning to a Honeycomb theme.
-Soft Cream background with Honey Gold accents.
+A white-first, neutral-gray palette (in the spirit of Linear / GitHub Desktop /
+1Password light mode) paired with a single deep "verified" teal accent -- the
+same hue family as the dark theme so the product feels cohesive in either mode.
 Data only; rendering is the manager's job.
 """
 
@@ -13,27 +14,27 @@ LIGHT_THEME = Theme(
     name="light",
     is_dark=False,
     colors=ThemeColors(
-        # Surfaces.
-        bg_app="#FFFDD0",          # Soft Cream
-        bg_surface="#FFFFFF",      # Clean white for cards
-        bg_subtle="#FFF8E7",       # Neutral warm off-white
-        bg_hover="#F7E6B4",        # Soft warm hover
-        bg_active="#EED27F",       # Deeper active gold
+        # Surfaces -- neutral, not tinted.
+        bg_app="#F5F6F8",          # Soft neutral backdrop (easier on the eyes than stark white)
+        bg_surface="#FFFFFF",      # Clean white for cards / panels
+        bg_subtle="#F0F2F5",       # Inputs, recessed / zebra rows
+        bg_hover="#E9ECF0",        # Hover wash
+        bg_active="#DEE2E8",       # Pressed / selected fill
         bg_elevated="#FFFFFF",
         # Text.
-        text_primary="#000000",    # Black
-        text_secondary="#4B5563",  # Dark Gray
-        text_muted="#757575",      # Reliable dark grey for contrast
-        text_on_accent="#000000",  # Black text/icons on Honey Gold accent
-        # Accent -- Honey Gold.
-        accent="#FFC107",
-        accent_hover="#895129",    # Strong Brown
-        accent_subtle="#FFF4CC",   # Very light yellow wash
+        text_primary="#161A20",    # Near-black, softer than pure black
+        text_secondary="#4B5563",  # Dark gray
+        text_muted="#69707C",      # Muted gray, WCAG AA legible at caption size
+        text_on_accent="#FFFFFF",  # White reads clearly on the deep accent
+        # Accent -- Verified Teal (deep variant for legibility on light surfaces).
+        accent="#0C7A61",
+        accent_hover="#0A6552",
+        accent_subtle="#E3F5EF",   # Soft tinted wash
         # Lines.
-        border="#EBE0C5",          # Soft subtle divider
-        border_strong="#D8B55F",   # Crisp focus/strong divider
-        focus_ring="#FFC107",
+        border="#E3E6EB",          # Soft subtle divider
+        border_strong="#CBD1DA",   # Crisp focus/strong divider
+        focus_ring="#0C7A61",
         # Shadow (cool, diffuse).
-        shadow="rgba(137, 81, 41, 0.15)", # Slightly stronger tinted brown shadow
+        shadow="rgba(16, 24, 40, 0.10)",
     ),
 )

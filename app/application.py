@@ -210,6 +210,15 @@ class FolderHashApp:
         if icon_file.exists():
             self._qapp.setWindowIcon(QIcon(str(icon_file)))
 
+        # --- UI Asset Infrastructure (Phase 2) ---
+        # Register bundled fonts, configure the icon pack/cache, and validate
+        # asset health.  Must run before any widgets are created so fonts are
+        # available to the QSS engine and icons resolve from the cache.
+        from app.ui.assets import AssetManager
+
+        self._asset_manager = AssetManager()
+        self._asset_manager.initialize()
+
         # --- Splash Screen Integration ---
         controller = StartupController()
         controller.register_step(StartupStep("core", "Initializing...", 10))

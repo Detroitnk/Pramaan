@@ -1,4 +1,4 @@
-"""Vector icon set with theme-aware tinting.
+"""Vector icon set with theme-aware tinting and two-layer caching.
 
 A consistent, modern outline icon language (Lucide/Phosphor style): a 24px grid,
 uniform 1.75px stroke, rounded caps and joins. Icons are embedded as SVG and
@@ -9,13 +9,33 @@ Icons are drawn in one of the current theme's tones (``primary`` / ``muted`` /
 ``accent`` / ``on_accent``). The theme manager calls :func:`set_palette` when a
 theme is applied; because that happens before the window is built, icons created
 during construction pick up the right colors automatically.
+
+Two-layer caching
+~~~~~~~~~~~~~~~~~
+* **Layer 1 – SVG string cache**: raw SVG XML loaded from disk, keyed by
+  ``(pack, icon_name)``.  Eliminates repeated disk I/O.
+* **Layer 2 – QIcon cache**: fully rendered icons, keyed by
+  ``(pack, icon_name, color, size, device_pixel_ratio)``.  Eliminates
+  repeated SVG parsing, recoloring, and rasterization.
+
+Icon resolution order
+~~~~~~~~~~~~~~~~~~~~~
+1. Disk SVG from ``assets/icons/<pack>/icons/<name>.svg``
+2. Legacy embedded ``_ICON_BODIES`` dictionary (backward compat)
+3. Empty (but valid) SVG — never raises on unknown names.
 """
 
 from __future__ import annotations
 
+import logging
+import re
+from pathlib import Path
+
 from PySide6.QtCore import QByteArray, QRectF, Qt
 from PySide6.QtGui import QIcon, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
+
+logger = logging.getLogger(__name__)
 
 #: Stroke width on the 24px grid -- slightly bolder than hairline for presence.
 _STROKE: float = 1.75
@@ -63,6 +83,10 @@ def _resolve(tone: str) -> str:
     return _PALETTE.get(tone, _PALETTE["primary"])
 
 
+# ---------------------------------------------------------------------------
+# Legacy embedded path data (backward compatibility — DO NOT REMOVE)
+# ---------------------------------------------------------------------------
+
 # Lucide/Phosphor-style path data: the inner markup of a 24x24 stroked icon.
 _ICON_BODIES: dict[str, str] = {
     "home": '<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10.5V19a1 1 0 0 0 1 1h3v-5h4v5h3a1 1 0 0 0 1-1v-8.5"/>',
@@ -108,8 +132,151 @@ _ICON_BODIES: dict[str, str] = {
 }
 
 
-def icon_svg(name: str, color: str) -> str:
-    """Return the full SVG markup for ``name`` stroked in ``color``."""
+# ---------------------------------------------------------------------------
+# Icon pack configuration
+# ---------------------------------------------------------------------------
+
+#: Active icon pack name (e.g. ``"lucide"``).
+_ACTIVE_PACK: str = ""
+
+#: Root icons directory (``assets/icons/``).
+_ICONS_ROOT: Path | None = None
+
+#: Regex to replace ``stroke="currentColor"`` in Lucide SVGs.
+_RE_STROKE_COLOR = re.compile(r'stroke="currentColor"')
+
+#: Regex to normalize stroke width in Lucide SVGs to match legacy style.
+_RE_STROKE_WIDTH = re.compile(r'stroke-width="[^"]*"')
+
+
+def configure_icon_pack(pack: str, icons_root: Path) -> None:
+    """Set the active icon pack and base directory.
+
+    Called by :class:`~app.ui.assets.AssetManager` during startup.
+    """
+    global _ACTIVE_PACK, _ICONS_ROOT  # noqa: PLW0603
+    _ACTIVE_PACK = pack
+    _ICONS_ROOT = icons_root
+    logger.debug("Icon pack configured: %s (root: %s)", pack, icons_root)
+
+
+# ---------------------------------------------------------------------------
+# Two-layer icon cache
+# ---------------------------------------------------------------------------
+
+class IconCache:
+    """Two-layer cache: raw SVG strings and rendered QIcons.
+
+    Eliminates repeated disk reads, string manipulation, SVG parsing, and
+    rasterization.  The cache is never explicitly invalidated on theme change
+    because the resolved color is part of the QIcon cache key — a palette
+    change naturally produces cache misses for the new colors while stale
+    entries are simply unused.
+
+    Thread safety: the icon system is only called from the Qt UI thread, so
+    no locking is required.
+    """
+
+    def __init__(self) -> None:
+        #: Layer 1: raw SVG content from disk.  Key = (pack, name).
+        self._svg_strings: dict[tuple[str, str], str] = {}
+        #: Layer 2: rendered QIcons.  Key = (pack, name, color, size, dpr).
+        self._icons: dict[tuple[str, str, str, int, int], QIcon] = {}
+        #: Diagnostic counters.
+        self._hits: int = 0
+        self._misses: int = 0
+
+    # -- Layer 1: SVG strings ------------------------------------------------
+
+    def get_svg(self, pack: str, name: str) -> str | None:
+        """Return cached SVG string or ``None``."""
+        return self._svg_strings.get((pack, name))
+
+    def put_svg(self, pack: str, name: str, svg: str) -> None:
+        """Store a raw SVG string."""
+        self._svg_strings[(pack, name)] = svg
+
+    # -- Layer 2: rendered QIcons --------------------------------------------
+
+    def get_icon(
+        self, pack: str, name: str, color: str, size: int, dpr: int,
+    ) -> QIcon | None:
+        """Return cached QIcon or ``None``."""
+        icon = self._icons.get((pack, name, color, size, dpr))
+        if icon is not None:
+            self._hits += 1
+        return icon
+
+    def put_icon(
+        self, pack: str, name: str, color: str, size: int, dpr: int,
+        icon: QIcon,
+    ) -> None:
+        """Store a rendered QIcon."""
+        self._misses += 1
+        self._icons[(pack, name, color, size, dpr)] = icon
+
+    # -- Diagnostics ---------------------------------------------------------
+
+    @property
+    def stats(self) -> dict[str, int]:
+        """Cache hit/miss statistics."""
+        return {
+            "svg_cached": len(self._svg_strings),
+            "icons_cached": len(self._icons),
+            "hits": self._hits,
+            "misses": self._misses,
+        }
+
+
+#: Module-level singleton cache instance.
+_cache = IconCache()
+
+
+def get_cache() -> IconCache:
+    """Return the global icon cache (for diagnostics / testing)."""
+    return _cache
+
+
+# ---------------------------------------------------------------------------
+# SVG resolution pipeline
+# ---------------------------------------------------------------------------
+
+def _load_svg_from_disk(pack: str, name: str) -> str | None:
+    """Try to load ``<icons_root>/<pack>/icons/<name>.svg`` from disk.
+
+    Returns the raw SVG content or ``None`` if the file doesn't exist.
+    Uses Layer 1 of the cache to avoid repeated reads.
+    """
+    cached = _cache.get_svg(pack, name)
+    if cached is not None:
+        return cached
+
+    if _ICONS_ROOT is None:
+        return None
+
+    svg_path = _ICONS_ROOT / pack / "icons" / f"{name}.svg"
+    if not svg_path.is_file():
+        return None
+
+    try:
+        svg_text = svg_path.read_text(encoding="utf-8")
+    except OSError:
+        logger.warning("Failed to read icon SVG: %s", svg_path)
+        return None
+
+    _cache.put_svg(pack, name, svg_text)
+    return svg_text
+
+
+def _colorize_disk_svg(raw_svg: str, color: str) -> str:
+    """Replace ``stroke="currentColor"`` and normalize stroke width."""
+    result = _RE_STROKE_COLOR.sub(f'stroke="{color}"', raw_svg)
+    result = _RE_STROKE_WIDTH.sub(f'stroke-width="{_STROKE}"', result)
+    return result
+
+
+def _build_legacy_svg(name: str, color: str) -> str:
+    """Build an SVG from the embedded ``_ICON_BODIES`` dictionary."""
     body = _ICON_BODIES.get(name, "")
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" '
@@ -118,24 +285,80 @@ def icon_svg(name: str, color: str) -> str:
     )
 
 
+def icon_svg(name: str, color: str) -> str:
+    """Return the full SVG markup for ``name`` stroked in ``color``.
+
+    Resolution order:
+    1. Disk SVG from the active icon pack (cached in Layer 1).
+    2. Legacy ``_ICON_BODIES`` dictionary.
+    3. Empty SVG wrapper (never raises).
+    """
+    # 1. Try disk pack
+    if _ACTIVE_PACK:
+        raw = _load_svg_from_disk(_ACTIVE_PACK, name)
+        if raw is not None:
+            return _colorize_disk_svg(raw, color)
+
+    # 2. Legacy fallback
+    return _build_legacy_svg(name, color)
+
+
+# ---------------------------------------------------------------------------
+# Public API (unchanged signatures)
+# ---------------------------------------------------------------------------
+
+def _current_dpr() -> int:
+    """Return the integer device-pixel-ratio of the primary screen.
+
+    Falls back to 1 if no QApplication exists (e.g. headless tests).
+    """
+    try:
+        from PySide6.QtWidgets import QApplication
+
+        app = QApplication.instance()
+        if app is not None:
+            screen = app.primaryScreen()
+            if screen is not None:
+                return int(screen.devicePixelRatio())
+    except Exception:  # noqa: BLE001
+        pass
+    return 1
+
+
 def make_icon(name: str, tone: str = "primary", size: int = 24) -> QIcon:
     """Render an embedded SVG icon to a :class:`QIcon`.
 
     Args:
-        name: Icon key (see :data:`_ICON_BODIES`). Unknown names yield an empty
-            but valid icon rather than raising.
+        name: Icon key (see :data:`_ICON_BODIES` or a Lucide SVG filename).
+            Unknown names yield an empty but valid icon rather than raising.
         tone: A palette tone (``"primary"``/``"muted"``/``"accent"``/
             ``"on_accent"``) or a literal ``"#rrggbb"`` color.
         size: Pixel size to rasterize at.
     """
-    svg = icon_svg(name, _resolve(tone))
+    color = _resolve(tone)
+    pack = _ACTIVE_PACK
+    dpr = _current_dpr()
+
+    # Check Layer 2 cache
+    cached = _cache.get_icon(pack, name, color, size, dpr)
+    if cached is not None:
+        return cached
+
+    # Cache miss — resolve SVG, render, and cache
+    svg = icon_svg(name, color)
     renderer = QSvgRenderer(QByteArray(svg.encode("utf-8")))
-    pixmap = QPixmap(size, size)
+
+    render_size = size * dpr
+    pixmap = QPixmap(render_size, render_size)
     pixmap.fill(Qt.GlobalColor.transparent)
+    pixmap.setDevicePixelRatio(dpr)
     painter = QPainter(pixmap)
-    renderer.render(painter, QRectF(0, 0, size, size))
+    renderer.render(painter, QRectF(0, 0, render_size, render_size))
     painter.end()
-    return QIcon(pixmap)
+
+    icon = QIcon(pixmap)
+    _cache.put_icon(pack, name, color, size, dpr, icon)
+    return icon
 
 
 def make_pixmap(name: str, tone: str = "primary", size: int = 24) -> QPixmap:

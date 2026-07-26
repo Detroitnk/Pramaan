@@ -20,6 +20,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+from app.ui.themes.theme_manager import current_theme
+
 from app.constants import (
     APP_NAME,
     DESKTOP_VERSION,
@@ -39,9 +41,10 @@ class AboutDialog(QDialog):
         self.setWindowTitle(f"About {APP_NAME}")
         self.setMinimumWidth(420)
 
+        t = current_theme()
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(16)
+        layout.setContentsMargins(t.spacing.dialog_margin, t.spacing.dialog_margin, t.spacing.dialog_margin, t.spacing.dialog_margin)
+        layout.setSpacing(t.spacing.section_gap)
 
         title = QLabel(APP_NAME)
         title.setProperty("role", "h1")
@@ -56,15 +59,10 @@ class AboutDialog(QDialog):
 
         if _diag_runtime.is_safe_mode():
             safe_badge = QLabel("SAFE MODE")
+            safe_badge.setProperty("role", "chip")
+            # Defer exception: #000000 kept literal for contrast; #f59e0b migrated to status_warning
             safe_badge.setStyleSheet(
-                "QLabel {"
-                "  background-color: #f59e0b;"
-                "  color: #000000;"
-                "  font-weight: bold;"
-                "  font-size: 11px;"
-                "  padding: 2px 10px;"
-                "  border-radius: 4px;"
-                "}"
+                f"QLabel {{ background-color: {t.colors.status_warning}; color: #000000; }}"
             )
             safe_badge.setAlignment(Qt.AlignmentFlag.AlignLeft)
             layout.addWidget(safe_badge)

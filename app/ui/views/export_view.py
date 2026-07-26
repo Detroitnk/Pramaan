@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
 from app.models.scan_session import ScanSession
 from app.services.export_history_service import ExportHistoryService
 from app.ui.icons import make_icon, make_pixmap
+from app.ui.themes.theme_manager import current_theme
 
 logger = logging.getLogger(__name__)
 
@@ -87,12 +88,14 @@ class ExportView(QWidget):
         wrapper.setContentsMargins(0, 0, 0, 0)
         wrapper.addWidget(scroll)
 
+        t = current_theme()
         root = QVBoxLayout(scroll_content)
-        root.setContentsMargins(28, 28, 28, 28)
-        root.setSpacing(16)
+        root.setContentsMargins(t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin)
+        root.setSpacing(t.spacing.section_gap)
 
         # -- Page header -------------------------------------------------------
         header = QVBoxLayout()
+        # Defer exception: Spacing 4 has no semantic token
         header.setSpacing(4)
         title = QLabel("Export")
         title.setProperty("role", "h1")
@@ -108,12 +111,14 @@ class ExportView(QWidget):
         hero = QFrame()
         hero.setProperty("role", "card")
         hero_layout = QVBoxLayout(hero)
-        hero_layout.setContentsMargins(24, 20, 24, 20)
+        hero_layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
+        # Defer exception: Spacing 14 has no semantic token
         hero_layout.setSpacing(14)
 
         hero_header = QHBoxLayout()
-        hero_header.setSpacing(10)
+        hero_header.setSpacing(t.spacing.field_gap)
         hero_icon = QLabel()
+        # Defer exception: Size 24 has no semantic token yet
         hero_icon.setPixmap(make_pixmap("download", tone="accent", size=24))
         hero_header.addWidget(hero_icon)
         hero_title = QLabel("Export Center")
@@ -132,8 +137,8 @@ class ExportView(QWidget):
 
         self._open_btn = QPushButton("  Open Export Center")
         self._open_btn.setProperty("variant", "primary")
-        self._open_btn.setIcon(make_icon("download", tone="on_accent"))
-        self._open_btn.setIconSize(QSize(16, 16))
+        self._open_btn.setIcon(make_icon("download", tone="on_accent", size=t.sizing.icon_md))
+        self._open_btn.setIconSize(QSize(t.sizing.icon_md, t.sizing.icon_md))
         self._open_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self._open_btn.setEnabled(False)
         self._open_btn.clicked.connect(self._on_open_export_center)
@@ -147,6 +152,7 @@ class ExportView(QWidget):
         root.addWidget(formats_label)
 
         formats_row = QHBoxLayout()
+        # Defer exception: Spacing 12 has no semantic token
         formats_row.setSpacing(12)
 
         format_data = [
@@ -193,11 +199,13 @@ class ExportView(QWidget):
             fmt_card.setAccessibleDescription(desc)
             
             fmt_layout = QVBoxLayout(fmt_card)
+            # Defer exception: Margins 20, 16 have no semantic token
             fmt_layout.setContentsMargins(20, 16, 20, 16)
-            fmt_layout.setSpacing(10)
+            fmt_layout.setSpacing(t.spacing.field_gap)
 
             # Recommend badge for PDF
             header_layout = QHBoxLayout()
+            # Defer exception: Spacing 8 has no semantic token
             header_layout.setSpacing(8)
             name = QLabel(fmt_name)
             name.setProperty("role", "h3")
@@ -224,13 +232,16 @@ class ExportView(QWidget):
         self._recent_card = QFrame()
         self._recent_card.setProperty("role", "card")
         recent_layout = QVBoxLayout(self._recent_card)
+        # Defer exception: Margins 20, 16 have no semantic token
         recent_layout.setContentsMargins(20, 16, 20, 16)
+        # Defer exception: Spacing 8 has no semantic token
         recent_layout.setSpacing(8)
 
         recent_header = QHBoxLayout()
+        # Defer exception: Spacing 8 has no semantic token
         recent_header.setSpacing(8)
         recent_icon = QLabel()
-        recent_icon.setPixmap(make_pixmap("clock", tone="accent", size=16))
+        recent_icon.setPixmap(make_pixmap("clock", tone="accent", size=t.sizing.icon_md))
         recent_header.addWidget(recent_icon)
         recent_title = QLabel("Recent Exports")
         recent_title.setProperty("role", "h3")
@@ -244,16 +255,17 @@ class ExportView(QWidget):
         recent_layout.addWidget(sep)
 
         self._recent_list_layout = QVBoxLayout()
+        # Defer exception: Spacing 4 has no semantic token
         self._recent_list_layout.setSpacing(4)
         recent_layout.addLayout(self._recent_list_layout)
 
         self._recent_empty = QWidget()
         empty_layout = QVBoxLayout(self._recent_empty)
         empty_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        empty_layout.setSpacing(16)
+        empty_layout.setSpacing(t.spacing.section_gap)
         
         icon = QLabel()
-        icon.setPixmap(make_pixmap("file-text", tone="muted", size=48))
+        icon.setPixmap(make_pixmap("file-text", tone="muted", size=t.sizing.icon_xxl))
         icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
         empty_layout.addWidget(icon)
         
@@ -322,6 +334,7 @@ class ExportView(QWidget):
 
     def _update_recent_list(self) -> None:
         """Refresh the recent exports display."""
+        t = current_theme()
         # Clear existing.
         while self._recent_list_layout.count():
             item = self._recent_list_layout.takeAt(0)
@@ -345,7 +358,7 @@ class ExportView(QWidget):
 
         for entry in self._recent_exports:
             row = QHBoxLayout()
-            row.setSpacing(10)
+            row.setSpacing(t.spacing.field_gap)
 
             # Type
             fmt_label = QLabel(entry["format"])
@@ -356,6 +369,7 @@ class ExportView(QWidget):
 
             # Name & Location
             name_layout = QVBoxLayout()
+            # Defer exception: Spacing 2 has no semantic token
             name_layout.setSpacing(2)
             name_label = ElidedLabel(entry["file_name"])
             name_label.setProperty("role", "mono")
@@ -375,6 +389,7 @@ class ExportView(QWidget):
                 time_str = "Unknown"
                 
             dt_layout = QVBoxLayout()
+            # Defer exception: Spacing 2 has no semantic token
             dt_layout.setSpacing(2)
             date_label = QLabel(date_str)
             date_label.setProperty("role", "muted")
@@ -392,6 +407,7 @@ class ExportView(QWidget):
 
             # Actions
             actions_layout = QHBoxLayout()
+            # Defer exception: Spacing 4 has no semantic token
             actions_layout.setSpacing(4)
             
             fm = self.fontMetrics()
@@ -399,8 +415,8 @@ class ExportView(QWidget):
 
             # Open Report
             open_report_btn = QPushButton()
-            open_report_btn.setIcon(make_icon("file-text", tone="muted", size=14))
-            open_report_btn.setIconSize(QSize(14, 14))
+            open_report_btn.setIcon(make_icon("file-text", tone="muted", size=t.sizing.icon_sm))
+            open_report_btn.setIconSize(QSize(t.sizing.icon_sm, t.sizing.icon_sm))
             open_report_btn.setMinimumSize(min_dim, min_dim)
             open_report_btn.setProperty("variant", "ghost")
             open_report_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -413,8 +429,8 @@ class ExportView(QWidget):
 
             # Open Folder
             open_folder_btn = QPushButton()
-            open_folder_btn.setIcon(make_icon("folder-open", tone="muted", size=14))
-            open_folder_btn.setIconSize(QSize(14, 14))
+            open_folder_btn.setIcon(make_icon("folder-open", tone="muted", size=t.sizing.icon_sm))
+            open_folder_btn.setIconSize(QSize(t.sizing.icon_sm, t.sizing.icon_sm))
             open_folder_btn.setMinimumSize(min_dim, min_dim)
             open_folder_btn.setProperty("variant", "ghost")
             open_folder_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -427,8 +443,8 @@ class ExportView(QWidget):
 
             # Remove History
             remove_btn = QPushButton()
-            remove_btn.setIcon(make_icon("trash-2", tone="destructive", size=14))
-            remove_btn.setIconSize(QSize(14, 14))
+            remove_btn.setIcon(make_icon("trash-2", tone="destructive", size=t.sizing.icon_sm))
+            remove_btn.setIconSize(QSize(t.sizing.icon_sm, t.sizing.icon_sm))
             remove_btn.setMinimumSize(min_dim, min_dim)
             remove_btn.setProperty("variant", "ghost")
             remove_btn.setCursor(Qt.CursorShape.PointingHandCursor)
