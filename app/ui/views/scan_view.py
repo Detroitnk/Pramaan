@@ -73,7 +73,7 @@ class _DropZone(QFrame):
 
         # Header.
         header = QHBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
         icon_label = QLabel()
         icon_label.setPixmap(make_pixmap("folder-open", tone="accent", size=t.sizing.icon_ml))
         header.addWidget(icon_label)
@@ -85,7 +85,7 @@ class _DropZone(QFrame):
 
         # Input row.
         input_row = QHBoxLayout()
-        input_row.setSpacing(8)
+        input_row.setSpacing(t.spacing.sm)
 
         self.path_edit = QLineEdit()
         self.path_edit.setPlaceholderText(
@@ -178,7 +178,7 @@ class ScanView(QWidget):
         header = QHBoxLayout()
         header.setSpacing(t.spacing.section_gap)
         title_col = QVBoxLayout()
-        title_col.setSpacing(4)
+        title_col.setSpacing(t.spacing.xs)
         title = QLabel("Folder Hash Scan")
         title.setProperty("role", "h1")
         title_col.addWidget(title)
@@ -202,7 +202,7 @@ class ScanView(QWidget):
 
         # Action buttons.
         actions = QHBoxLayout()
-        actions.setSpacing(12)
+        actions.setSpacing(t.spacing.md)
         self._start_btn = QPushButton("  Start Scan")
         self._start_btn.setProperty("variant", "primary")
         self._start_btn.setIcon(make_icon("folder-scan", tone="on_accent", size=t.sizing.icon_ml))

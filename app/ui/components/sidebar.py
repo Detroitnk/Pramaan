@@ -99,11 +99,11 @@ class Sidebar(QFrame):
         root.addWidget(scroll)
 
         layout = QVBoxLayout(scroll_content)
-        layout.setContentsMargins(16, 24, 16, 16)
-        layout.setSpacing(4)
+        t = current_theme()
+        layout.setContentsMargins(t.spacing.lg, t.spacing.xl, t.spacing.lg, t.spacing.lg)
+        layout.setSpacing(t.spacing.xs)
 
         layout.addWidget(self._brand())
-        t = current_theme()
         layout.addSpacing(t.spacing.section_spacing)
 
         self._buttons: dict[str, QPushButton] = {}
@@ -119,9 +119,9 @@ class Sidebar(QFrame):
             self._buttons[view_id] = btn
             layout.addWidget(btn)
 
-        layout.addSpacing(8)
+        layout.addSpacing(t.spacing.sm)
         layout.addWidget(self._thin_separator())
-        layout.addSpacing(4)
+        layout.addSpacing(t.spacing.xs)
 
         # -- Section: Tools --
         layout.addWidget(self._section("Tools"))
@@ -133,28 +133,28 @@ class Sidebar(QFrame):
             self._buttons[view_id] = btn
             layout.addWidget(btn)
 
-        layout.addSpacing(8)
+        layout.addSpacing(t.spacing.sm)
         layout.addWidget(self._thin_separator())
-        layout.addSpacing(4)
+        layout.addSpacing(t.spacing.xs)
 
         # -- Section: Pinned Folders --
         layout.addWidget(self._section("Pinned Folders"))
         self._pinned_container = QVBoxLayout()
         self._pinned_container.setContentsMargins(0, 0, 0, 0)
-        self._pinned_container.setSpacing(2)
+        self._pinned_container.setSpacing(t.spacing.xs)
         layout.addLayout(self._pinned_container)
         self._pinned_placeholder = self._placeholder("No pinned folders")
         self._pinned_container.addWidget(self._pinned_placeholder)
 
-        layout.addSpacing(8)
+        layout.addSpacing(t.spacing.sm)
         layout.addWidget(self._thin_separator())
-        layout.addSpacing(4)
+        layout.addSpacing(t.spacing.xs)
 
         # -- Section: Recent Scans --
         layout.addWidget(self._section("Recent Scans"))
         self._recent_container = QVBoxLayout()
         self._recent_container.setContentsMargins(0, 0, 0, 0)
-        self._recent_container.setSpacing(2)
+        self._recent_container.setSpacing(t.spacing.xs)
         layout.addLayout(self._recent_container)
         self._recent_placeholder = self._placeholder("No recent scans")
         self._recent_container.addWidget(self._recent_placeholder)
@@ -163,7 +163,7 @@ class Sidebar(QFrame):
 
         # -- Bottom: Settings + version --
         layout.addWidget(self._thin_separator())
-        layout.addSpacing(4)
+        layout.addSpacing(t.spacing.xs)
         for view_id, label in NAV_ITEMS:
             if view_id not in _UTILITY_VIEWS:
                 continue
@@ -172,10 +172,10 @@ class Sidebar(QFrame):
             self._buttons[view_id] = btn
             layout.addWidget(btn)
 
-        layout.addSpacing(4)
+        layout.addSpacing(t.spacing.xs)
         version = QLabel(f"v{DESKTOP_VERSION}")
         version.setProperty("role", "muted")
-        version.setContentsMargins(12, 0, 0, 4)
+        version.setContentsMargins(t.spacing.md, 0, 0, t.spacing.xs)
         layout.addWidget(version)
 
     # -- Public API -----------------------------------------------------------
@@ -224,10 +224,11 @@ class Sidebar(QFrame):
 
     # -- Builders -------------------------------------------------------------
     def _brand(self) -> QWidget:
+        t = current_theme()
         row = QWidget(self)
         box = QHBoxLayout(row)
-        box.setContentsMargins(4, 4, 4, 4)
-        box.setSpacing(12)
+        box.setContentsMargins(t.spacing.xs, t.spacing.xs, t.spacing.xs, t.spacing.xs)
+        box.setSpacing(t.spacing.md)
         mark = QLabel()
         from app.platform.resources import asset_path
         from PySide6.QtGui import QPixmap
@@ -268,9 +269,10 @@ class Sidebar(QFrame):
         return label
 
     def _placeholder(self, text: str) -> QLabel:
+        t = current_theme()
         label = QLabel(text)
         label.setProperty("role", "muted")
-        label.setContentsMargins(12, 2, 0, 2)
+        label.setContentsMargins(t.spacing.md, 2, 0, 2)
         return label
 
     def _thin_separator(self) -> QFrame:

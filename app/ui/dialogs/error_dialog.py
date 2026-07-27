@@ -16,6 +16,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+from app.ui.themes.theme_manager import current_theme
+
 
 class ErrorDialog(QDialog):
     """Modal error dialog with an optional collapsible detail section."""
@@ -32,10 +34,11 @@ class ErrorDialog(QDialog):
         self.setWindowTitle("Error")
         self.setMinimumWidth(460)
 
+        t = current_theme()
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(12)
-        
+        layout.setContentsMargins(t.spacing.card_padding_v, t.spacing.card_padding_v, t.spacing.card_padding_v, t.spacing.card_padding_v)
+        layout.setSpacing(t.spacing.md)
+
         from app.ui.effects import apply_shadow
         apply_shadow(self)
 

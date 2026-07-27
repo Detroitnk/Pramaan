@@ -1,10 +1,10 @@
-; FolderHash Desktop -- NSIS installer script (Version 1.8.1)
+; FolderHash Desktop -- NSIS installer script (Version 1.9.0)
 ; Builds an EXE installer from the PyInstaller output in dist\FolderHash.
 ; See .ai-docs/WINDOWS_PACKAGING.md.
 
 !define APP_NAME "Pramaan"
 !ifndef APP_VERSION
-!define APP_VERSION "1.8.1"
+!define APP_VERSION "1.9.0"
 !endif
 !define PUBLISHER "Nishant Kumar"
 !define EXE_NAME "Pramaan.exe"

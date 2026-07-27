@@ -128,15 +128,16 @@ class VerificationDataTable(QFrame):
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
+        t = current_theme()
         self.setProperty("role", "card")
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(12, 12, 12, 12)
-        layout.setSpacing(8)
+        layout.setContentsMargins(t.spacing.md, t.spacing.md, t.spacing.md, t.spacing.md)
+        layout.setSpacing(t.spacing.sm)
 
         # Filter bar
         filter_layout = QHBoxLayout()
-        filter_layout.setSpacing(8)
+        filter_layout.setSpacing(t.spacing.sm)
         self._search_box = QLineEdit()
         self._search_box.setPlaceholderText("Filter results by path or status...")
         self._search_box.textChanged.connect(self._on_search_changed)

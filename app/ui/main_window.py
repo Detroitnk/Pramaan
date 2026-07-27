@@ -205,6 +205,8 @@ class MainWindow(QMainWindow):
             export_history_service=self._export_history
         )
         self._dashboard.new_scan_requested.connect(self._on_new_scan)
+        self._dashboard.verify_requested.connect(lambda: self.navigate(VIEW_VERIFY))
+        self._dashboard.export_requested.connect(self._on_open_export_center)
 
         self._scan = ScanView(
             self._scan_service, 

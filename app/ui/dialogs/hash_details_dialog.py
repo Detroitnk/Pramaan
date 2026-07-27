@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QPushButton,
+    QScrollArea,
     QVBoxLayout,
     QWidget,
 )
@@ -74,21 +75,21 @@ class HashDetailsDialog(QDialog):
 
         t = current_theme()
         body = QVBoxLayout(content)
-        body.setContentsMargins(28, 24, 28, 16)
+        body.setContentsMargins(t.spacing.content_margin, t.spacing.card_padding_v, t.spacing.content_margin, t.spacing.lg)
         body.setSpacing(t.spacing.section_gap)
 
         # -- File Info Section ------------------------------------------------
         info_card = QFrame()
         info_card.setProperty("role", "card")
         info_layout = QVBoxLayout(info_card)
-        info_layout.setContentsMargins(20, 16, 20, 16)
-        info_layout.setSpacing(8)
+        info_layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
+        info_layout.setSpacing(t.spacing.sm)
 
         # Header.
         header = QHBoxLayout()
-        header.setSpacing(10)
+        header.setSpacing(t.spacing.field_gap)
         file_icon = QLabel()
-        file_icon.setPixmap(make_pixmap("file-text", tone="accent", size=22))
+        file_icon.setPixmap(make_pixmap("file-text", tone="accent", size=t.sizing.icon_lg))
         header.addWidget(file_icon)
         file_name = QLabel(record.relative_path.name)
         file_name.setProperty("role", "h2")
@@ -114,11 +115,11 @@ class HashDetailsDialog(QDialog):
             hash_card = QFrame()
             hash_card.setProperty("role", "card")
             hash_layout = QVBoxLayout(hash_card)
-            hash_layout.setContentsMargins(20, 16, 20, 16)
+            hash_layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
             hash_layout.setSpacing(t.spacing.field_gap)
 
             hash_header = QHBoxLayout()
-            hash_header.setSpacing(8)
+            hash_header.setSpacing(t.spacing.sm)
             hash_icon = QLabel()
             hash_icon.setPixmap(make_pixmap("hash", tone="accent", size=t.sizing.icon_md))
             hash_header.addWidget(hash_icon)
@@ -146,8 +147,8 @@ class HashDetailsDialog(QDialog):
 
         # -- Action Buttons ---------------------------------------------------
         actions = QHBoxLayout()
-        actions.setContentsMargins(28, 0, 28, 24)
-        actions.setSpacing(10)
+        actions.setContentsMargins(t.spacing.content_margin, 0, t.spacing.content_margin, t.spacing.card_padding_v)
+        actions.setSpacing(t.spacing.field_gap)
         
         actions.addStretch()
 
@@ -180,8 +181,9 @@ class HashDetailsDialog(QDialog):
 
     def _add_kv(self, layout: QVBoxLayout, key: str, value: str) -> None:
         """Add a key-value row."""
+        t = current_theme()
         row = QHBoxLayout()
-        row.setSpacing(12)
+        row.setSpacing(t.spacing.md)
         k = QLabel(key)
         k.setProperty("role", "muted")
         k.setFixedWidth(100)
@@ -194,12 +196,11 @@ class HashDetailsDialog(QDialog):
 
     def _hash_row(self, algo: str, digest: str) -> QWidget:
         """Create an algorithm + digest + copy button row."""
-        from app.ui.themes.theme_manager import current_theme
         t = current_theme()
-        
+
         container = QWidget()
         row = QHBoxLayout(container)
-        row.setContentsMargins(0, 4, 0, 4)
+        row.setContentsMargins(0, t.spacing.xs, 0, t.spacing.xs)
         row.setSpacing(t.spacing.field_gap)
 
         algo_label = QLabel(algo)

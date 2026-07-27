@@ -68,20 +68,13 @@ class _SignalBridge(QObject):
 class _StatusCard(QWidget):
     """Small card showing a label and status indicator."""
 
-    _COLORS = {
-        "pass": "#16a34a",
-        "warn": "#ea580c",
-        "fail": "#dc2626",
-        "pending": "#6b7280",
-    }
-
     def __init__(self, label: str, parent=None):
         super().__init__(parent)
         from app.ui.themes.theme_manager import current_theme
         t = current_theme()
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(12, 8, 12, 8)
-        layout.setSpacing(2)
+        layout.setContentsMargins(t.spacing.md, t.spacing.sm, t.spacing.md, t.spacing.sm)
+        layout.setSpacing(t.spacing.xs)
 
         self._label = QLabel(label)
         self._label.setProperty("role", "caption")
@@ -95,9 +88,11 @@ class _StatusCard(QWidget):
         self.setMinimumWidth(120)
 
     def set_status(self, text: str, status: str = "pass") -> None:
-        color = self._COLORS.get(status, self._COLORS["pending"])
+        status_map = {"pass": "success", "warn": "warning", "fail": "error", "pending": "neutral"}
         self._value.setText(text)
-        self._value.setStyleSheet(f"color: {color};")
+        self._value.setProperty("status", status_map.get(status, "neutral"))
+        self._value.style().unpolish(self._value)
+        self._value.style().polish(self._value)
 
 
 # ---------------------------------------------------------------------------
@@ -108,22 +103,20 @@ class _ResultRow(QWidget):
     """Single row showing a check result."""
 
     _ICONS = {"pass": "[PASS]", "warn": "[WARN]", "fail": "[FAIL]"}
-    _COLORS = {"pass": "#16a34a", "warn": "#ea580c", "fail": "#dc2626"}
 
     def __init__(self, name: str, status: str, detail: str, elapsed_ms: float, parent=None):
         super().__init__(parent)
         from app.ui.themes.theme_manager import current_theme
         t = current_theme()
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(8, 2, 8, 2)
-        layout.setSpacing(8)
+        layout.setContentsMargins(t.spacing.sm, t.spacing.xs, t.spacing.sm, t.spacing.xs)
+        layout.setSpacing(t.spacing.sm)
 
+        status_map = {"pass": "success", "warn": "warning", "fail": "error"}
         icon = self._ICONS.get(status, "[?]")
-        color = self._COLORS.get(status, "#6b7280")
 
         status_label = QLabel(icon)
-        status_label.setStyleSheet(f"color: {color};")
-        status_label.setProperty("role", "bodyStrong")
+        status_label.setProperty("status", status_map.get(status, "neutral"))
         status_label.setFixedWidth(50)
         layout.addWidget(status_label)
 
@@ -203,24 +196,28 @@ class SupportPage(BaseSettingsPage):
         page_layout.setContentsMargins(0, 0, 0, 0)
         page_layout.addWidget(scroll)
 
-    def _add_section(self, main_layout: QVBoxLayout, title: str, 
+    def _add_section(self, main_layout: QVBoxLayout, title: str,
                      description: str, widgets: list[QWidget]) -> QVBoxLayout:
+        from app.ui.themes.theme_manager import current_theme
+        t = current_theme()
         # Create a unified visual card for each section
         card = QGroupBox(title)
         card.setProperty("role", "card")
         cards_layout = QVBoxLayout(card)
-        cards_layout.setSpacing(8)
+        cards_layout.setSpacing(t.spacing.sm)
         return cards_layout
 
     # -- Section 1: Health Dashboard ----------------------------------------
 
     def _build_health_section(self) -> QGroupBox:
+        from app.ui.themes.theme_manager import current_theme
+        t = current_theme()
         group = QGroupBox("System Health Dashboard")
         group.setProperty("role", "card")
         layout = QVBoxLayout(group)
 
         cards_layout = QHBoxLayout()
-        cards_layout.setSpacing(8)
+        cards_layout.setSpacing(t.spacing.sm)
 
         self._health_cards: dict[str, _StatusCard] = {}
         for key, label in [

@@ -33,6 +33,7 @@ from app.utils.formatters import (
     format_throughput,
     shorten_path,
 )
+from app.ui.themes.theme_manager import current_theme
 
 
 class ProgressPanel(QFrame):
@@ -71,7 +72,7 @@ class ProgressPanel(QFrame):
         self._cancel_btn = QPushButton("Cancel")
         self._cancel_btn.setProperty("variant", "danger")
         self._cancel_btn.setIcon(make_icon("x", tone="status_error"))
-        self._cancel_btn.setIconSize(QSize(14, 14))
+        self._cancel_btn.setIconSize(QSize(t.sizing.icon_sm, t.sizing.icon_sm))
         self._cancel_btn.clicked.connect(self.cancel_requested.emit)
         header.addWidget(self._pause_btn)
         header.addWidget(self._resume_btn)
@@ -92,7 +93,7 @@ class ProgressPanel(QFrame):
 
         # Metrics row: horizontal chips.
         metrics_row = QHBoxLayout()
-        metrics_row.setSpacing(20)
+        metrics_row.setSpacing(t.spacing.section_spacing)
         self._files_value = self._stat_chip(metrics_row, "Files")
         self._bytes_value = self._stat_chip(metrics_row, "Data")
         self._elapsed_value = self._stat_chip(metrics_row, "Elapsed")
@@ -113,10 +114,11 @@ class ProgressPanel(QFrame):
 
     def _stat_chip(self, layout: QHBoxLayout, label_text: str) -> QLabel:
         """Create a compact label + value pair inline."""
+        t = current_theme()
         chip = QFrame()
         chip_layout = QHBoxLayout(chip)
         chip_layout.setContentsMargins(0, 0, 0, 0)
-        chip_layout.setSpacing(4)
+        chip_layout.setSpacing(t.spacing.xs)
         caption = QLabel(label_text)
         caption.setProperty("role", "caption")
         value = QLabel("--")

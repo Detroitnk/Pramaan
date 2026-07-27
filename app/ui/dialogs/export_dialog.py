@@ -168,7 +168,6 @@ class ExportWorker(QThread):
                     res = self.service.export(req)
                     results.append(res)
                 except Exception as e:
-                    from app.services.export_service import ExportResult
                     err_res = ExportResult(success=False, request=req, path=req.destination, message=f"Unexpected error: {str(e)}")
                     results.append(err_res)
                     if log_event:
@@ -240,7 +239,6 @@ class ExportDialog(QDialog):
         from app.models.exportable_session import get_exportable_session
         if session is None:
             # We create a dummy session if none is provided. It will be replaced when a scan is selected.
-            from app.models.scan_session import ScanSession
             self._session = get_exportable_session(ScanSession(folder="No scan selected", algorithms=["SHA256"]))
         else:
             self._session = get_exportable_session(session)
@@ -330,14 +328,14 @@ class ExportDialog(QDialog):
 
         t = current_theme()
         body = QVBoxLayout(content)
-        body.setContentsMargins(28, 24, 28, 16)
+        body.setContentsMargins(t.spacing.content_margin, t.spacing.card_padding_v, t.spacing.content_margin, t.spacing.lg)
         body.setSpacing(t.spacing.section_gap)
 
         # Dialog title.
         header = QHBoxLayout()
-        header.setSpacing(10)
+        header.setSpacing(t.spacing.field_gap)
         icon = QLabel()
-        icon.setPixmap(make_pixmap("download", tone="accent", size=22))
+        icon.setPixmap(make_pixmap("download", tone="accent", size=t.sizing.icon_lg))
         header.addWidget(icon)
         title = QLabel("Export Center")
         title.setProperty("role", "h1")
@@ -371,8 +369,8 @@ class ExportDialog(QDialog):
 
         # Action buttons (outside scroll area).
         actions = QHBoxLayout()
-        actions.setContentsMargins(28, 8, 28, 24)
-        actions.setSpacing(10)
+        actions.setContentsMargins(t.spacing.content_margin, t.spacing.sm, t.spacing.content_margin, t.spacing.card_padding_v)
+        actions.setSpacing(t.spacing.field_gap)
 
         actions.addStretch()
 
@@ -399,11 +397,11 @@ class ExportDialog(QDialog):
         card = QFrame()
         card.setProperty("role", "card")
         layout = QVBoxLayout(card)
-        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
         layout.setSpacing(t.spacing.field_gap)
 
         header = QHBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
         icon = QLabel()
         icon.setPixmap(make_pixmap("clock", tone="accent", size=t.sizing.icon_md))
         header.addWidget(icon)
@@ -473,11 +471,11 @@ class ExportDialog(QDialog):
         card = QFrame()
         card.setProperty("role", "card")
         layout = QVBoxLayout(card)
-        layout.setContentsMargins(20, 16, 20, 16)
-        layout.setSpacing(12)
+        layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
+        layout.setSpacing(t.spacing.md)
 
         header = QHBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
         icon = QLabel()
         icon.setPixmap(make_pixmap("info", tone="accent", size=t.sizing.icon_md))
         header.addWidget(icon)
@@ -493,9 +491,9 @@ class ExportDialog(QDialog):
         layout.addWidget(sep)
 
         form = QGridLayout()
-        form.setHorizontalSpacing(12)
+        form.setHorizontalSpacing(t.spacing.md)
         form.setVerticalSpacing(t.spacing.field_gap)
-        form.setContentsMargins(0, 4, 0, 0)
+        form.setContentsMargins(0, t.spacing.xs, 0, 0)
         form.setColumnStretch(1, 1)
 
         def _field_label(text: str) -> QLabel:
@@ -508,7 +506,7 @@ class ExportDialog(QDialog):
         # QButtonGroup enforces exclusivity across the checkable push buttons.
         self._case_type_group = QButtonGroup(self)
         type_row = QHBoxLayout()
-        type_row.setSpacing(8)
+        type_row.setSpacing(t.spacing.sm)
         self._case_fir_radio = QPushButton("FIR")
         self._case_tip_radio = QPushButton("TIP")
         for _chip in (self._case_fir_radio, self._case_tip_radio):
@@ -645,11 +643,11 @@ class ExportDialog(QDialog):
         card = QFrame()
         card.setProperty("role", "card")
         layout = QVBoxLayout(card)
-        layout.setContentsMargins(20, 16, 20, 16)
-        layout.setSpacing(12)
+        layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
+        layout.setSpacing(t.spacing.md)
 
         header = QHBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
         icon = QLabel()
         icon.setPixmap(make_pixmap("database", tone="accent", size=t.sizing.icon_md))
         header.addWidget(icon)
@@ -745,11 +743,11 @@ class ExportDialog(QDialog):
         card = QFrame()
         card.setProperty("role", "card")
         layout = QVBoxLayout(card)
-        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
         layout.setSpacing(t.spacing.field_gap)
 
         header = QHBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
         icon = QLabel()
         icon.setPixmap(make_pixmap("file-text", tone="accent", size=t.sizing.icon_md))
         header.addWidget(icon)
@@ -776,7 +774,7 @@ class ExportDialog(QDialog):
         if self._selector_mode == ExportDialog.SelectorMode.STANDARD:
             self._format_btn = QPushButton("PDF Report")
             self._format_btn.setMinimumHeight(t.sizing.input_height)
-            self._format_btn.setStyleSheet("text-align: left; padding-left: 10px;")
+            self._format_btn.setProperty("role", "format-option")
             
             from PySide6.QtWidgets import QMenu
             menu = QMenu(self)
@@ -804,7 +802,7 @@ class ExportDialog(QDialog):
             from PySide6.QtWidgets import QRadioButton, QGroupBox
             self._advanced_btn_group = QButtonGroup(self)
             grid = QGridLayout()
-            grid.setSpacing(12)
+            grid.setSpacing(t.spacing.md)
             
             # Raw Data Box
             raw_box = QGroupBox("Raw Data")
@@ -847,11 +845,11 @@ class ExportDialog(QDialog):
         card = QFrame()
         card.setProperty("role", "card")
         layout = QVBoxLayout(card)
-        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
         layout.setSpacing(t.spacing.field_gap)
 
         header = QHBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
         icon = QLabel()
         icon.setPixmap(make_pixmap("info", tone="accent", size=t.sizing.icon_md))
         header.addWidget(icon)
@@ -868,7 +866,7 @@ class ExportDialog(QDialog):
 
         grid = QGridLayout()
         grid.setSpacing(t.spacing.inline_gap)
-        grid.setContentsMargins(0, 4, 0, 0)
+        grid.setContentsMargins(0, t.spacing.xs, 0, 0)
 
         self._meta_checks: dict[str, QCheckBox] = {}
         checkboxes = [
@@ -903,11 +901,11 @@ class ExportDialog(QDialog):
         card = QFrame()
         card.setProperty("role", "card")
         layout = QVBoxLayout(card)
-        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
         layout.setSpacing(t.spacing.field_gap)
 
         header = QHBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
         icon = QLabel()
         icon.setPixmap(make_pixmap("folder", tone="accent", size=t.sizing.icon_md))
         header.addWidget(icon)
@@ -924,7 +922,7 @@ class ExportDialog(QDialog):
 
         # Folder row.
         folder_row = QHBoxLayout()
-        folder_row.setSpacing(8)
+        folder_row.setSpacing(t.spacing.sm)
         folder_label = QLabel("Save As")
         folder_label.setProperty("role", "muted")
         folder_label.setFixedWidth(50)
@@ -959,11 +957,11 @@ class ExportDialog(QDialog):
         self._summary_card = QFrame()
         self._summary_card.setProperty("role", "summary-card")
         layout = QVBoxLayout(self._summary_card)
-        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
         layout.setSpacing(t.spacing.field_gap)
 
         header = QHBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
         icon = QLabel()
         icon.setPixmap(make_pixmap("info", tone="accent", size=t.sizing.icon_md))
         header.addWidget(icon)
@@ -979,8 +977,8 @@ class ExportDialog(QDialog):
         layout.addWidget(sep)
 
         self._summary_grid = QGridLayout()
-        self._summary_grid.setSpacing(16)
-        self._summary_grid.setContentsMargins(0, 4, 0, 0)
+        self._summary_grid.setSpacing(t.spacing.section_gap)
+        self._summary_grid.setContentsMargins(0, t.spacing.xs, 0, 0)
         
         self._summary_labels: dict[str, QLabel] = {}
         self._summary_wrappers: dict[str, QWidget] = {}
@@ -997,7 +995,7 @@ class ExportDialog(QDialog):
         
         for idx, (key, label_text, icon_name) in enumerate(metrics):
             item_layout = QVBoxLayout()
-            item_layout.setSpacing(4)
+            item_layout.setSpacing(t.spacing.xs)
             item_layout.setContentsMargins(0, 0, 0, 0)
             
             title_row = QHBoxLayout()
@@ -1014,10 +1012,11 @@ class ExportDialog(QDialog):
             
             val_lbl = QLabel("-")
             val_lbl.setProperty("role", "bodyStrong")
+            val_lbl.setContentsMargins(t.sizing.icon_sm + t.spacing.inline_gap, 0, 0, 0)
             if key == "size":
-                val_lbl.setStyleSheet("padding-left: 20px; font-weight: 700;")
-            else:
-                val_lbl.setStyleSheet("padding-left: 20px;")
+                font = val_lbl.font()
+                font.setBold(True)
+                val_lbl.setFont(font)
             
             self._summary_labels[key] = val_lbl
             item_layout.addWidget(val_lbl)

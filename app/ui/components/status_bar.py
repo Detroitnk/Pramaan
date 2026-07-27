@@ -11,6 +11,7 @@ from __future__ import annotations
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel
 
 from app.constants import DESKTOP_VERSION
+from app.ui.themes.theme_manager import current_theme
 
 
 class StatusBar(QFrame):
@@ -21,9 +22,10 @@ class StatusBar(QFrame):
         self.setProperty("role", "statusbar")
         self.setFixedHeight(28)
 
+        t = current_theme()
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(16, 0, 16, 0)
-        layout.setSpacing(6)
+        layout.setContentsMargins(t.spacing.lg, 0, t.spacing.lg, 0)
+        layout.setSpacing(t.spacing.inline_gap)
 
         self._dot = QLabel("\u25cf")
         self._dot.setProperty("dot", "ready")
