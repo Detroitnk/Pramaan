@@ -35,6 +35,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.ui.themes.theme_manager import current_theme
+
 from app.services.update import (
     DownloadProgress,
     ReleaseInfo,
@@ -233,16 +235,17 @@ class UpdatePanel(QWidget):
 
     # -- UI construction ------------------------------------------------------
     def _build_ui(self) -> None:
+        t = current_theme()
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(8)
+        layout.setSpacing(t.spacing.sm)
 
         heading = QLabel("Software Updates")
         heading.setProperty("role", "secondary")
         layout.addWidget(heading)
 
         form = QFormLayout()
-        form.setSpacing(8)
+        form.setSpacing(t.spacing.sm)
         self._current_value = self._value(self._service.get_current_version())
         self._latest_value = self._value(_UNKNOWN)
         self._date_value = self._value(_UNKNOWN)

@@ -61,7 +61,7 @@ class _FolderDropZone(QFrame):
 
         # Header.
         header = QHBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
         icon_label = QLabel()
         icon_label.setPixmap(make_pixmap("folder-open", tone="accent", size=t.sizing.icon_ml))
         header.addWidget(icon_label)
@@ -73,7 +73,7 @@ class _FolderDropZone(QFrame):
 
         # Input row.
         input_row = QHBoxLayout()
-        input_row.setSpacing(8)
+        input_row.setSpacing(t.spacing.sm)
 
         self.path_edit = QLineEdit()
         self.path_edit.setPlaceholderText(
@@ -125,7 +125,7 @@ class _FileDropZone(QFrame):
 
         # Header.
         header = QHBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
         icon_label = QLabel()
         icon_label.setPixmap(make_pixmap("file-document", tone="accent", size=t.sizing.icon_ml))
         header.addWidget(icon_label)
@@ -137,7 +137,7 @@ class _FileDropZone(QFrame):
 
         # Input row.
         input_row = QHBoxLayout()
-        input_row.setSpacing(8)
+        input_row.setSpacing(t.spacing.sm)
 
         self.path_edit = QLineEdit()
         self.path_edit.setPlaceholderText(
@@ -211,7 +211,7 @@ class VerifyView(QWidget):
         header = QHBoxLayout()
         header.setSpacing(t.spacing.section_gap)
         title_col = QVBoxLayout()
-        title_col.setSpacing(4)
+        title_col.setSpacing(t.spacing.xs)
         title = QLabel("Verify Folder Integrity")
         title.setProperty("role", "h1")
         title_col.addWidget(title)
@@ -254,7 +254,7 @@ class VerifyView(QWidget):
 
         # Action buttons.
         actions = QHBoxLayout()
-        actions.setSpacing(12)
+        actions.setSpacing(t.spacing.md)
         self._start_btn = QPushButton("  Verify Folder")
         self._start_btn.setProperty("variant", "primary")
         self._start_btn.setIcon(make_icon("shield-check", tone="on_accent", size=t.sizing.icon_ml))

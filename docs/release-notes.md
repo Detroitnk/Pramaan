@@ -2,10 +2,10 @@
 
 ---
 
-## v1.8.1 — Layout Stability Hotfix
+## v1.9.0 — Layout Stability Hotfix
 
 **Release date:** July 2026
-**Desktop version:** 1.8.1
+**Desktop version:** 1.9.0
 **CLI engine version:** 1.7.0
 
 ### 🐞 Bug Fixes

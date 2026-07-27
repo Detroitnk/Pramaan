@@ -61,13 +61,13 @@ class AboutDialog(QDialog):
             safe_badge = QLabel("SAFE MODE")
             safe_badge.setProperty("role", "chip")
             safe_badge.setStyleSheet(
-                f"QLabel {{ background-color: {t.colors.status_warning}; color: #000000; }}"
+                f"QLabel {{ background-color: {t.colors.status_warning}; color: {t.colors.bg_app}; }}"
             )
             safe_badge.setAlignment(Qt.AlignmentFlag.AlignLeft)
             layout.addWidget(safe_badge)
 
         form = QFormLayout()
-        form.setSpacing(8)
+        form.setSpacing(t.spacing.sm)
         form.addRow(self._key("Version"), self._value(DESKTOP_VERSION))
         form.addRow(self._key("Developer"), self._value(APP_DEVELOPER))
         form.addRow(self._key("License"), self._value(LICENSE_NAME))

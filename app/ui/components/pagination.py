@@ -13,6 +13,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QWidget
 
 from app.ui.icons import make_icon
+from app.ui.themes.theme_manager import current_theme
 
 
 @dataclass
@@ -52,16 +53,17 @@ class PaginationPanel(QWidget):
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
+        t = current_theme()
         self.state = PaginationState()
 
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(8)
+        layout.setSpacing(t.spacing.sm)
 
         # Previous button
         self.prev_btn = QPushButton("Previous")
         self.prev_btn.setProperty("variant", "ghost")
-        self.prev_btn.setIcon(make_icon("chevron-left", tone="muted", size=14))
+        self.prev_btn.setIcon(make_icon("chevron-left", tone="muted", size=t.sizing.icon_sm))
         self.prev_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.prev_btn.clicked.connect(self._on_prev)
         layout.addWidget(self.prev_btn)
@@ -78,7 +80,7 @@ class PaginationPanel(QWidget):
         # Next button
         self.next_btn = QPushButton("Next")
         self.next_btn.setProperty("variant", "ghost")
-        self.next_btn.setIcon(make_icon("chevron-right", tone="muted", size=14))
+        self.next_btn.setIcon(make_icon("chevron-right", tone="muted", size=t.sizing.icon_sm))
         self.next_btn.setLayoutDirection(Qt.LayoutDirection.RightToLeft) # icon on right
         self.next_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.next_btn.clicked.connect(self._on_next)

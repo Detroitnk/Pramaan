@@ -60,21 +60,22 @@ class _ActionButton(QPushButton):
         from PySide6.QtWidgets import QSizePolicy
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
+        t = current_theme()
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(16, 12, 16, 12)
-        layout.setSpacing(12)
+        layout.setContentsMargins(t.spacing.lg, t.spacing.md, t.spacing.lg, t.spacing.md)
+        layout.setSpacing(t.spacing.md)
 
         # Icon
         tone = "on_accent" if variant == "primary" else "muted"
         icon_label = QLabel()
-        icon_label.setPixmap(make_fluent_pixmap(icon_name, tone=tone, size=20))
-        icon_label.setFixedSize(20, 20)
+        icon_label.setPixmap(make_fluent_pixmap(icon_name, tone=tone, size=t.sizing.icon_lg))
+        icon_label.setFixedSize(t.sizing.icon_lg, t.sizing.icon_lg)
         icon_label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         layout.addWidget(icon_label, 0, Qt.AlignmentFlag.AlignVCenter)
 
         # Text column
         text_col = QVBoxLayout()
-        text_col.setSpacing(1)
+        text_col.setSpacing(t.spacing.xs)
         text_col.setContentsMargins(0, 0, 0, 0)
 
         title_label = QLabel(title)
@@ -119,7 +120,10 @@ class CompletionHub(QFrame):
     def _build_ui(self) -> None:
         t = current_theme()
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setContentsMargins(
+            t.spacing.card_padding_h, t.spacing.card_padding_v,
+            t.spacing.card_padding_h, t.spacing.card_padding_v,
+        )
         layout.setSpacing(t.spacing.section_spacing)
 
         # -- Header -------------------------------------------------------
@@ -130,12 +134,12 @@ class CompletionHub(QFrame):
         title_row.setSpacing(t.spacing.field_gap)
 
         self._header_icon = QLabel()
-        self._header_icon.setPixmap(make_fluent_pixmap(DialogIcons.SUCCESS, tone="success", size=24))
-        self._header_icon.setFixedSize(24, 24)
+        self._header_icon.setPixmap(make_fluent_pixmap(DialogIcons.SUCCESS, tone="success", size=t.sizing.icon_xl))
+        self._header_icon.setFixedSize(t.sizing.icon_xl, t.sizing.icon_xl)
         title_row.addWidget(self._header_icon, 0, Qt.AlignmentFlag.AlignVCenter)
 
         title_text = QVBoxLayout()
-        title_text.setSpacing(2)
+        title_text.setSpacing(t.spacing.xs)
 
         self._title_label = QLabel("Scan Completed")
         self._title_label.setProperty("role", "h1")
@@ -161,16 +165,19 @@ class CompletionHub(QFrame):
         self._folder_frame.setFixedHeight(76)
 
         folder_lay = QHBoxLayout(self._folder_frame)
-        folder_lay.setContentsMargins(16, 14, 16, 14)
-        folder_lay.setSpacing(12)
+        folder_lay.setContentsMargins(
+            t.spacing.card_padding_h, t.spacing.lg,
+            t.spacing.card_padding_h, t.spacing.lg,
+        )
+        folder_lay.setSpacing(t.spacing.md)
 
         folder_icon = QLabel()
-        folder_icon.setPixmap(make_fluent_pixmap(DialogIcons.FOLDER, tone="muted", size=24))
-        folder_icon.setFixedSize(24, 24)
+        folder_icon.setPixmap(make_fluent_pixmap(DialogIcons.FOLDER, tone="muted", size=t.sizing.icon_xl))
+        folder_icon.setFixedSize(t.sizing.icon_xl, t.sizing.icon_xl)
         folder_lay.addWidget(folder_icon, 0, Qt.AlignmentFlag.AlignVCenter)
 
         folder_text = QVBoxLayout()
-        folder_text.setSpacing(2)
+        folder_text.setSpacing(t.spacing.xs)
 
         self._path_label = QLabel()
         self._path_label.setProperty("role", "h3")
@@ -192,7 +199,7 @@ class CompletionHub(QFrame):
 
         # -- Stat cards ---------------------------------------------------
         self._flow_container = QWidget()
-        self._flow_layout = FlowLayout(self._flow_container, margin=0, h_spacing=12, v_spacing=12)
+        self._flow_layout = FlowLayout(self._flow_container, margin=0, h_spacing=t.spacing.md, v_spacing=t.spacing.md)
 
         self._card_files = StatCard("Files", "--", make_fluent_pixmap(DialogIcons.STAT_FILES, tone="info", size=18), variant="info")
         self._card_algo = StatCard("Algorithm", "--", make_fluent_pixmap(DialogIcons.STAT_ALGO, tone="info", size=18), variant="info")
@@ -216,16 +223,19 @@ class CompletionHub(QFrame):
         self._warning_frame = QFrame()
         self._warning_frame.setProperty("role", "card")
         warn_lay = QHBoxLayout(self._warning_frame)
-        warn_lay.setContentsMargins(16, 12, 16, 12)
-        warn_lay.setSpacing(12)
+        warn_lay.setContentsMargins(
+            t.spacing.card_padding_h, t.spacing.md,
+            t.spacing.card_padding_h, t.spacing.md,
+        )
+        warn_lay.setSpacing(t.spacing.md)
 
         warn_icon = QLabel()
-        warn_icon.setPixmap(make_fluent_pixmap(DialogIcons.WARNING, tone="warning", size=20))
-        warn_icon.setFixedSize(20, 20)
+        warn_icon.setPixmap(make_fluent_pixmap(DialogIcons.WARNING, tone="warning", size=t.sizing.icon_lg))
+        warn_icon.setFixedSize(t.sizing.icon_lg, t.sizing.icon_lg)
         warn_lay.addWidget(warn_icon, 0, Qt.AlignmentFlag.AlignTop)
 
         warn_text = QVBoxLayout()
-        warn_text.setSpacing(2)
+        warn_text.setSpacing(t.spacing.xs)
         self._warning_title = QLabel("Evidence Acquisition Warning")
         self._warning_title.setProperty("role", "h3")
         warn_text.addWidget(self._warning_title)
@@ -265,7 +275,7 @@ class CompletionHub(QFrame):
 
         # -- Footer -------------------------------------------------------
         footer = QHBoxLayout()
-        footer.setSpacing(8)
+        footer.setSpacing(t.spacing.sm)
 
         sid_label = QLabel("Session ID:")
         sid_label.setProperty("role", "caption")

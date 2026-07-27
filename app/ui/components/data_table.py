@@ -48,6 +48,7 @@ from PySide6.QtWidgets import (
 from folderhash.models import FileStatus, HashResult
 
 from app.ui.icons import make_icon
+from app.ui.themes.theme_manager import current_theme
 from app.utils.formatters import (
     format_digests_tooltip,
     format_size,
@@ -217,7 +218,8 @@ class _ResultsTableView(QTableView):
 class _CopyDelegate(QStyledItemDelegate):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self._icon_pixmap = make_icon("copy", tone="muted", size=14).pixmap(14, 14)
+        t = current_theme()
+        self._icon_pixmap = make_icon("copy", tone="muted", size=t.sizing.icon_sm).pixmap(t.sizing.icon_sm, t.sizing.icon_sm)
 
     def paint(self, painter, option, index):
         super().paint(painter, option, index)
@@ -255,6 +257,7 @@ class DataTable(QFrame):
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
+        t = current_theme()
         self.setProperty("role", "card")
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         # Ensure at least ~10 rows are visible (row height ~30px + header ~30px + search row ~45px)
@@ -266,11 +269,11 @@ class DataTable(QFrame):
 
         # Search header row inside card.
         search_row = QHBoxLayout()
-        search_row.setContentsMargins(16, 12, 16, 12)
-        search_row.setSpacing(8)
+        search_row.setContentsMargins(t.spacing.lg, t.spacing.md, t.spacing.lg, t.spacing.md)
+        search_row.setSpacing(t.spacing.sm)
 
         search_icon = QLabel()
-        search_icon.setPixmap(make_icon("search", tone="muted", size=16).pixmap(16, 16))
+        search_icon.setPixmap(make_icon("search", tone="muted", size=t.sizing.icon_md).pixmap(t.sizing.icon_md, t.sizing.icon_md))
         search_row.addWidget(search_icon)
 
         self._search = QLineEdit()
@@ -421,6 +424,7 @@ class DataTable(QFrame):
 
     def _show_context_menu(self, pos) -> None:
         """Display professional context menu with copy actions."""
+        t = current_theme()
         result = self._result_at_pos(pos)
         if result is None:
             return
@@ -433,7 +437,7 @@ class DataTable(QFrame):
             primary = self._model.primary_algorithm
             digest = result.digests.get(primary, next(iter(result.digests.values()), ""))
             copy_hash = QAction(f"Copy {primary} Hash", menu)
-            copy_hash.setIcon(make_icon("hash", tone="primary", size=16))
+            copy_hash.setIcon(make_icon("hash", tone="primary", size=t.sizing.icon_md))
             copy_hash.triggered.connect(lambda: self._copy_and_emit(digest, f"{primary} hash copied"))
             menu.addAction(copy_hash)
 
@@ -500,7 +504,7 @@ class DataTable(QFrame):
 
         # View Details.
         details = QAction("View Hash Details...", menu)
-        details.setIcon(make_icon("info", tone="primary", size=16))
+        details.setIcon(make_icon("info", tone="primary", size=t.sizing.icon_md))
         details.triggered.connect(lambda: self.details_requested.emit(result))
         menu.addAction(details)
 

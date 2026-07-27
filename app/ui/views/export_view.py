@@ -91,11 +91,11 @@ class ExportView(QWidget):
         t = current_theme()
         root = QVBoxLayout(scroll_content)
         root.setContentsMargins(t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin)
-        root.setSpacing(t.spacing.section_gap)
+        root.setSpacing(t.spacing.xl)
 
         # -- Page header -------------------------------------------------------
         header = QVBoxLayout()
-        header.setSpacing(4)
+        header.setSpacing(t.spacing.xs)
         title = QLabel("Export")
         title.setProperty("role", "h1")
         header.addWidget(title)
@@ -111,12 +111,12 @@ class ExportView(QWidget):
         hero.setProperty("role", "card")
         hero_layout = QVBoxLayout(hero)
         hero_layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
-        hero_layout.setSpacing(14)
+        hero_layout.setSpacing(t.spacing.md)
 
         hero_header = QHBoxLayout()
         hero_header.setSpacing(t.spacing.field_gap)
         hero_icon = QLabel()
-        hero_icon.setPixmap(make_pixmap("download", tone="accent", size=24))
+        hero_icon.setPixmap(make_pixmap("download", tone="accent", size=t.sizing.icon_xl))
         hero_header.addWidget(hero_icon)
         hero_title = QLabel("Export Center")
         hero_title.setProperty("role", "h2")
@@ -149,7 +149,7 @@ class ExportView(QWidget):
         root.addWidget(formats_label)
 
         formats_row = QHBoxLayout()
-        formats_row.setSpacing(12)
+        formats_row.setSpacing(t.spacing.md)
 
         format_data = [
             ("PDF Report", "Professional verification report\nRecommended"),
@@ -195,12 +195,12 @@ class ExportView(QWidget):
             fmt_card.setAccessibleDescription(desc)
             
             fmt_layout = QVBoxLayout(fmt_card)
-            fmt_layout.setContentsMargins(20, 16, 20, 16)
+            fmt_layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
             fmt_layout.setSpacing(t.spacing.field_gap)
 
             # Recommend badge for PDF
             header_layout = QHBoxLayout()
-            header_layout.setSpacing(8)
+            header_layout.setSpacing(t.spacing.sm)
             name = QLabel(fmt_name)
             name.setProperty("role", "h3")
             header_layout.addWidget(name)
@@ -226,11 +226,11 @@ class ExportView(QWidget):
         self._recent_card = QFrame()
         self._recent_card.setProperty("role", "card")
         recent_layout = QVBoxLayout(self._recent_card)
-        recent_layout.setContentsMargins(20, 16, 20, 16)
-        recent_layout.setSpacing(8)
+        recent_layout.setContentsMargins(t.spacing.card_padding_h, t.spacing.card_padding_v, t.spacing.card_padding_h, t.spacing.card_padding_v)
+        recent_layout.setSpacing(t.spacing.sm)
 
         recent_header = QHBoxLayout()
-        recent_header.setSpacing(8)
+        recent_header.setSpacing(t.spacing.sm)
         recent_icon = QLabel()
         recent_icon.setPixmap(make_pixmap("clock", tone="accent", size=t.sizing.icon_md))
         recent_header.addWidget(recent_icon)
@@ -246,7 +246,7 @@ class ExportView(QWidget):
         recent_layout.addWidget(sep)
 
         self._recent_list_layout = QVBoxLayout()
-        self._recent_list_layout.setSpacing(4)
+        self._recent_list_layout.setSpacing(t.spacing.xs)
         recent_layout.addLayout(self._recent_list_layout)
 
         self._recent_empty = QWidget()
@@ -359,7 +359,7 @@ class ExportView(QWidget):
 
             # Name & Location
             name_layout = QVBoxLayout()
-            name_layout.setSpacing(2)
+            name_layout.setSpacing(t.spacing.xs)
             name_label = ElidedLabel(entry["file_name"])
             name_label.setProperty("role", "mono")
             dest_label = ElidedLabel(entry["destination"])
@@ -378,7 +378,7 @@ class ExportView(QWidget):
                 time_str = "Unknown"
                 
             dt_layout = QVBoxLayout()
-            dt_layout.setSpacing(2)
+            dt_layout.setSpacing(t.spacing.xs)
             date_label = QLabel(date_str)
             date_label.setProperty("role", "muted")
             time_label = QLabel(time_str)
@@ -395,7 +395,7 @@ class ExportView(QWidget):
 
             # Actions
             actions_layout = QHBoxLayout()
-            actions_layout.setSpacing(4)
+            actions_layout.setSpacing(t.spacing.xs)
             
             fm = self.fontMetrics()
             min_dim = int(fm.height() * 1.5)

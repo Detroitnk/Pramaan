@@ -53,7 +53,7 @@ class _Toast(QFrame):
 
         t = current_theme()
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(14, 10, 18, 10)
+        layout.setContentsMargins(t.spacing.md, t.spacing.sm, t.spacing.lg, t.spacing.sm)
         layout.setSpacing(t.spacing.field_gap)
 
         # Icon.

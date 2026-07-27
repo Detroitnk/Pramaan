@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 
 from app.config import AfterScanAction, DesktopConfig
 from app.ui.views.settings_view import BaseSettingsPage
+from app.ui.themes.theme_manager import current_theme
 
 
 class ScanPage(BaseSettingsPage):
@@ -28,6 +29,7 @@ class ScanPage(BaseSettingsPage):
         self._loading = False
 
     def _build_ui(self) -> None:
+        t = current_theme()
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QScrollArea.Shape.NoFrame)
@@ -37,7 +39,7 @@ class ScanPage(BaseSettingsPage):
         container.setProperty("role", "transparent")
         main_layout = QVBoxLayout(container)
         main_layout.setContentsMargins(0, 0, 16, 0)
-        main_layout.setSpacing(24)
+        main_layout.setSpacing(t.spacing.section_spacing)
 
         # Hashing Group
         hash_group = QGroupBox("Hash Algorithms")

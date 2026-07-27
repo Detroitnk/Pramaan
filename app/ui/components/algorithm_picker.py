@@ -22,6 +22,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.ui.themes.theme_manager import current_theme
+
 #: Grouping of algorithm display names into families for presentation.
 _FAMILIES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("SHA-2", ("SHA224", "SHA256", "SHA384", "SHA512")),
@@ -43,6 +45,7 @@ class AlgorithmPicker(QFrame):
 
     def __init__(self, available: list[str], preselected: list[str] | None = None, parent=None) -> None:
         super().__init__(parent)
+        t = current_theme()
         self.setProperty("role", "card")
         self._checkboxes: dict[str, QCheckBox] = {}
         available_set = set(available)
@@ -53,7 +56,7 @@ class AlgorithmPicker(QFrame):
         outer.setSpacing(14)
 
         header = QHBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
         title = QLabel("Hash Algorithms")
         title.setProperty("role", "h3")
         header.addWidget(title)
@@ -94,10 +97,11 @@ class AlgorithmPicker(QFrame):
         outer.addLayout(grid)
 
     def _family_column(self, family_name, names, preselected_set) -> QWidget:
+        t = current_theme()
         container = QWidget(self)
         box = QVBoxLayout(container)
         box.setContentsMargins(0, 0, 0, 0)
-        box.setSpacing(4)
+        box.setSpacing(t.spacing.xs)
         label = QLabel(family_name)
         label.setProperty("role", "chip")
         box.addWidget(label)

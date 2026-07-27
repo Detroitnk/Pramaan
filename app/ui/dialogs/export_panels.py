@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QFontDatabase
 
 from folderhash.models import HashResult
+from app.ui.themes.theme_manager import current_theme
 from app.utils.formatters import format_size
 from app.models.export_session import ExportSession
 
@@ -169,7 +170,6 @@ class ResponsiveTableView(QTableView):
         if not self._scroll_area:
             parent = self.parentWidget()
             while parent:
-                from PySide6.QtWidgets import QScrollArea
                 if isinstance(parent, QScrollArea):
                     self._scroll_area = parent
                     self._scroll_area.viewport().installEventFilter(self)
@@ -205,7 +205,6 @@ class ResponsiveTableView(QTableView):
         self._update_geometry()
 
     def eventFilter(self, obj, event):
-        from PySide6.QtCore import QEvent
         if self._scroll_area and obj == self._scroll_area.viewport() and event.type() == QEvent.Type.Resize:
             self._update_geometry()
         return super().eventFilter(obj, event)
@@ -284,9 +283,10 @@ class EntireScanPanel(QWidget):
     """Panel displaying a preview of the entire scan."""
     def __init__(self, session: ExportSession, parent=None):
         super().__init__(parent)
+        t = current_theme()
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(8)
+        layout.setSpacing(t.spacing.sm)
         
         algorithms = list(session.scan_session.algorithms)
         self._model = HashResultTableModel(session.scan_session.results, algorithms, checkable=False, parent=self)
@@ -307,9 +307,10 @@ class DuplicateAnalysisPanel(QWidget):
     """Panel displaying a preview of the duplicate analysis."""
     def __init__(self, session: ExportSession, parent=None):
         super().__init__(parent)
+        t = current_theme()
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(8)
+        layout.setSpacing(t.spacing.sm)
         
         algorithms = list(session.scan_session.algorithms)
         
@@ -354,14 +355,15 @@ class SelectedFilesPanel(QWidget):
         self._build_ui()
         
     def _build_ui(self):
+        t = current_theme()
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(8)
+        layout.setSpacing(t.spacing.sm)
 
         # Header actions
         header = QHBoxLayout()
         header.setContentsMargins(0, 0, 0, 0)
-        
+
         sel_all_btn = QPushButton("Select All")
         sel_all_btn.setProperty("variant", "ghost")
         sel_all_btn.clicked.connect(lambda: self._model.set_all_checked(True))
@@ -425,10 +427,11 @@ class FilterPanel(QWidget):
         self._build_ui()
         
     def _build_ui(self):
+        t = current_theme()
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(8)
-        
+        layout.setSpacing(t.spacing.sm)
+
         header = QHBoxLayout()
         header.addWidget(QLabel("Search / Filter:"))
         self._search = QLineEdit()
@@ -475,9 +478,10 @@ class DuplicateGroupPanel(QWidget):
         self._build_ui()
         
     def _build_ui(self):
+        t = current_theme()
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(12)
+        layout.setSpacing(t.spacing.md)
         
         # Left side: Group list
         left_layout = QVBoxLayout()

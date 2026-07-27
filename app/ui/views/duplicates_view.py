@@ -70,12 +70,12 @@ class DuplicatesView(QFrame):
         from app.ui.themes.theme_manager import current_theme
         t = current_theme()
         root = QVBoxLayout(self)
-        root.setContentsMargins(t.spacing.dialog_margin, t.spacing.dialog_margin, t.spacing.dialog_margin, t.spacing.dialog_margin)
+        root.setContentsMargins(t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin, t.spacing.content_margin)
         root.setSpacing(t.spacing.field_gap)
 
         # Header with search.
         header = QVBoxLayout()
-        header.setSpacing(8)
+        header.setSpacing(t.spacing.sm)
 
         title_row = QVBoxLayout()
         title = QLabel("Duplicate Files")
@@ -105,7 +105,7 @@ class DuplicatesView(QFrame):
         left_panel.setProperty("role", "panel")
         left_layout = QVBoxLayout(left_panel)
         left_layout.setContentsMargins(0, 0, 0, 0)
-        left_layout.setSpacing(8)
+        left_layout.setSpacing(t.spacing.sm)
 
         groups_label = QLabel("Duplicate Groups")
         groups_label.setProperty("role", "h3")
@@ -133,7 +133,7 @@ class DuplicatesView(QFrame):
         right_panel.setProperty("role", "panel")
         right_layout = QVBoxLayout(right_panel)
         right_layout.setContentsMargins(0, 0, 0, 0)
-        right_layout.setSpacing(8)
+        right_layout.setSpacing(t.spacing.sm)
 
         files_label = QLabel("Files in Group")
         files_label.setProperty("role", "h3")
@@ -167,7 +167,7 @@ class DuplicatesView(QFrame):
         empty_layout.setSpacing(t.spacing.section_gap)
         
         empty_icon = QLabel()
-        empty_icon.setPixmap(make_pixmap("copy", tone="muted", size=48))
+        empty_icon.setPixmap(make_pixmap("copy", tone="muted", size=t.sizing.icon_xxl))
         empty_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
         empty_layout.addWidget(empty_icon)
         
