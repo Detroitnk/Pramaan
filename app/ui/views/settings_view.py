@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 import logging
-from typing import Callable, Any
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (
     QWidget,
     QVBoxLayout,
@@ -15,8 +14,6 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QPushButton,
-    QSpacerItem,
-    QSizePolicy,
 )
 
 from app.config import DesktopConfig

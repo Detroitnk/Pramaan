@@ -94,6 +94,12 @@ class StrictComboBox(QComboBox):
 
 
 
+class StrictDateEdit(QDateEdit):
+    """DateEdit that ignores mouse wheel scrolling to prevent accidental changes."""
+    def wheelEvent(self, event):
+        event.ignore()
+
+
 logger = logging.getLogger(__name__)
 
 
@@ -528,11 +534,12 @@ class ExportDialog(QDialog):
         form.addWidget(_field_label("Identifier Number"), 1, 0)
         form.addWidget(self._case_identifier_edit, 1, 1)
 
-        # Row 2 — Date (QDateEdit with calendar popup).
-        self._case_date_edit = QDateEdit()
+        # Row 2 — Date (PremiumDatePicker with custom calendar popup).
+        from app.ui.widgets.premium_date_picker import PremiumDatePicker
+        self._case_date_edit = PremiumDatePicker()
         self._case_date_edit.setMinimumHeight(34)
-        self._case_date_edit.setCalendarPopup(True)
         self._case_date_edit.setDisplayFormat("dd MMMM yyyy")
+        self._case_date_edit.setMaximumDate(QDate.currentDate())
         self._case_date_edit.setDate(QDate.currentDate())
         form.addWidget(_field_label("Date"), 2, 0)
         form.addWidget(self._case_date_edit, 2, 1)
@@ -592,8 +599,14 @@ class ExportDialog(QDialog):
         self._case_station_edit.setText(stored.police_station)
         self._case_officer_edit.setText(stored.investigating_officer)
         if stored.date:
-            parsed = QDate.fromString(stored.date, "dd-MM-yyyy")
+            parsed = QDate.fromString(stored.date, "dd MMMM yyyy")
+            if not parsed.isValid():
+                # Fallback for legacy cached sessions stored as dd-MM-yyyy.
+                parsed = QDate.fromString(stored.date, "dd-MM-yyyy")
             if parsed.isValid():
+                # Clamp future dates to today (if loaded from a buggy old session).
+                if parsed > QDate.currentDate():
+                    parsed = QDate.currentDate()
                 self._case_date_edit.setDate(parsed)
 
     def _selected_identifier_type(self) -> str | None:
@@ -625,7 +638,7 @@ class ExportDialog(QDialog):
         return CaseDetails(
             identifier_type=self._selected_identifier_type() or "",
             identifier_value=self._case_identifier_edit.text().strip(),
-            date=self._case_date_edit.date().toString("dd-MM-yyyy"),
+            date=self._case_date_edit.date().toString("dd MMMM yyyy"),
             section=self._case_section_edit.text().strip(),
             police_station=self._case_station_edit.text().strip(),
             investigating_officer=self._case_officer_edit.text().strip(),
@@ -775,6 +788,7 @@ class ExportDialog(QDialog):
             self._format_btn = QPushButton("PDF Report")
             self._format_btn.setMinimumHeight(t.sizing.input_height)
             self._format_btn.setProperty("role", "format-option")
+            self._format_btn.setAccessibleName("Export format selector")
             
             from PySide6.QtWidgets import QMenu
             menu = QMenu(self)
@@ -1126,33 +1140,47 @@ class ExportDialog(QDialog):
         """Keep the Save As path's extension in sync with the selected format."""
         if not hasattr(self, "_path_edit"):
             return  # Destination section not yet constructed.
-        source = self._selected_source()
         fmt = self._selected_format()
-        if source is None or fmt is None:
+        if fmt is None:
             return
         current = self._path_edit.text().strip()
         if not current:
             return
-        # Handle compound extensions (e.g. ".manifest.json") from the generator.
-        new_ext = "".join(Path(generate_export_filename(self._session, fmt, source, self._naming_pattern)).suffixes)
-        current_suffix = "".join(Path(current).suffixes)
-        stem = Path(current).name[: -len(current_suffix)] if current_suffix else Path(current).name
-        updated = Path(current).with_name(f"{stem}{new_ext}")
-        if str(updated) != current:
-            self._path_edit.setText(str(updated))
+            
+        from app.core.export_metadata import get_metadata
+        from app.core.export_path import update_export_extension
+        
+        metadata = get_metadata(fmt)
+        updated = update_export_extension(current, metadata)
+        
+        if updated != current:
+            self._path_edit.setText(updated)
 
     def _on_destination_changed(self) -> None:
         self._update_summary_card()
         self._update_export_button()
 
     def _on_browse(self) -> None:
-        path, _ = QFileDialog.getSaveFileName(
-            self.window(),
-            "Save Export As",
-            self._path_edit.text(),
+        from app.core.export_metadata import get_metadata
+        from app.core.export_path import normalize_export_path
+        from app.platform.file_dialogs import save_file
+
+        fmt = self._selected_format()
+        metadata = get_metadata(fmt) if fmt else None
+
+        raw_path = save_file(
+            parent=self.window(),
+            title="Save Export As",
+            initial_dir=self._path_edit.text(),
+            metadata=metadata,
         )
-        if path:
-            self._path_edit.setText(path)
+
+        if raw_path:
+            if metadata:
+                normalized = normalize_export_path(raw_path, metadata)
+            else:
+                normalized = raw_path
+            self._path_edit.setText(normalized)
 
 
 
@@ -1309,22 +1337,48 @@ class ExportDialog(QDialog):
             return
 
         chosen_path = Path(self._path_edit.text().strip())
-        requests = []
 
-        # Single source of truth for case metadata — built once and shared
-        # unchanged across every per-format ExportRequest.
+        # Collect destinations first
+        destinations = []
+        for fmt in formats:
+            if len(formats) == 1:
+                destinations.append(chosen_path)
+            else:
+                from app.core.export_metadata import get_metadata
+                from app.core.export_path import normalize_export_path
+                meta = get_metadata(fmt)
+                destinations.append(Path(normalize_export_path(str(chosen_path), meta)))
+
+        # Validate destinations
+        from app.core.export_validation import validate_export_destinations
+        validation = validate_export_destinations(destinations)
+
+        if not validation.valid:
+            from app.ui.dialogs.confirm_dialog import ConfirmDialog
+            msg = "Export failed validation:\n"
+            if validation.duplicate_paths:
+                msg += "\n- Multiple formats target the exact same output file."
+            for err in validation.errors:
+                msg += f"\n- {err}"
+            ConfirmDialog.error(self.window(), "Export Error", msg)
+            return
+
+        # Check overwrite
+        if validation.existing_files:
+            from app.ui.dialogs.confirm_dialog import ConfirmDialog
+            if len(validation.existing_files) == 1:
+                msg = f"The file '{validation.existing_files[0].name}' already exists.\n\nDo you want to replace it?"
+            else:
+                msg = f"{len(validation.existing_files)} files already exist.\n\nDo you want to replace them?"
+                
+            if not ConfirmDialog.ask(self.window(), "Confirm Save As", message=msg):
+                return
+
+        # Build requests now that validation passed
+        requests = []
         case_details = self._build_case_details()
 
-        for fmt in formats:
-            # Honour the user's chosen path literally for a single format.
-            # For the (multi-format) case, keep the chosen location/stem and
-            # apply each format's own extension.
-            if len(formats) == 1:
-                destination = chosen_path
-            else:
-                ext = Path(generate_export_filename(self._session, fmt, source, self._naming_pattern)).suffix
-                destination = chosen_path.with_suffix(ext)
-
+        for fmt, destination in zip(formats, destinations):
             group = None
             if source == ExportSource.SELECTED_DUPLICATE_GROUP and self._export_session.selected_group_id:
                 if self._session.duplicate_analysis:

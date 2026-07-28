@@ -14,7 +14,7 @@ def test_config_roundtrip():
     restored = DesktopConfig.from_dict(cfg.to_dict())
     assert restored.theme == cfg.theme
     assert restored.window.sidebar_width == cfg.window.sidebar_width
-    assert restored.default_algorithms == ["SHA256"]
+    assert restored.default_algorithms == ["SHA256", "MD5"]
 
 
 def test_config_from_partial_dict_uses_defaults():
@@ -27,7 +27,7 @@ def test_config_from_partial_dict_uses_defaults():
 def test_config_service_creates_defaults(temp_appdata):
     service = ConfigService()
     cfg = service.load()
-    assert cfg.theme == "light"
+    assert cfg.theme == "system"
     assert paths.config_file().exists()
 
 
@@ -44,7 +44,7 @@ def test_config_service_recovers_from_corruption(temp_appdata):
     service.load()
     paths.config_file().write_text("{not valid json", encoding="utf-8")
     recovered = ConfigService().load()
-    assert recovered.theme in ("dark", "light")
+    assert recovered.theme in ("dark", "light", "system")
     assert paths.config_file().with_suffix(".json.corrupt").exists()
 
 
@@ -60,4 +60,4 @@ def test_config_service_reset(temp_appdata):
     service.load()
     service.set("theme", "light")
     cfg = service.reset()
-    assert cfg.theme == "light"
+    assert cfg.theme == "system"

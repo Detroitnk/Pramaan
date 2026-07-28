@@ -222,9 +222,25 @@ class PdfRenderer(BaseReportRenderer):
         gray = HexColor(f"#{design.FOOTER_GRAY}")
         border = HexColor(f"#{design.BORDER}")
 
+        # -- Watermark: centered behind text on every page -----------------
+        if context.branding_logo_path and Path(context.branding_logo_path).exists():
+            try:
+                canvas.saveState()
+                canvas.setFillAlpha(design.WATERMARK_OPACITY)
+                wm_size = min(page_w, page_h) * 0.55
+                canvas.drawImage(
+                    context.branding_logo_path,
+                    (page_w - wm_size) / 2, (page_h - wm_size) / 2,
+                    width=wm_size, height=wm_size,
+                    preserveAspectRatio=True, mask="auto",
+                )
+                canvas.restoreState()
+            except Exception:
+                canvas.restoreState()
+
         # -- Header: centered logo + PRAMAAN wordmark (first page only) ----
         if page_no == 1:
-            band_top = page_h - design.MARGIN_TB
+            band_top = page_h - design.MARGIN_TOP
             brand_size = 30.0
             canvas.saveState()
             canvas.setFillColor(navy)
@@ -279,7 +295,7 @@ class PdfRenderer(BaseReportRenderer):
                 canvas.drawCentredString(page_w / 2, text_y, design.BRAND_NAME)
 
             # Hairline under the header band
-            rule_y = page_h - design.MARGIN_TB - design.HEADER_BAND + 16.0
+            rule_y = page_h - design.MARGIN_TOP - design.HEADER_BAND + 16.0
             canvas.setStrokeColor(border)
             canvas.setLineWidth(0.5)
             canvas.line(context.margins.left_pt, rule_y,

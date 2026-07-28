@@ -69,8 +69,8 @@ class TestTheme:
             pass
 
     def test_theme_radius(self):
-        assert DARK_THEME.radius == 12
-        assert DARK_THEME.radius_sm == 8
+        assert DARK_THEME.radius.md == 12
+        assert DARK_THEME.radius.sm == 8
 
 
 class TestThemeManagerHeadless:

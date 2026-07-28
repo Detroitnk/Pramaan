@@ -249,6 +249,9 @@ class Sidebar(QFrame):
         btn.setIcon(make_icon(_NAV_ICONS.get(view_id, "home"), tone="muted", size=t.sizing.icon_ml))
         btn.setIconSize(QSize(t.sizing.icon_ml, t.sizing.icon_ml))
         btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        btn.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        btn.setAccessibleName(label)
+        btn.setAccessibleDescription(f"Navigate to {label}")
         btn.clicked.connect(lambda _=False, v=view_id: self.navigate.emit(v))
         return btn
 

@@ -27,7 +27,6 @@ import shutil
 import subprocess
 import sys
 import threading
-from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal, QObject
 from PySide6.QtWidgets import (
@@ -36,7 +35,6 @@ from PySide6.QtWidgets import (
     QLabel,
     QPushButton,
     QScrollArea,
-    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )

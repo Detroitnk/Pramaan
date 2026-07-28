@@ -113,21 +113,7 @@ def test_export_dialog_scan_selection_updates_state(qapp) -> None:
     assert dialog._source_combo.findData(ExportSource.DUPLICATE_ANALYSIS) >= 0
 
 
-def test_export_dialog_multi_format_selection(qapp) -> None:
-    session = ScanSession(folder="C:/scan", algorithms=["SHA256"])
-    dialog = ExportDialog(session)
-
-    # Default is CSV checked, others unchecked
-    assert dialog._selected_formats() == [ExportFormat.CSV]
-
-    # Check multiple formats
-    dialog._format_buttons[ExportFormat.JSON].setChecked(True)
-    dialog._format_buttons[ExportFormat.TXT].setChecked(True)
-
-    assert set(dialog._selected_formats()) == {ExportFormat.CSV, ExportFormat.JSON, ExportFormat.TXT}
-
-
-def test_export_dialog_multi_format_export(qapp, tmp_path) -> None:
+def test_export_dialog_single_format_export(qapp, tmp_path) -> None:
     session = ScanSession(folder="C:/scan", algorithms=["SHA256"])
     # populate session results so it's a valid export
     session.add_result(_make_result("file.txt"), 1024)
@@ -135,30 +121,30 @@ def test_export_dialog_multi_format_export(qapp, tmp_path) -> None:
 
     dialog = ExportDialog(session, default_export_folder=str(tmp_path))
     
-    # Select multiple formats: CSV, JSON, TXT
-    dialog._format_buttons[ExportFormat.CSV].setChecked(True)
-    dialog._format_buttons[ExportFormat.JSON].setChecked(True)
-    dialog._format_buttons[ExportFormat.TXT].setChecked(True)
+    # Default is PDF
+    assert dialog._selected_formats() == [ExportFormat.PDF]
+    
+    # Provide a destination path so _on_export doesn't bail early
+    dialog._path_edit.setText(str(tmp_path / "export.pdf"))
 
     # Catch signal
     emitted_results = []
     dialog.export_completed.connect(lambda r: emitted_results.append(r))
 
-    # Execute export
+    # Execute export synchronously for test
     dialog._on_export()
+    if hasattr(dialog, "_worker") and dialog._worker:
+        dialog._worker.run()
 
-    # Verify that multiple results were emitted as a list
+    # Verify that the result was emitted
     assert len(emitted_results) == 1
-    results_list = emitted_results[0]
-    assert isinstance(results_list, list)
-    assert len(results_list) == 3
+    result = emitted_results[0]
     
-    # Check each result
-    formats_succeeded = [r.request.format for r in results_list if (r.success and r.request)]
-    assert set(formats_succeeded) == {ExportFormat.CSV, ExportFormat.JSON, ExportFormat.TXT}
+    # Check result
+    assert result.success
+    assert result.request.format == ExportFormat.PDF
 
-    # Verify files created on disk
+    # Verify file created on disk
     files_on_disk = os.listdir(tmp_path)
-    assert len(files_on_disk) == 3
-    extensions = [Path(f).suffix for f in files_on_disk]
-    assert set(extensions) == {".csv", ".json", ".txt"}
+    assert len(files_on_disk) == 1
+    assert Path(files_on_disk[0]).suffix.lower() == ".pdf"

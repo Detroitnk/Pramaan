@@ -111,6 +111,11 @@ class ThemeManager:
             theme.typography.mono_family,
             extra={"theme": theme.name}
         )
+
+        # Invalidate cached shadows so we don't leak old theme pixmaps
+        from app.ui.utils.shadows import ShadowManager
+        ShadowManager().invalidate()
+
         return theme
 
     def build_stylesheet(self, theme: Theme, font_size: int = 13, density: str = "comfortable") -> str:
@@ -215,6 +220,7 @@ QPushButton[role="format-option"]:hover {{ background-color: {c.bg_hover}; borde
 QPushButton[role="format-option"]:checked {{ background-color: {c.accent_subtle}; border: 2px solid {c.accent}; padding: 11px; }}
 QPushButton[role="format-option"]:pressed {{ background-color: {c.bg_active}; }}
 QPushButton[role="format-option"]:disabled {{ background-color: {c.bg_subtle}; color: {c.text_muted}; border-color: {c.border}; }}
+QPushButton[role="format-option"]:focus {{ border-color: {c.focus_ring}; }}
 
 QPushButton[role="algo-chip"] {{
     background-color: {c.bg_surface};
@@ -232,6 +238,7 @@ QPushButton[role="algo-chip"]:checked {{
     border: 1px solid {c.accent};
 }}
 QPushButton[role="algo-chip"]:disabled {{ opacity: 0.5; }}
+QPushButton[role="algo-chip"]:focus {{ border-color: {c.focus_ring}; }}
 
 QFrame[role="summary-card"] {{ background-color: {c.bg_subtle}; border: 1px solid {c.border}; border-radius: {rad.lg}px; }}
 QFrame[role="preview-card"] {{ background-color: {c.bg_subtle}; border: 1px solid {c.border}; border-radius: {rad.lg}px; }}
@@ -289,6 +296,7 @@ QToolButton {{
 QToolButton:hover {{ background-color: {c.bg_hover}; color: {c.text_primary}; }}
 QToolButton:pressed {{ background-color: {c.bg_active}; }}
 QToolButton:disabled {{ color: {c.text_muted}; }}
+QToolButton:focus {{ border-color: {c.focus_ring}; }}
 QToolButton[accent="true"] {{
     background-color: {c.accent};
     color: {c.text_on_accent};
@@ -297,6 +305,7 @@ QToolButton[accent="true"] {{
     padding: 8px 14px;
 }}
 QToolButton[accent="true"]:hover {{ background-color: {c.accent_hover}; }}
+QToolButton[accent="true"]:focus {{ border: 2px solid {c.focus_ring}; padding: 6px 12px; }}
 
 /* ============================ Sidebar ============================ */
 QFrame[role="sidebar"] {{ background-color: {c.bg_surface}; border-right: 1px solid {c.border}; }}
@@ -321,6 +330,7 @@ QPushButton[role="nav"][active="true"] {{
     color: {c.accent};
     font-weight: {t.weight_semibold};
 }}
+QPushButton[role="nav"]:focus {{ border: 2px solid {c.focus_ring}; padding: 7px 10px; }}
 
 /* ============================ Inputs ============================ */
 QLineEdit, QSpinBox, QComboBox {{

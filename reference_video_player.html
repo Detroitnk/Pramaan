@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional UI Inspection Tool</title>
+    <style>
+        :root {
+            --bg-page: #0f172a;
+            --bg-panel: #1e293b;
+            --bg-input: #0f172a;
+            --bg-button: #334155;
+            --bg-button-hover: #475569;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --error: #ef4444;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --grid-color: rgba(255, 255, 255, 0.15);
+        }
+
+        [data-theme="light"] {
+            --bg-page: #f1f5f9;
+            --bg-panel: #ffffff;
+            --bg-input: #f8fafc;
+            --bg-button: #e2e8f0;
+            --bg-button-hover: #cbd5e1;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+            --grid-color: rgba(0, 0, 0, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--bg-page); color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+            padding: 24px; overflow-y: scroll; transition: background 0.2s, color 0.2s;
+        }
+
+        h1, h2, h3 { margin-bottom: 12px; font-weight: 600; }
+        
+        .layout-container { display: flex; gap: 24px; width: 100%; max-width: 1600px; align-items: flex-start; }
+        .main-column { flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0; transition: flex 0.3s; }
+        
+        .side-column {
+            width: 360px; background: var(--bg-panel); padding: 20px; border-radius: var(--radius-lg);
+            display: flex; flex-direction: column; gap: 16px; max-height: calc(100vh - 48px);
+            position: sticky; top: 24px; border: 1px solid var(--border); transition: 0.3s;
+        }
+        .side-column.collapsed { width: 0; padding: 0; overflow: hidden; opacity: 0; border: none; }
+
+        .toolbar {
+            display: flex; justify-content: space-between; align-items: center; width: 100%;
+            background: var(--bg-panel); padding: 12px 20px; border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+        
+        .toolbar-group { display: flex; align-items: center; gap: 12px; }
+
+        /* Video Area */
+        .player-viewport {
+            width: 100%; aspect-ratio: 16/9; background: #000; border-radius: var(--radius-lg);
+            overflow: hidden; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 1px solid var(--border);
+        }
+
+        .video-container {
+            width: 100%; height: 100%; position: relative; overflow: hidden;
+        }
+
+        #transformWrapper {
+            position: absolute; transform-origin: 0 0;
+            display: flex; justify-content: center; align-items: center;
+            width: 100%; height: 100%;
+        }
+
+        video { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+        
+        #overlayCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        
+        #gridLayer {
+            position: absolute; inset: 0; pointer-events: none; display: none;
+            background-size: 20px 20px;
+            background-image: linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+                              linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+        }
+        
+        #safeAreaLayer { position: absolute; inset: 0; pointer-events: none; display: none; }
+        
+        #miniMap {
+            position: absolute; bottom: 20px; right: 20px; width: 160px; height: 90px;
+            background: rgba(0,0,0,0.8); border: 1px solid var(--border); border-radius: 4px;
+            display: none; overflow: hidden; cursor: move; z-index: 100;
+        }
+        #miniMapBox { position: absolute; border: 2px solid var(--accent); background: rgba(59, 130, 246, 0.2); }
+
+        .drop-overlay {
+            position: fixed; inset: 0; background: rgba(59, 130, 246, 0.9); z-index: 9999;
+            color: white; display: none; justify-content: center; align-items: center;
+            font-size: 2rem; font-weight: bold; flex-direction: column; pointer-events: none;
+        }
+
+        /* Controls */
+        .controls-card {
+            background: var(--bg-panel); padding: 20px; border-radius: var(--radius-lg);
+            display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--border);
+        }
+
+        .controls-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .controls-group { display: flex; gap: 6px; align-items: center; background: rgba(100,100,100,0.1); padding: 6px; border-radius: var(--radius-md); }
+        .group-label { font-size: 11px; color: var(--text-muted); margin-right: 4px; text-transform: uppercase; font-weight: bold; }
+
+        button, .btn-link {
+            background: var(--bg-button); color: var(--text-main); border: 1px solid transparent;
+            padding: 8px 12px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; transition: 0.15s;
+        }
+        button:hover, .btn-link:hover { background: var(--bg-button-hover); }
+        button.active { background: var(--accent); color: white; }
+        button.primary { background: var(--accent); color: white; }
+        button.primary:hover { background: var(--accent-hover); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        input[type="range"] {
+            -webkit-appearance: none; width: 100%; height: 6px; background: var(--bg-button); border-radius: 3px; cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); cursor: pointer;
+        }
+
+        input[type="text"], input[type="number"] {
+            background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border);
+            padding: 6px 10px; border-radius: 6px; font-size: 13px; outline: none; font-family: ui-monospace, monospace;
+        }
+        input:focus { border-color: var(--accent); }
+
+        .timecode-input { width: 100px; text-align: center; }
+        .frame-input { width: 70px; text-align: center; }
+
+        .timeline-container { display: flex; align-items: center; gap: 12px; width: 100%; }
+
+        /* Notes */
+        textarea {
+            width: 100%; min-height: 100px; background: var(--bg-input); color: var(--text-main);
+            border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px;
+            font-family: inherit; font-size: 14px; resize: vertical; outline: none;
+        }
+        .notes-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
+        .notes-list::-webkit-scrollbar { width: 6px; }
+        .notes-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        .note-card { background: var(--bg-button); padding: 12px; border-radius: var(--radius-md); border-left: 3px solid var(--accent); }
+        .note-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .note-time { font-family: ui-monospace, monospace; font-size: 12px; color: var(--accent); cursor: pointer; background: rgba(59, 130, 246, 0.1); padding: 2px 6px; border-radius: 4px; }
+        .note-time:hover { text-decoration: underline; }
+        .note-text { font-size: 14px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+        .note-actions button { padding: 4px; font-size: 14px; background: transparent; color: var(--text-muted); }
+        .note-actions button:hover { color: var(--text-main); }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000;
+            display: none; justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-content {
+            background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg);
+            padding: 24px; max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+
+        /* Compare Mode */
+        .compare-view { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; overflow: hidden; border-radius: var(--radius-md); }
+        .compare-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+        .blend-difference { mix-blend-mode: difference; }
+
+        /* Gallery */
+        .screenshots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 12px; }
+        .screenshot-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: 0.2s;}
+        .screenshot-card.selected { border: 2px solid var(--accent); transform: translateY(-2px); }
+        .screenshot-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-bottom: 1px solid var(--border); background: #000; }
+        .screenshot-info { padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+
+        /* Measure Tooltip */
+        #measureTooltip {
+            position: absolute; background: rgba(0,0,0,0.8); color: #0f0; font-family: monospace;
+            padding: 4px 8px; border-radius: 4px; pointer-events: none; display: none; z-index: 50; white-space: nowrap; font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="drop-overlay" id="dropOverlay">
+        <div>Drop Video File Here</div>
+        <div style="font-size: 1rem; margin-top: 1rem;">Loads locally. No upload required.</div>
+    </div>
+
+    <div class="layout-container">
+        <div class="main-column">
+            
+            <!-- Top Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-group">
+                    <h2>UI Inspector</h2>
+                    <span id="fileMetadata" style="font-size: 13px; color: var(--text-muted); font-family: monospace;">No file loaded</span>
+                </div>
+                <div class="toolbar-group">
+                    <label style="font-size:12px; color: var(--text-muted);">FPS:</label>
+                    <input type="number" id="fpsInput" value="60" style="width: 60px;">
+                    <button id="btnOpen" class="primary">Open Video</button>
+                    <input type="file" id="fileInput" accept="video/*" style="display:none;">
+                    <button id="btnTheme" title="Toggle Theme">🌓</button>
+                    <button id="btnShortcuts" title="Keyboard Shortcuts">⌨️</button>
+                    <button id="btnToggleSide" title="Toggle Notes">📝</button>
+                </div>
+            </div>
+
+            <!-- Video Player -->
+            <div class="player-viewport" id="viewport">
+                <div id="measureTooltip"></div>
+                <div class="video-container" id="videoContainer">
+                    <div id="transformWrapper">
+                        <video id="videoPlayer" playsinline src="New_Date_Picker.mp4"></video>
+                        <canvas id="overlayCanvas"></canvas>
+                        <div id="gridLayer"></div>
+                        <div id="safeAreaLayer">
+                            <div style="position: absolute; inset: 5%; border: 1px solid rgba(255,255,0,0.5); pointer-events: none;"></div>
+                            <div style="position: absolute; inset: 10%; border: 1px solid rgba(255,0,0,0.5); pointer-events: none;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="miniMap"><div id="miniMapBox"></div></div>
+            </div>
+
+            <!-- Main Controls -->
+            <div class="controls-card">
+                
+                <div class="timeline-container">
+                    <button id="btnPlay" class="primary" style="min-width: 80px;">Play</button>
+                    <input type="range" id="timeline" min="0" max="100" value="0" step="0.001" style="flex:1;">
+                    
+                    <div style="display: flex; gap: 4px; align-items: center;">
+                        <input type="text" id="timecodeInput" class="timecode-input" value="00:00.000">
+                        <span style="color: var(--text-muted);">/</span>
+                        <span id="durationDisplay" style="color: var(--text-muted); font-family: monospace; font-size: 13px;">00:00.000</span>
+                    </div>
+                    <div style="display: flex; gap: 4px; align-items: center; margin-left: 8px;">
+                        <span style="font-size:12px; color:var(--text-muted);">FR:</span>
+                        <input type="number" id="frameInput" class="frame-input" value="0">
+                    </div>
+                </div>
+
+                <div class="controls-row">
+                    <div class="controls-group">
+                        <span class="group-label">Playback</span>
+                        <button id="btnRestart">Restart</button>
+                        <button id="btnLoop">Loop</button>
+                    </div>
+
+                    <div class="controls-group">
+                        <span class="group-label">Speed</span>
+                        <button class="speed-btn" data-speed="0.25">0.25x</button>
+                        <button class="speed-btn" data-speed="0.5">0.5x</button>
+                        <button class="speed-btn active" data-speed="1">1x</button>
+                        <button class="speed-btn" data-speed="2">2x</button>
+                    </div>
+
+                    <div class="controls-group">
+                        <span class="group-label">Audio</span>
+                        <button id="btnMute">Mute</button>
+                        <input type="range" id="volume" min="0" max="1" value="1" step="0.05" style="width: 70px;">
+                    </div>
+                </div>
+
+                <div class="controls-row">
+                    <div class="controls-group">
+                        <span class="group-label">Navigation</span>
+                        <button id="btnJumpM5">-5s</button>
+                        <button id="btnPrevFrame" title="Previous Frame (←)">-1F</button>
+                        <button id="btnNextFrame" title="Next Frame (→)">+1F</button>
+                        <button id="btnJumpP5">+5s</button>
+                    </div>
+
+                    <div class="controls-group">
+                        <span class="group-label">Zoom & Pan</span>
+                        <button class="zoom-btn active" data-zoom="1">100%</button>
+                        <button class="zoom-btn" data-zoom="1.5">150%</button>
+                        <button class="zoom-btn" data-zoom="2">200%</button>
+                        <button class="zoom-btn" data-zoom="4">400%</button>
+                    </div>
+
+                    <div class="controls-group">
+                        <span class="group-label">HUD Overlays</span>
+                        <button id="btnGrid" title="Toggle Grid">Grid</button>
+                        <button id="btnSafe" title="Toggle Safe Areas">Safe</button>
+                        <button id="btnMeasure" title="Measure Pixel Distance">Measure</button>
+                    </div>
+
+                    <div class="controls-group" style="margin-left: auto;">
+                        <button id="btnFullscreen">Fullscreen</button>
+                        <button id="btnScreenshot" class="primary">Capture Frame</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div id="galleryContainer" style="display: none; background: var(--bg-panel); padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--border);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>Captured Frames</h3>
+                    <div class="controls-group">
+                        <button id="btnCompare" disabled>Compare Selected (0/2)</button>
+                        <button id="btnClearGallery">Clear Gallery</button>
+                    </div>
+                </div>
+                <div class="screenshots-grid" id="screenshotsGrid"></div>
+            </div>
+
+        </div>
+
+        <!-- Notes Column -->
+        <div class="side-column" id="sidePanel">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Session Notes</h3>
+                <div style="display: flex; gap: 8px;">
+                    <button id="btnUndoNote" title="Undo" disabled>↩</button>
+                    <button id="btnImport" title="Import JSON">📥</button>
+                    <button id="btnExport" title="Export JSON">📤</button>
+                </div>
+            </div>
+            <div>
+                <textarea id="noteInput" placeholder="Enter observation for current frame... (Auto-saves to local storage)"></textarea>
+                <button id="btnSaveNote" class="primary" style="width: 100%; margin-top: 8px;">Save Note at <span id="noteTimestampLabel">00:00.00</span></button>
+            </div>
+            <hr style="border: 0; border-top: 1px solid var(--border);">
+            <div class="notes-list" id="notesList"></div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Shortcuts Modal -->
+    <div id="shortcutsModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>Keyboard Shortcuts</h2>
+                <button class="close-modal" data-target="shortcutsModal">✕</button>
+            </div>
+            <div style="display: grid; grid-template-columns: auto 1fr; gap: 16px 24px; font-size: 14px;">
+                <div><kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">Space</kbd></div><div>Play / Pause</div>
+                <div><kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">←</kbd> / <kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">→</kbd></div><div>Previous / Next Frame</div>
+                <div><kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">Shift</kbd> + <kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">←</kbd> / <kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">→</kbd></div><div>Jump -5s / +5s</div>
+                <div><kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">Home</kbd> / <kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">End</kbd></div><div>Go to Beginning / End</div>
+                <div><kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">F</kbd></div><div>Toggle Fullscreen</div>
+                <div><kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">L</kbd></div><div>Toggle Loop</div>
+                <div><kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">M</kbd></div><div>Toggle Mute</div>
+                <div><kbd style="background:var(--bg-button); padding:2px 6px; border-radius:4px;">Drag</kbd></div><div>Pan when zoomed</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compare Modal -->
+    <div id="compareModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 1200px;">
+            <div class="modal-header">
+                <h2>Difference Analysis</h2>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <label>Blend Mode:</label>
+                    <select id="blendModeSelect" style="background: var(--bg-input); color: var(--text-main); padding: 4px; border: 1px solid var(--border); border-radius: 4px;">
+                        <option value="difference">Difference (Highlight changes)</option>
+                        <option value="normal">Overlay (Opacity fade)</option>
+                    </select>
+                    <input type="range" id="compareOpacity" min="0" max="1" step="0.05" value="0.5" style="width: 150px; display: none;">
+                    <button class="close-modal" data-target="compareModal">✕</button>
+                </div>
+            </div>
+            <div class="compare-view">
+                <img id="compareImg1" class="compare-img" src="" style="z-index: 1;">
+                <img id="compareImg2" class="compare-img blend-difference" src="" style="z-index: 2;">
+            </div>
+            <div style="margin-top: 12px; font-size: 13px; color: var(--text-muted); text-align: center;">
+                Solid black means 0 pixels have changed between the two frames.
+            </div>
+        </div>
+    </div>
+
+    <!-- Import File Input -->
+    <input type="file" id="importNotesInput" accept=".json" style="display:none;">
+
+    <script>
+        // DOM Elements
+        const video = document.getElementById('videoPlayer');
+        const fileMetadata = document.getElementById('fileMetadata');
+        const fpsInput = document.getElementById('fpsInput');
+        
+        const btnPlay = document.getElementById('btnPlay');
+        const timeline = document.getElementById('timeline');
+        const timecodeInput = document.getElementById('timecodeInput');
+        const durationDisplay = document.getElementById('durationDisplay');
+        const frameInput = document.getElementById('frameInput');
+        
+        const videoContainer = document.getElementById('videoContainer');
+        const transformWrapper = document.getElementById('transformWrapper');
+        const overlayCanvas = document.getElementById('overlayCanvas');
+        const ctx = overlayCanvas.getContext('2d');
+        const miniMap = document.getElementById('miniMap');
+        const miniMapBox = document.getElementById('miniMapBox');
+        
+        const measureTooltip = document.getElementById('measureTooltip');
+        
+        // State
+        let currentZoom = 1;
+        let panX = 0, panY = 0;
+        let isDragging = false, startX, startY;
+        let isMeasuring = false;
+        let measureStartX = 0, measureStartY = 0;
+        
+        let snapshots = [];
+        let selectedSnapshots = new Set();
+        
+        let currentFileId = 'default';
+        let notes = [];
+        let notesHistory = [];
+
+        // Formatting utilities
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const s = Math.floor(seconds % 60).toString().padStart(2, '0');
+            const ms = Math.floor((seconds % 1) * 1000).toString().padStart(3, '0');
+            return `${m}:${s}.${ms}`;
+        }
+        
+        function parseTime(str) {
+            const parts = str.split(':');
+            if (parts.length !== 2) return null;
+            return parseInt(parts[0]) * 60 + parseFloat(parts[1]);
+        }
+
+        function getFPS() { return parseFloat(fpsInput.value) || 60; }
+        
+        function getFrameNumber(time) { return Math.round(time * getFPS()); }
+        function getTimeFromFrame(frame) { return frame / getFPS(); }
+
+        // Core Updates
+        function updateUI() {
+            if (isNaN(video.duration)) return;
+            timeline.max = video.duration;
+            timeline.value = video.currentTime;
+            
+            // Only update inputs if they aren't focused
+            if (document.activeElement !== timecodeInput) {
+                timecodeInput.value = formatTime(video.currentTime);
+            }
+            if (document.activeElement !== frameInput) {
+                frameInput.value = getFrameNumber(video.currentTime);
+            }
+            
+            document.getElementById('noteTimestampLabel').textContent = formatTime(video.currentTime);
+        }
+
+        // Stepping logic
+        function jump(amountSec) {
+            video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + amountSec));
+        }
+        
+        function stepFrames(frames) {
+            video.pause();
+            const currentFrame = getFrameNumber(video.currentTime);
+            const targetFrame = currentFrame + frames;
+            // Add tiny epsilon to avoid floating point landing just before the frame boundary
+            video.currentTime = Math.max(0, Math.min(video.duration, (targetFrame / getFPS()) + 0.00001));
+        }
+
+        // Event Listeners: Time & Navigation
+        video.addEventListener('timeupdate', updateUI);
+        video.addEventListener('loadedmetadata', () => {
+            durationDisplay.textContent = formatTime(video.duration);
+            fileMetadata.textContent = `${video.videoWidth}x${video.videoHeight} • ${formatTime(video.duration)}`;
+            overlayCanvas.width = video.videoWidth;
+            overlayCanvas.height = video.videoHeight;
+            updateUI();
+            loadNotes();
+        });
+        
+        // RequestVideoFrameCallback polyfill for perfect sync if available
+        if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) {
+            const rVFC = () => {
+                updateUI();
+                video.requestVideoFrameCallback(rVFC);
+            };
+            video.requestVideoFrameCallback(rVFC);
+        }
+
+        timeline.addEventListener('input', (e) => { video.currentTime = parseFloat(e.target.value); });
+        
+        timecodeInput.addEventListener('change', (e) => {
+            const t = parseTime(e.target.value);
+            if (t !== null) video.currentTime = t;
+        });
+        
+        frameInput.addEventListener('change', (e) => {
+            video.currentTime = getTimeFromFrame(parseInt(e.target.value)) + 0.00001;
+        });
+
+        // Controls
+        btnPlay.addEventListener('click', () => video.paused ? video.play() : video.pause());
+        video.addEventListener('play', () => btnPlay.textContent = 'Pause');
+        video.addEventListener('pause', () => btnPlay.textContent = 'Play');
+        
+        document.getElementById('btnRestart').addEventListener('click', () => { video.currentTime = 0; });
+        document.getElementById('btnLoop').addEventListener('click', (e) => { video.loop = !video.loop; e.target.classList.toggle('active'); });
+        document.getElementById('btnMute').addEventListener('click', (e) => { video.muted = !video.muted; e.target.classList.toggle('active'); });
+        document.getElementById('volume').addEventListener('input', (e) => { video.volume = e.target.value; });
+        
+        document.querySelectorAll('.speed-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                video.playbackRate = parseFloat(btn.dataset.speed);
+                document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        document.getElementById('btnJumpM5').addEventListener('click', () => jump(-5));
+        document.getElementById('btnJumpP5').addEventListener('click', () => jump(5));
+        document.getElementById('btnPrevFrame').addEventListener('click', () => stepFrames(-1));
+        document.getElementById('btnNextFrame').addEventListener('click', () => stepFrames(1));
+
+        document.getElementById('btnFullscreen').addEventListener('click', () => {
+            const vp = document.getElementById('viewport');
+            if (!document.fullscreenElement) vp.requestFullscreen();
+            else document.exitFullscreen();
+        });
+
+        // Zoom & Pan
+        function applyTransform() {
+            // Keep transform origin at top-left, handle translate properly
+            const maxPanX = Math.max(0, (videoContainer.clientWidth * currentZoom - videoContainer.clientWidth) / currentZoom);
+            const maxPanY = Math.max(0, (videoContainer.clientHeight * currentZoom - videoContainer.clientHeight) / currentZoom);
+            
+            if (currentZoom === 1) { panX = 0; panY = 0; }
+            else {
+                // Constrain panning
+                panX = Math.min(0, Math.max(-maxPanX * currentZoom, panX));
+                panY = Math.min(0, Math.max(-maxPanY * currentZoom, panY));
+            }
+            
+            transformWrapper.style.transform = `translate(${panX}px, ${panY}px) scale(${currentZoom})`;
+            
+            // Update minimap
+            if (currentZoom > 1) {
+                miniMap.style.display = 'block';
+                const boxW = 100 / currentZoom;
+                const boxH = 100 / currentZoom;
+                const left = (-panX / (videoContainer.clientWidth * currentZoom)) * 100;
+                const top = (-panY / (videoContainer.clientHeight * currentZoom)) * 100;
+                miniMapBox.style.width = `${boxW}%`;
+                miniMapBox.style.height = `${boxH}%`;
+                miniMapBox.style.left = `${left}%`;
+                miniMapBox.style.top = `${top}%`;
+            } else {
+                miniMap.style.display = 'none';
+            }
+        }
+
+        document.querySelectorAll('.zoom-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentZoom = parseFloat(btn.dataset.zoom);
+                document.querySelectorAll('.zoom-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Recenter
+                const vc = videoContainer;
+                if (currentZoom > 1) {
+                    panX = -(vc.clientWidth * currentZoom - vc.clientWidth) / 2;
+                    panY = -(vc.clientHeight * currentZoom - vc.clientHeight) / 2;
+                }
+                applyTransform();
+            });
+        });
+
+        // Interactive mouse handling on the video layer
+        videoContainer.addEventListener('mousedown', (e) => {
+            if (isMeasureMode) {
+                isMeasuring = true;
+                const rect = video.getBoundingClientRect();
+                const scaleX = video.videoWidth / rect.width;
+                const scaleY = video.videoHeight / rect.height;
+                measureStartX = (e.clientX - rect.left) * scaleX;
+                measureStartY = (e.clientY - rect.top) * scaleY;
+                ctx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+                return;
+            }
+            
+            if (currentZoom > 1) {
+                isDragging = true;
+                startX = e.clientX - panX;
+                startY = e.clientY - panY;
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (isMeasuring && isMeasureMode) {
+                const rect = video.getBoundingClientRect();
+                const scaleX = video.videoWidth / rect.width;
+                const scaleY = video.videoHeight / rect.height;
+                const curX = (e.clientX - rect.left) * scaleX;
+                const curY = (e.clientY - rect.top) * scaleY;
+                
+                ctx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+                ctx.beginPath();
+                ctx.moveTo(measureStartX, measureStartY);
+                ctx.lineTo(curX, curY);
+                ctx.strokeStyle = '#0f0';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Draw dots
+                ctx.fillStyle = '#0f0';
+                ctx.fillRect(measureStartX-2, measureStartY-2, 4, 4);
+                ctx.fillRect(curX-2, curY-2, 4, 4);
+                
+                const dist = Math.sqrt(Math.pow(curX - measureStartX, 2) + Math.pow(curY - measureStartY, 2));
+                const dx = Math.abs(curX - measureStartX);
+                const dy = Math.abs(curY - measureStartY);
+                
+                measureTooltip.style.display = 'block';
+                measureTooltip.style.left = `${e.clientX + 15}px`;
+                measureTooltip.style.top = `${e.clientY + 15}px`;
+                measureTooltip.innerHTML = `L: ${dist.toFixed(1)}px<br>W: ${dx.toFixed(1)}px H: ${dy.toFixed(1)}px`;
+                
+                return;
+            }
+
+            if (!isDragging) return;
+            panX = e.clientX - startX;
+            panY = e.clientY - startY;
+            applyTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+            if (isMeasuring) {
+                isMeasuring = false;
+                measureTooltip.style.display = 'none';
+            }
+        });
+        
+        videoContainer.addEventListener('dragstart', e => e.preventDefault());
+
+        // HUD Overlays
+        let isMeasureMode = false;
+        document.getElementById('btnGrid').addEventListener('click', (e) => {
+            const el = document.getElementById('gridLayer');
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+            e.target.classList.toggle('active');
+        });
+        document.getElementById('btnSafe').addEventListener('click', (e) => {
+            const el = document.getElementById('safeAreaLayer');
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+            e.target.classList.toggle('active');
+        });
+        document.getElementById('btnMeasure').addEventListener('click', (e) => {
+            isMeasureMode = !isMeasureMode;
+            e.target.classList.toggle('active');
+            videoContainer.style.cursor = isMeasureMode ? 'crosshair' : (currentZoom > 1 ? 'grab' : 'default');
+            if (!isMeasureMode) {
+                ctx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+            }
+        });
+
+        // Screenshots & Gallery
+        const galleryContainer = document.getElementById('galleryContainer');
+        const screenshotsGrid = document.getElementById('screenshotsGrid');
+        const btnCompare = document.getElementById('btnCompare');
+        let snapIdCounter = 0;
+
+        document.getElementById('btnScreenshot').addEventListener('click', () => {
+            if (!video.videoWidth) return;
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            const dataUrl = canvas.toDataURL('image/png');
+            const timeStr = formatTime(video.currentTime);
+            const snapId = `snap_${snapIdCounter++}`;
+            
+            snapshots.push({ id: snapId, url: dataUrl, time: timeStr });
+            renderGallery();
+        });
+
+        function renderGallery() {
+            if (snapshots.length === 0) {
+                galleryContainer.style.display = 'none';
+                return;
+            }
+            galleryContainer.style.display = 'block';
+            screenshotsGrid.innerHTML = '';
+            
+            snapshots.forEach(snap => {
+                const card = document.createElement('div');
+                card.className = `screenshot-card ${selectedSnapshots.has(snap.id) ? 'selected' : ''}`;
+                card.innerHTML = `
+                    <img src="${snap.url}">
+                    <div class="screenshot-info">
+                        <span style="font-family:monospace;">${snap.time}</span>
+                        <a href="${snap.url}" download="frame_${snap.time.replace(/[:.]/g,'_')}.png" style="color:var(--accent); text-decoration:none;" onclick="event.stopPropagation()">💾</a>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    if (selectedSnapshots.has(snap.id)) selectedSnapshots.delete(snap.id);
+                    else if (selectedSnapshots.size < 2) selectedSnapshots.add(snap.id);
+                    renderGallery();
+                });
+                screenshotsGrid.prepend(card);
+            });
+            
+            btnCompare.textContent = `Compare Selected (${selectedSnapshots.size}/2)`;
+            btnCompare.disabled = selectedSnapshots.size !== 2;
+        }
+
+        document.getElementById('btnClearGallery').addEventListener('click', () => {
+            snapshots = []; selectedSnapshots.clear(); renderGallery();
+        });
+
+        // Compare Modal
+        const compareModal = document.getElementById('compareModal');
+        btnCompare.addEventListener('click', () => {
+            if (selectedSnapshots.size !== 2) return;
+            const ids = Array.from(selectedSnapshots);
+            const s1 = snapshots.find(s => s.id === ids[0]);
+            const s2 = snapshots.find(s => s.id === ids[1]);
+            
+            document.getElementById('compareImg1').src = s1.url;
+            document.getElementById('compareImg2').src = s2.url;
+            compareModal.style.display = 'flex';
+        });
+
+        const blendSelect = document.getElementById('blendModeSelect');
+        const opacityRange = document.getElementById('compareOpacity');
+        const img2 = document.getElementById('compareImg2');
+
+        blendSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'difference') {
+                img2.classList.add('blend-difference');
+                img2.style.opacity = '1';
+                opacityRange.style.display = 'none';
+            } else {
+                img2.classList.remove('blend-difference');
+                img2.style.opacity = opacityRange.value;
+                opacityRange.style.display = 'block';
+            }
+        });
+        
+        opacityRange.addEventListener('input', (e) => { img2.style.opacity = e.target.value; });
+
+        // Notes System with LocalStorage
+        const noteInput = document.getElementById('noteInput');
+        const notesList = document.getElementById('notesList');
+        
+        function saveToStorage() {
+            localStorage.setItem(`notes_${currentFileId}`, JSON.stringify(notes));
+        }
+
+        function loadNotes() {
+            const saved = localStorage.getItem(`notes_${currentFileId}`);
+            if (saved) {
+                try { notes = JSON.parse(saved); } catch(e) { notes = []; }
+            } else { notes = []; }
+            notesHistory = [JSON.stringify(notes)];
+            renderNotes();
+        }
+
+        function pushHistory() {
+            notesHistory.push(JSON.stringify(notes));
+            if (notesHistory.length > 20) notesHistory.shift(); // keep 20 levels
+            document.getElementById('btnUndoNote').disabled = notesHistory.length <= 1;
+        }
+
+        function renderNotes() {
+            notesList.innerHTML = '';
+            // Sort by time
+            notes.sort((a,b) => b.time - a.time).forEach(n => {
+                const el = document.createElement('div');
+                el.className = 'note-card';
+                el.innerHTML = `
+                    <div class="note-header">
+                        <span class="note-time" data-time="${n.time}">${formatTime(n.time)}</span>
+                        <div class="note-actions">
+                            <button class="del-btn" title="Delete">✕</button>
+                        </div>
+                    </div>
+                    <div class="note-text"></div>
+                `;
+                el.querySelector('.note-text').textContent = n.text;
+                el.querySelector('.note-time').addEventListener('click', () => video.currentTime = n.time);
+                el.querySelector('.del-btn').addEventListener('click', () => {
+                    notes = notes.filter(x => x.id !== n.id);
+                    pushHistory(); saveToStorage(); renderNotes();
+                });
+                notesList.appendChild(el);
+            });
+            document.getElementById('btnUndoNote').disabled = notesHistory.length <= 1;
+        }
+
+        document.getElementById('btnSaveNote').addEventListener('click', () => {
+            const text = noteInput.value.trim();
+            if (!text) return;
+            notes.push({ id: Date.now().toString(), time: video.currentTime, text });
+            pushHistory(); saveToStorage(); renderNotes();
+            noteInput.value = '';
+        });
+
+        document.getElementById('btnUndoNote').addEventListener('click', () => {
+            if (notesHistory.length > 1) {
+                notesHistory.pop();
+                notes = JSON.parse(notesHistory[notesHistory.length - 1]);
+                saveToStorage(); renderNotes();
+            }
+        });
+
+        document.getElementById('btnExport').addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `${currentFileId}_notes.json`;
+            a.click(); URL.revokeObjectURL(url);
+        });
+
+        const importInput = document.getElementById('importNotesInput');
+        document.getElementById('btnImport').addEventListener('click', () => importInput.click());
+        importInput.addEventListener('change', (e) => {
+            if (!e.target.files.length) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const imported = JSON.parse(ev.target.result);
+                    if (Array.isArray(imported)) {
+                        notes = imported; pushHistory(); saveToStorage(); renderNotes();
+                    }
+                } catch(err) { alert("Invalid JSON file."); }
+            };
+            reader.readAsText(e.target.files[0]);
+            e.target.value = '';
+        });
+
+        // Theme & UI layout
+        document.getElementById('btnTheme').addEventListener('click', () => {
+            const root = document.documentElement;
+            const isDark = root.getAttribute('data-theme') === 'dark';
+            root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        });
+
+        document.getElementById('btnToggleSide').addEventListener('click', () => {
+            document.getElementById('sidePanel').classList.toggle('collapsed');
+        });
+
+        // Modals
+        document.querySelectorAll('.close-modal').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.getElementById(e.target.dataset.target).style.display = 'none';
+            });
+        });
+        document.getElementById('btnShortcuts').addEventListener('click', () => {
+            document.getElementById('shortcutsModal').style.display = 'flex';
+        });
+
+        // Keyboard Shortcuts Manager
+        window.addEventListener('keydown', (e) => {
+            if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+            switch (e.key.toLowerCase()) {
+                case ' ': e.preventDefault(); btnPlay.click(); break;
+                case 'arrowleft': e.preventDefault(); if(e.shiftKey) jump(-5); else stepFrames(-1); break;
+                case 'arrowright': e.preventDefault(); if(e.shiftKey) jump(5); else stepFrames(1); break;
+                case 'home': e.preventDefault(); document.getElementById('btnRestart').click(); break;
+                case 'end': e.preventDefault(); video.currentTime = video.duration; break;
+                case 'f': e.preventDefault(); document.getElementById('btnFullscreen').click(); break;
+                case 'l': e.preventDefault(); document.getElementById('btnLoop').click(); break;
+                case 'm': e.preventDefault(); document.getElementById('btnMute').click(); break;
+                case '?': e.preventDefault(); document.getElementById('btnShortcuts').click(); break;
+            }
+        });
+
+        // Drag & Drop / File Load
+        const dropOverlay = document.getElementById('dropOverlay');
+        const fileInput = document.getElementById('fileInput');
+
+        document.getElementById('btnOpen').addEventListener('click', () => fileInput.click());
+
+        function handleFile(file) {
+            if (!file.type.startsWith('video/')) return;
+            const url = URL.createObjectURL(file);
+            video.src = url;
+            currentFileId = file.name.replace(/[^a-zA-Z0-9]/g, '_');
+            
+            // Wait for metadata
+            video.addEventListener('loadedmetadata', function onmeta() {
+                video.removeEventListener('loadedmetadata', onmeta);
+                fileMetadata.textContent = `${file.name} • ${video.videoWidth}x${video.videoHeight} • ${formatTime(video.duration)}`;
+            });
+        }
+
+        fileInput.addEventListener('change', e => {
+            if (e.target.files.length) handleFile(e.target.files[0]);
+        });
+
+        window.addEventListener('dragover', (e) => { e.preventDefault(); dropOverlay.style.display = 'flex'; });
+        window.addEventListener('dragleave', (e) => { if(e.target === dropOverlay) dropOverlay.style.display = 'none'; });
+        window.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropOverlay.style.display = 'none';
+            if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+        });
+
+    </script>
+</body>
+</html>

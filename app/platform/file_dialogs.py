@@ -48,14 +48,32 @@ def open_file(
     return path or None
 
 
+import typing
+
+if typing.TYPE_CHECKING:
+    from app.core.export_metadata import ExportFormatMetadata
+
+
 def save_file(
     parent: Any = None,
     title: str = "Save File",
     initial_dir: str = "",
     name_filter: str = "All Files (*.*)",
+    metadata: "ExportFormatMetadata | None" = None,
 ) -> str | None:
     """Open a native file-save dialog. Returns the chosen path or ``None``."""
     from PySide6.QtWidgets import QFileDialog
 
-    path, _ = QFileDialog.getSaveFileName(parent, title, initial_dir, name_filter)
+    selected_filter_str = ""
+    if metadata is not None:
+        from app.core.export_metadata import build_dialog_filter, selected_filter
+        name_filter = build_dialog_filter(metadata)
+        selected_filter_str = selected_filter(metadata)
+    else:
+        # Fallback for backward compatibility
+        selected_filter_str = name_filter
+
+    path, _ = QFileDialog.getSaveFileName(
+        parent, title, initial_dir, name_filter, selected_filter_str
+    )
     return path or None

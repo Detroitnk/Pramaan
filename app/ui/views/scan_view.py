@@ -19,12 +19,11 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from PySide6.QtCore import QPropertyAnimation, QSize, Qt, Signal, QTimer
+from PySide6.QtCore import QSize, Qt, Signal, QTimer
 from PySide6.QtGui import QDragEnterEvent, QDropEvent
 from PySide6.QtWidgets import (
     QFileDialog,
     QFrame,
-    QGraphicsOpacityEffect,
     QHBoxLayout,
     QLabel,
     QLineEdit,
@@ -34,10 +33,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from folderhash.models import FileStatus, HashResult
+from folderhash.models import HashResult
 
 from app.config import AfterScanAction, DesktopConfig
-from app.constants import ANIM_SUCCESS_TRANSITION_MS, ANIM_COMPLETION_FADE_MS, VIEW_EXPORT
+from app.constants import ANIM_SUCCESS_TRANSITION_MS, VIEW_EXPORT
 from app.models.progress import ProgressEvent
 from app.models.scan_session import ScanSession, ScanSessionStatus
 from app.services.scan_service import DesktopScanService
@@ -208,6 +207,7 @@ class ScanView(QWidget):
         self._start_btn.setIcon(make_icon("folder-scan", tone="on_accent", size=t.sizing.icon_ml))
         self._start_btn.setIconSize(QSize(t.sizing.icon_ml, t.sizing.icon_ml))
         self._start_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._start_btn.setToolTip("Start scanning the selected directory")
         self._start_btn.clicked.connect(self._on_start)
         actions.addWidget(self._start_btn)
         actions.addStretch(1)
@@ -235,6 +235,11 @@ class ScanView(QWidget):
         self._results_table.text_copied.connect(self._on_text_copied)
         self._results_table.details_requested.connect(self._on_details_requested)
         root.addWidget(self._results_table, 1)
+
+        # Tab order: source -> algorithms -> start -> export
+        QWidget.setTabOrder(self._drop_zone.browse_btn, self._algorithm_picker)
+        QWidget.setTabOrder(self._algorithm_picker, self._start_btn)
+        QWidget.setTabOrder(self._start_btn, self._export_btn)
 
     def update_config(self, config: DesktopConfig) -> None:
         """Update local state from new configuration."""

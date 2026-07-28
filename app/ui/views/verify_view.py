@@ -27,7 +27,6 @@ from PySide6.QtWidgets import (
 
 from folderhash.manifest import ManifestLoader
 from folderhash.exceptions import FolderHashError
-from folderhash.verification.verifier import FileVerifyResult, FileVerifyStatus
 
 from app.models.progress import ProgressEvent
 from app.models.verification_session import VerificationSession, VerificationSessionStatus
@@ -35,11 +34,9 @@ from app.services.verification_service import VerificationService
 from app.ui.components.verification_table import VerificationDataTable
 from app.ui.components.progress_panel import ProgressPanel
 from app.ui.dialogs.error_dialog import ErrorDialog
-from app.ui.dialogs.hash_details_dialog import HashDetailsDialog
 from app.ui.icons import make_icon, make_pixmap
 from app.ui.themes.theme_manager import current_theme
 from app.utils import validators
-from app.utils.formatters import format_duration
 
 logger = logging.getLogger(__name__)
 
@@ -260,6 +257,7 @@ class VerifyView(QWidget):
         self._start_btn.setIcon(make_icon("shield-check", tone="on_accent", size=t.sizing.icon_ml))
         self._start_btn.setIconSize(QSize(t.sizing.icon_ml, t.sizing.icon_ml))
         self._start_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._start_btn.setToolTip("Verify folder integrity against the selected manifest")
         self._start_btn.clicked.connect(self._on_start)
         actions.addWidget(self._start_btn)
         actions.addStretch(1)
@@ -283,6 +281,11 @@ class VerifyView(QWidget):
         self._results_table.text_copied.connect(self._on_text_copied)
         self._results_table.details_requested.connect(self._on_details_requested)
         root.addWidget(self._results_table, 1)
+
+        # Tab order: manifest -> folder -> start -> export
+        QWidget.setTabOrder(self._manifest_zone.browse_btn, self._folder_zone.browse_btn)
+        QWidget.setTabOrder(self._folder_zone.browse_btn, self._start_btn)
+        QWidget.setTabOrder(self._start_btn, self._export_btn)
 
     def update_config(self, config: DesktopConfig) -> None:
         """Update local state from new configuration."""
@@ -324,10 +327,10 @@ class VerifyView(QWidget):
                 from app.services.manifest_extractor import ManifestExtractor, ManifestExtractionError
                 manifest_bytes = ManifestExtractor().extract(Path(path))
                 doc = json.loads(manifest_bytes)
-            except ManifestExtractionError as exc:
+            except ManifestExtractionError:
                 self._show_manifest_error("Invalid Report", "This document does not contain valid verification data.")
                 return
-            except Exception as exc:
+            except Exception:
                 self._show_manifest_error("Invalid Report", "Could not process this report.")
                 return
         else:

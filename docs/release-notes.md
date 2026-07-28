@@ -2,15 +2,73 @@
 
 ---
 
-## v1.9.0 — Layout Stability Hotfix
+# Release Notes — v1.9.0
 
 **Release date:** July 2026
 **Desktop version:** 1.9.0
-**CLI engine version:** 1.7.0
+**CLI engine version:** 1.9.0
 
-### 🐞 Bug Fixes
+## Summary
 
-- **Export Center Freeze**: Fixed a UI freeze (infinite layout oscillation) occurring when exactly 2 files and 2 hash algorithms were selected. Resolved a dual-stretch integer math conflict in `ResponsiveTableView`.
+This is the v1.9.0 release of **PRAMAAN** — a professional Windows desktop application for digital forensics, file integrity verification, and cryptographic hash analysis. This release focuses on delivering a complete Premium UI redesign, a centralized semantic design system, and a production-ready user experience while maintaining full compatibility with existing functionality.
+
+---
+
+## 🚀 New Features
+
+* **Premium Dashboard**: Completely redesigned dashboard featuring Hero Statistics, Recent Activity, and modern Quick Actions.
+* **Unified Design System**: Introduced centralized semantic tokens for colors, spacing, sizing, typography, elevation, and radius across the entire application.
+* **Premium Stat Cards**: New Hero Card variant with refined layouts, improved typography, and modern visual hierarchy.
+* **Enhanced Navigation**: Refined Sidebar, Status Bar, and application navigation for improved usability.
+* **Modern Empty States**: Redesigned placeholder and empty-state components with theme-aware illustrations and messaging.
+* **Professional Dialogs**: Redesigned About, Export, Hash Details, Error, and Completion dialogs with consistent layouts and spacing.
+* **Improved Tables**: Enhanced Data Table, Verification Table, Pagination, and Progress Panels for a cleaner and more intuitive experience.
+* **Lucide Icon Integration**: Expanded usage of Lucide SVG icons with semantic sizing and theme-aware rendering.
+
+---
+
+## ⚡ Improvements
+
+* **Theme System**: Complete migration to semantic design tokens with centralized theme management.
+* **Light & Dark Themes**: Visual consistency and feature parity across both themes.
+* **UI Consistency**: Standardized margins, spacing, typography, icon sizes, and component layouts throughout the application.
+* **Architecture Cleanup**: Removed legacy UI styling and consolidated presentation logic into reusable components.
+* **Export Experience**: Refined Export Center, Export Panels, and report generation workflow.
+* **Verification Experience**: Improved Verify Center layouts, filtering, status indicators, and progress presentation.
+* **Scan Experience**: Enhanced progress panels, duplicate analysis, and scan workflow presentation.
+* **Maintainability**: Reduced UI technical debt by adopting a centralized Single Source of Truth (SSOT) for styling.
+
+---
+
+## 🐞 Bug Fixes
+
+* Fixed multiple UI layout inconsistencies across application views and dialogs.
+* Fixed semantic theme token scope issues that could cause runtime `NameError` exceptions.
+* Fixed component spacing inconsistencies introduced during design system migration.
+* Fixed redundant and shadowed imports across UI modules.
+* Fixed packaged application startup issues related to hidden imports in the build pipeline.
+* Fixed runtime compatibility issues with PySide6 font weight enumeration.
+* Fixed missing imports and minor UI initialization issues discovered during validation.
+* Improved overall runtime stability and packaging reliability.
+
+---
+
+## ✅ Validation
+
+* Successfully passed full application compilation.
+* Successfully passed runtime initialization testing.
+* Successfully passed packaged executable validation.
+* Successfully passed regression verification after Phase 4 implementation.
+* Successfully validated the official build and release pipeline.
+
+---
+
+## 💻 Developer Notes
+
+Version **1.9.0** completes the **Premium UI Foundation** for PRAMAAN. The application now uses a centralized semantic design system, providing a scalable architecture for future enhancements while significantly improving consistency, maintainability, and user experience.
+
+The next major milestone (**v2.0.0**) will focus on production readiness through accessibility improvements, performance optimization, reliability enhancements, automated testing, and release engineering.
+
 
 ---
 

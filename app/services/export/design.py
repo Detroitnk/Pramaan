@@ -45,10 +45,12 @@ SIZE_BRAND = 48.0                 # PRAMAAN header wordmark in DOCX
 # --- Page geometry (US Letter, points) -------------------------------------
 PAGE_W = 612.0
 
-MARGIN_LR = 90.0                  # 1.25 in
-MARGIN_TB = 72.0                  # 1.00 in
+MARGIN_LR = 32.4                  # 0.45 in (narrow)
+MARGIN_TOP = 54.0                 # 0.75 in (narrow)
+MARGIN_BOTTOM = 39.6              # 0.55 in (narrow)
 HEADER_BAND = 104.0               # header wordmark zone reserved at page top
-FOOTER_BASELINE = 38.0            # footer text baseline from page bottom
+FOOTER_BASELINE = 30.0            # footer text baseline from page bottom
+WATERMARK_OPACITY = 0.12          # background logo opacity (0.0–1.0)
 
 
 # Column widths (points; reference DXA / 20)

@@ -177,12 +177,12 @@ class DocxRenderer(BaseReportRenderer):
         section = doc.sections[0]
         section.page_width = Twips(12240)      # US Letter
         section.page_height = Twips(15840)
-        section.left_margin = Twips(1800)      # 1.25 in
-        section.right_margin = Twips(1800)
-        section.top_margin = Twips(1440)       # 1.00 in
-        section.bottom_margin = Twips(1440)
+        section.left_margin = Twips(648)       # 0.45 in (narrow)
+        section.right_margin = Twips(648)
+        section.top_margin = Twips(1080)       # 0.75 in
+        section.bottom_margin = Twips(792)     # 0.55 in
         section.header_distance = Twips(270)
-        section.footer_distance = Twips(720)
+        section.footer_distance = Twips(540)
 
     def _setup_base_style(self, doc) -> None:
         from docx.shared import Pt
@@ -203,15 +203,18 @@ class DocxRenderer(BaseReportRenderer):
         # empty so no logo/wordmark repeats on later pages.
         section.different_first_page_header_footer = True
 
-        # Ensure the standard header remains empty.
+        # Standard header: inject VML watermark so it repeats on every page.
         std_header = section.header
         std_header.is_linked_to_previous = False
         for p in std_header.paragraphs:
             for run in list(p.runs):
                 run._element.getparent().remove(run._element)
+        self._inject_vml_watermark(std_header, context)
 
         header = section.first_page_header
         header.is_linked_to_previous = False
+        # First-page header also gets the watermark.
+        self._inject_vml_watermark(header, context)
         p = header.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
@@ -258,6 +261,75 @@ class DocxRenderer(BaseReportRenderer):
         # the footer is written to both to remain active on every page.
         _write_footer(section.footer)
         _write_footer(section.first_page_footer)
+
+    def _inject_vml_watermark(self, header, context: RenderingContext) -> None:
+        """Inject a VML background watermark into a DOCX header.
+
+        Uses VML ``<v:shape>`` with ``<v:imagedata>`` because python-docx
+        does not expose a watermark API.  VML is the most widely compatible
+        approach for background images across Microsoft Word versions.
+        The watermark is sized to 55% of the smaller page dimension and
+        centered behind text.
+        """
+        logo_path = context.branding_logo_path
+        if not logo_path or not Path(logo_path).exists():
+            return
+
+        try:
+            from docx.oxml.ns import qn, nsmap
+            from docx.oxml import OxmlElement
+            from docx.shared import Emu
+
+            # Register the image as a relationship on the header's part.
+            rel = header.part.relate_to(
+                header.part.package.image_parts.get_or_add_image_part(
+                    str(logo_path)
+                ),
+                "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image",
+            )
+
+            # Compute watermark dimensions dynamically: 55% of page short edge.
+            page_w_emu = context.page_size.width_pt * 12700   # pt → EMU
+            page_h_emu = context.page_size.height_pt * 12700
+            wm_emu = int(min(page_w_emu, page_h_emu) * 0.55)
+            # Center offsets (from top-left of page)
+            offset_x = int((page_w_emu - wm_emu) / 2)
+            offset_y = int((page_h_emu - wm_emu) / 2)
+
+            opacity_pct = f"{int(design.WATERMARK_OPACITY * 65536)}f"
+
+            # Build VML shape element
+            pict = OxmlElement("w:pict")
+            shape = OxmlElement("v:shape")
+            shape.set("id", "PowerPlusWaterMarkObject")
+            shape.set(
+                "style",
+                f"position:absolute;"
+                f"margin-left:{offset_x / 12700:.1f}pt;"
+                f"margin-top:{offset_y / 12700:.1f}pt;"
+                f"width:{wm_emu / 12700:.1f}pt;"
+                f"height:{wm_emu / 12700:.1f}pt;"
+                f"z-index:-251658240;"
+                f"mso-position-horizontal-relative:page;"
+                f"mso-position-vertical-relative:page;",
+            )
+            shape.set("type", "#_x0000_t75")
+
+            imagedata = OxmlElement("v:imagedata")
+            imagedata.set(qn("r:id"), rel)
+            imagedata.set("gain", opacity_pct)
+            shape.append(imagedata)
+            pict.append(shape)
+
+            # Insert into the first paragraph's run in the header.
+            p = header.paragraphs[0]
+            run_elem = OxmlElement("w:r")
+            run_elem.append(pict)
+            p._element.append(run_elem)
+        except Exception:
+            # Watermark is non-critical; if injection fails, report renders
+            # correctly without it.
+            logger.debug("VML watermark injection failed", exc_info=True)
 
     # ------------------------------------------------------------------
     # Block mapping
@@ -308,8 +380,9 @@ class DocxRenderer(BaseReportRenderer):
         run.font.size = Pt(max(1, min(height_pt, 12)))
 
     def _add_overview_table(self, doc, block: KeyValueTableBlock) -> None:
+        # 10944 total DXA = 7.6" printable width at narrow margins
         table = doc.add_table(rows=len(block.pairs), cols=2)
-        self._style_table(table, [2200, 6440])
+        self._style_table(table, [2200, 8744])
         for i, (label, value) in enumerate(block.pairs):
             lc, vc = table.rows[i].cells
             self._format_cell(lc, design.FILL_LABEL)
@@ -328,8 +401,9 @@ class DocxRenderer(BaseReportRenderer):
     def _add_kpi_strip(self, doc, block: KpiStripBlock) -> None:
         from docx.shared import Pt
         from docx.enum.text import WD_ALIGN_PARAGRAPH
+        kpi_col_w = 10944 // max(1, len(block.items))
         table = doc.add_table(rows=1, cols=len(block.items))
-        self._style_table(table, [2160] * len(block.items))
+        self._style_table(table, [kpi_col_w] * len(block.items))
         for cell, (value, caption) in zip(table.rows[0].cells, block.items):
             self._format_cell(cell, design.FILL_KPI)
             p = cell.paragraphs[0]
@@ -351,7 +425,7 @@ class DocxRenderer(BaseReportRenderer):
 
     def _add_generic_table(self, doc, block: TableBlock) -> None:
         ncols = len(block.headers)
-        width = 8640 // max(1, ncols)
+        width = 10944 // max(1, ncols)
         table = doc.add_table(rows=1 + len(block.rows), cols=ncols)
         self._style_table(table, [width] * ncols)
         for j, h_text in enumerate(block.headers):
@@ -378,7 +452,7 @@ class DocxRenderer(BaseReportRenderer):
 
         detail_rows = 2 + len(block.hashes) + (1 if block.error else 0)
         table = doc.add_table(rows=1 + detail_rows, cols=2)
-        self._style_table(table, [1800, 6840])
+        self._style_table(table, [2200, 8744])
         self._keep_rows_together(table)
 
         # Banner row: merged, navy, "FILE NN" eyebrow + filename
@@ -417,7 +491,7 @@ class DocxRenderer(BaseReportRenderer):
         for i, (label, value, is_hash) in enumerate(rows, start=1):
             if i >= len(table.rows):
                 table.add_row()
-                self._style_new_row(table, i, [1800, 6840])
+                self._style_new_row(table, i, [2200, 8744])
             lc, vc = table.rows[i].cells
             self._format_cell(lc, design.FILL_CARD_LABEL)
             fill = design.FILL_CARD_ALT if i % 2 else design.WHITE

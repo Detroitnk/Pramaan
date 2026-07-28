@@ -84,11 +84,13 @@ class ProgressPanel(QFrame):
         self._bar.setRange(0, 100)
         self._bar.setValue(0)
         self._bar.setTextVisible(False)
+        self._bar.setAccessibleName("Scan progress")
         outer.addWidget(self._bar)
 
         # Current file line.
         self._current_file = QLabel("Preparing...")
         self._current_file.setProperty("role", "mono")
+        self._current_file.setAccessibleName("Currently processing file")
         outer.addWidget(self._current_file)
 
         # Metrics row: horizontal chips.
@@ -155,9 +157,11 @@ class ProgressPanel(QFrame):
         """Render a progress event (called on the UI thread)."""
         pct = int(event.percentage)
         self._bar.setValue(pct)
+        self._bar.setAccessibleDescription(f"{pct}% complete")
         self._percentage_label.setText(f"{pct}%")
         self._current_file.setText(shorten_path(event.current_file or "", 80))
         self._current_file.setToolTip(event.current_file or "")
+        self._current_file.setAccessibleDescription(event.current_file or "")
         self._files_value.setText(f"{event.processed:,} / {event.total:,}")
         self._bytes_value.setText(
             f"{format_size(event.bytes_processed)} / {format_size(event.total_bytes)}"

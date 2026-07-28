@@ -108,6 +108,7 @@ class StatCard(QFrame):
 
         t = current_theme()
         self.setProperty("role", "card")
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
         # Accessibility

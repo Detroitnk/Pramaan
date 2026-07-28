@@ -32,3 +32,20 @@ class ConfirmDialog:
         box.addButton(cancel_text, QMessageBox.ButtonRole.RejectRole)
         box.exec()
         return box.clickedButton() is confirm
+
+    @staticmethod
+    def error(
+        parent,
+        title: str,
+        message: str,
+        close_text: str = "OK",
+    ) -> None:
+        """Show a modal error message with application styling."""
+        box = QMessageBox(parent)
+        from app.ui.effects import apply_shadow
+        apply_shadow(box)
+        box.setWindowTitle(title)
+        box.setText(message)
+        box.setIcon(QMessageBox.Icon.Critical)
+        box.addButton(close_text, QMessageBox.ButtonRole.AcceptRole)
+        box.exec()

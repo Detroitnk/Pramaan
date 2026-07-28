@@ -8,6 +8,7 @@ optional error code (e.g. ``FH-2000``) can be surfaced for support.
 
 from __future__ import annotations
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
@@ -45,6 +46,9 @@ class ErrorDialog(QDialog):
         heading = QLabel(message)
         heading.setProperty("role", "h3")
         heading.setWordWrap(True)
+        heading.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        heading.setAccessibleName("Error message")
+        heading.setAccessibleDescription(message)
         layout.addWidget(heading)
 
         if recovery:

@@ -1016,15 +1016,11 @@ def generate_export_filename(
         ExportSource.FILTERED_RESULTS: "filtered",
     }.get(source, "export")
 
-    ext = {
-        ExportFormat.TXT: ".txt",
-        ExportFormat.CSV: ".csv",
-        ExportFormat.JSON: ".json",
-        ExportFormat.HTML: ".html",
-        ExportFormat.MANIFEST: ".manifest.json",
-        ExportFormat.PDF: ".pdf",
-        ExportFormat.DOCX: ".docx",
-    }.get(fmt, ".txt")
+    from app.core.export_metadata import get_metadata
+    try:
+        ext = get_metadata(fmt).default_extension
+    except KeyError:
+        ext = ".txt"
 
     if pattern and pattern.strip():
         try:

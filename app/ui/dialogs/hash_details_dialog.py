@@ -139,9 +139,14 @@ class HashDetailsDialog(QDialog):
             sep.setFixedHeight(1)
             hash_layout.addWidget(sep)
 
+            self._copy_buttons = []
             for algo, digest in result.digests.items():
                 row = self._hash_row(algo, digest)
                 hash_layout.addWidget(row)
+
+            # Sequential tab order through copy buttons
+            for i in range(len(self._copy_buttons) - 1):
+                QWidget.setTabOrder(self._copy_buttons[i], self._copy_buttons[i+1])
 
             body.addWidget(hash_card)
 
@@ -229,6 +234,9 @@ class HashDetailsDialog(QDialog):
         copy_btn.setAccessibleName(f"Copy {algo} hash")
         copy_btn.clicked.connect(lambda checked=False, d=digest, a=algo: self._copy_hash(a, d))
         row.addWidget(copy_btn)
+
+        if hasattr(self, '_copy_buttons'):
+            self._copy_buttons.append(copy_btn)
 
         return container
 

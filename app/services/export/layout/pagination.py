@@ -72,15 +72,19 @@ class RenderingContext:
 
 
 # ---------------------------------------------------------------------------
-# Height estimation constants (points). Deliberately conservative.
+# Height estimation constants (points).
+#
+# Calibrated to closely track the actual rendered output of both renderers.
+# Values remain slightly conservative (never underestimate) so renderers
+# with native flowing never overflow a physical page.
 # ---------------------------------------------------------------------------
 _BODY_LEADING = 14.0          # 10pt body text leading
-_MONO_LEADING = 11.0          # 8pt monospace leading used for digests
-_HEADING_HEIGHTS = {0: 46.0, 1: 30.0, 2: 24.0}   # level -> block height
-_TABLE_ROW_HEIGHT = 18.0
-_TABLE_HEADER_HEIGHT = 20.0
-_CARD_PADDING = 46.0          # banner row + borders + inner padding of a card
-_KPI_STRIP_HEIGHT = 44.0      # KPI value + caption + padding
+_MONO_LEADING = 9.5           # 7.5pt monospace font + 1pt leading + padding
+_HEADING_HEIGHTS = {0: 34.0, 1: 30.0, 2: 24.0}   # level -> block height
+_TABLE_ROW_HEIGHT = 14.0      # 9.5pt text + 2pt top/bottom padding + border
+_TABLE_HEADER_HEIGHT = 16.0
+_CARD_PADDING = 26.0          # banner row (~22pt) + borders + inner padding
+_KPI_STRIP_HEIGHT = 40.0      # KPI value + caption + padding
 _AVG_CHAR_WIDTH_FACTOR = 0.55  # width of an average glyph relative to font size
 _BODY_FONT_SIZE = 10.0
 
@@ -183,11 +187,11 @@ class PaginationEngine:
     def _estimate_card(self, block: FileCardBlock, context: RenderingContext) -> float:
         height = _CARD_PADDING
         # Labeled rows: relative path (may wrap) + file size
-        height += self._estimate_paragraph(block.relative_path, context) + 8.0
+        height += self._estimate_paragraph(block.relative_path, context) + 4.0
         height += _TABLE_ROW_HEIGHT
         # One row per hash; one monospace line per 64-char digest segment
         for digest in block.hashes.values():
-            height += len(chunk_digest(digest)) * _MONO_LEADING + 8.0
+            height += len(chunk_digest(digest)) * _MONO_LEADING + 4.0
         if block.error:
             height += _TABLE_ROW_HEIGHT
         if block.status and block.status.upper() != "HASHED":

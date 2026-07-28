@@ -225,6 +225,7 @@ class DashboardView(QWidget):
              self.export_requested),
         ]
 
+        action_buttons = []
         for icon_name, label, description, signal in actions:
             btn_card = QFrame()
             btn_card.setProperty("role", "card")
@@ -267,8 +268,12 @@ class DashboardView(QWidget):
             click_btn.clicked.connect(signal.emit)
             # Size to fill parent on show
             btn_card._click_btn = click_btn  # prevent GC
+            action_buttons.append(click_btn)
 
             lay.addWidget(btn_card)
+
+        for i in range(len(action_buttons) - 1):
+            QWidget.setTabOrder(action_buttons[i], action_buttons[i+1])
 
         return strip
 
@@ -385,13 +390,20 @@ class DashboardView(QWidget):
         offset = (page - 1) * self._scans_pagination.state.items_per_page
         entries = self._history.get_scans(offset=offset, limit=self._scans_pagination.state.items_per_page)
 
-        self._scans_table.setRowCount(0)
         self._scans_table.setRowCount(len(entries))
         for row, entry in enumerate(entries):
-            self._scans_table.setItem(row, 0, QTableWidgetItem(entry.folder_name))
-            self._scans_table.setItem(row, 1, QTableWidgetItem(entry.timestamp.split("T")[0]))
-            self._scans_table.setItem(row, 2, QTableWidgetItem(f"{entry.files_hashed:,}"))
-            self._scans_table.setItem(row, 3, QTableWidgetItem(format_duration(entry.elapsed_seconds)))
+            cols = [
+                entry.folder_name,
+                entry.timestamp.split("T")[0],
+                f"{entry.files_hashed:,}",
+                format_duration(entry.elapsed_seconds)
+            ]
+            for col, text in enumerate(cols):
+                item = self._scans_table.item(row, col)
+                if item is None:
+                    self._scans_table.setItem(row, col, QTableWidgetItem(text))
+                else:
+                    item.setText(text)
 
     def _on_export_history_changed(self) -> None:
         """Triggered when export history is added/removed."""
@@ -423,17 +435,24 @@ class DashboardView(QWidget):
         offset = (page - 1) * self._exports_pagination.state.items_per_page
         entries = self._export_history.get_exports(offset=offset, limit=self._exports_pagination.state.items_per_page)
 
-        self._exports_table.setRowCount(0)
         self._exports_table.setRowCount(len(entries))
         for row, entry in enumerate(entries):
             source = entry.source.value.title() if hasattr(entry.source, "value") else str(entry.source)
             formats = ", ".join(f.value.upper() if hasattr(f, "value") else str(f) for f in entry.formats)
             status = "Success" if entry.success else "Failed"
-            self._exports_table.setItem(row, 0, QTableWidgetItem(source))
-            self._exports_table.setItem(row, 1, QTableWidgetItem(formats))
-            self._exports_table.setItem(row, 2, QTableWidgetItem(f"{entry.file_count:,}"))
-            self._exports_table.setItem(row, 3, QTableWidgetItem(format_size(entry.total_size_bytes)))
-            self._exports_table.setItem(row, 4, QTableWidgetItem(status))
+            cols = [
+                source,
+                formats,
+                f"{entry.file_count:,}",
+                format_size(entry.total_size_bytes),
+                status
+            ]
+            for col, text in enumerate(cols):
+                item = self._exports_table.item(row, col)
+                if item is None:
+                    self._exports_table.setItem(row, col, QTableWidgetItem(text))
+                else:
+                    item.setText(text)
 
     def showEvent(self, event) -> None:
         """Initialize lists on first show."""

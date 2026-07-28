@@ -45,3 +45,21 @@ Use existing design system.
 
 10.
 Preserve Public APIs
+
+11.
+Proven Styling Only
+Before proposing any UI styling change,
+Gemini must first prove one of the following:
+
+1.
+The exact styling pattern already exists elsewhere
+in the repository.
+
+OR
+
+2.
+The change is explicitly documented
+in the project's design system.
+
+If neither condition is satisfied,
+the change is not eligible for a mechanical manifest.

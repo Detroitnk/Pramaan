@@ -58,17 +58,24 @@ class ExportService:
         context = RenderingContext(
             theme=LIGHT_THEME,
             locale="en-US",
-            # US Letter, reference margins (1.25in sides, 1in top/bottom).
-            # The top margin additionally reserves the branded header band so
-            # the pagination budget matches the renderers' usable area.
+            # US Letter, narrow margins (0.45in sides, 0.75in top, 0.55in
+            # bottom).  The header band is NOT globally reserved here — a
+            # SpacerBlock is injected below so only Page 1 pays the cost.
             page_size=PageDimensions(width_pt=612.0, height_pt=792.0),
             margins=MarginDefinitions(
-                top_pt=72 + design.HEADER_BAND, bottom_pt=72,
-                left_pt=90, right_pt=90,
+                top_pt=design.MARGIN_TOP, bottom_pt=design.MARGIN_BOTTOM,
+                left_pt=design.MARGIN_LR, right_pt=design.MARGIN_LR,
             ),
             branding_logo_path=str(logo) if logo.exists() else None,
             text_logo_path=str(text_logo) if text_logo.exists() else None,
         )
+
+        # Reserve the header band only on the first page by inserting a spacer
+        # at the front of the block stream.  Pages 2+ get the full content
+        # height without wasting space on an unused header zone.
+        from app.services.export.layout.blocks import SpacerBlock
+        blocks.insert(0, SpacerBlock(height_pt=int(design.HEADER_BAND)))
+
         pages = self.pagination_engine.paginate(blocks, context)
         
         # 4. Binary Rendering Layer
