@@ -1,6 +1,6 @@
 """Scan view -- the primary functional feature.
 
-Implements the Folder Hash Scan workflow from the project brief:
+Implements the PRAMAAN Scan workflow from the project brief:
 
     New Scan -> pick folder (native dialog or drag & drop) -> choose algorithms
     -> Start Scan -> live progress (current file, count, elapsed, ETA) ->
@@ -127,7 +127,7 @@ class _DropZone(QFrame):
 
 
 class ScanView(QWidget):
-    """Folder Hash Scan screen."""
+    """PRAMAAN Scan screen."""
 
     #: Emitted when a scan finishes so the main window can update dashboard/status.
     scan_completed = Signal(ScanSession)
@@ -178,7 +178,7 @@ class ScanView(QWidget):
         header.setSpacing(t.spacing.section_gap)
         title_col = QVBoxLayout()
         title_col.setSpacing(t.spacing.xs)
-        title = QLabel("Folder Hash Scan")
+        title = QLabel("PRAMAAN Scan")
         title.setProperty("role", "h1")
         title_col.addWidget(title)
         subtitle = QLabel("Select a folder, pick algorithms, and hash every file")

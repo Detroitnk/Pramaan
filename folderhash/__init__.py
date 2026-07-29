@@ -2,6 +2,6 @@
 
 from __future__ import annotations
 
-from folderhash.config import APP_VERSION
+from folderhash.config import CLI_VERSION
 
-__version__ = APP_VERSION
+__version__ = CLI_VERSION

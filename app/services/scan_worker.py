@@ -52,6 +52,7 @@ class ScanWorker(AbstractWorker):
         # SET-004: bound the hashing fan-out by the user's Worker Threads
         # setting. 1 keeps the original sequential path (used by tests).
         self._max_workers = max(1, int(max_workers))
+        self._last_progress_emit = 0.0
 
     def _run_impl(self) -> None:
         try:

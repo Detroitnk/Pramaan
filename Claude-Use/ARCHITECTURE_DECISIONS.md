@@ -17,3 +17,6 @@ No new design tokens can be created or inferred without explicit approval.
 
 **AD-006**
 PRAMAAN supports Live Theme Switching. However, any structural updates required to support it in Python (like observers) must be proven as defects before modifying infrastructure.
+
+**AD-007**
+UNIQUE REPLACEMENT RULE: AI manifests must use uniquely anchored replacement blocks. Every Replace block must resolve to exactly one location. Do not infer or choose between multiple matches.

@@ -27,8 +27,17 @@ class TestVersioning:
         assert constants.ENGINE_VERSION
         assert isinstance(constants.ENGINE_VERSION, str)
 
-    def test_desktop_version_is_0_1_0(self):
-        assert constants.DESKTOP_VERSION == "1.1.0"
+    def test_desktop_version_matches_source_of_truth(self):
+        import tomllib
+        from pathlib import Path
+        from app.version import get_version
+
+        pyproject = Path(__file__).resolve().parent.parent.parent / "pyproject.toml"
+        with open(pyproject, "rb") as f:
+            expected = tomllib.load(f)["project"]["version"]
+
+        assert get_version() == expected
+        assert constants.DESKTOP_VERSION == expected
 
 
 class TestWindowDimensions:

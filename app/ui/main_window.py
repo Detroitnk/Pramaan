@@ -38,6 +38,7 @@ from app.constants import (
     MIN_SIDEBAR_WIDTH,
     MIN_WINDOW_HEIGHT,
     MIN_WINDOW_WIDTH,
+    PRODUCT_NAME,
     NAV_ITEMS,
     VIEW_DASHBOARD,
     VIEW_DUPLICATES,
@@ -98,7 +99,7 @@ class MainWindow(QMainWindow):
         self._on_close = on_close
         self._views: dict[str, QWidget] = {}
 
-        self.setWindowTitle(APP_NAME)
+        self.setWindowTitle(PRODUCT_NAME)
         self.setMinimumSize(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)
 
         self._build_central()
@@ -564,7 +565,7 @@ class MainWindow(QMainWindow):
         apply_shadow(box)
         box.setWindowTitle("Update Available")
         box.setIcon(QMessageBox.Icon.Information)
-        box.setText(f"A new version of {APP_NAME} is available.")
+        box.setText(f"A new version of {PRODUCT_NAME} is available.")
         box.setInformativeText(f"You have {current}. Version {latest} is available.")
         update_btn = box.addButton("Update Now", QMessageBox.ButtonRole.AcceptRole)
         skip_btn = box.addButton("Skip This Version", QMessageBox.ButtonRole.DestructiveRole)

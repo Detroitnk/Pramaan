@@ -12,6 +12,8 @@ UI thread via the event bus -- the panel does no work itself.
 
 from __future__ import annotations
 
+import time
+
 from PySide6.QtCore import QSize, Signal
 from PySide6.QtWidgets import (
     QFrame,
@@ -155,6 +157,11 @@ class ProgressPanel(QFrame):
 
     def update_progress(self, event: ProgressEvent) -> None:
         """Render a progress event (called on the UI thread)."""
+        now = time.perf_counter()
+        if event.percentage < 100.0 and (now - getattr(self, "_last_update", 0.0) < 0.1):
+            return
+        self._last_update = now
+
         pct = int(event.percentage)
         self._bar.setValue(pct)
         self._bar.setAccessibleDescription(f"{pct}% complete")

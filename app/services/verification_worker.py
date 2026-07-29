@@ -51,6 +51,7 @@ class VerificationWorker(AbstractWorker):
         self._total_files = 0
         self._total_bytes = 0
         self._current_file = ""
+        self._last_progress_emit = 0.0
         
     def _on_started(self) -> None:
         self.session.status = VerificationSessionStatus.VERIFYING.value
@@ -125,7 +126,7 @@ class VerificationWorker(AbstractWorker):
                     if self._smoothed_eta < 0
                     else _ETA_ALPHA * raw_eta + (1 - _ETA_ALPHA) * self._smoothed_eta
                 )
-                
+
             self._emit_progress(result.status.value, elapsed, self._smoothed_eta)
 
         # 2. Find new files on disk not in manifest
@@ -147,7 +148,7 @@ class VerificationWorker(AbstractWorker):
                         )
                         self._total_files += 1
                         self._record_result(result, stats)
-                        
+
                         elapsed = time.perf_counter() - self._started_at
                         self._emit_progress(result.status.value, elapsed, self._smoothed_eta)
             except OSError as exc:

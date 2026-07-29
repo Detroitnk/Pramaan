@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 
 from folderhash.algorithms import build_default_registry
-from folderhash.config import APP_VERSION, DEFAULT_CHUNK_SIZE
+from folderhash.config import CLI_VERSION, DEFAULT_CHUNK_SIZE
 from folderhash.exceptions import AlgorithmNotFoundError, InvalidTargetError
 from folderhash.hasher import HashEngine
 from folderhash.models import FileRecord, FileStatus, ScanSummary
@@ -124,6 +124,6 @@ class TestEngineFormatters:
 
 
 class TestEngineVersion:
-    def test_version_is_string(self):
-        assert isinstance(APP_VERSION, str)
-        assert APP_VERSION  # not empty
+    def test_version_exposed(self):
+        assert isinstance(CLI_VERSION, str)
+        assert CLI_VERSION  # not empty

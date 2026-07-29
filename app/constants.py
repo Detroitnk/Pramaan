@@ -8,9 +8,11 @@ version is imported from the bundled CLI engine -- it is never hard-coded here
 
 from __future__ import annotations
 
-from folderhash.config import APP_VERSION as _ENGINE_VERSION
+from app.version import get_version
+from folderhash.config import CLI_VERSION as _ENGINE_VERSION
 
 # -- Identity -----------------------------------------------------------------
+PRODUCT_NAME: str = "PRAMAAN Desktop"
 APP_NAME: str = "Pramaan"
 APP_NAME_HINDI: str = "प्रमाण"
 APP_NAME_EN: str = "PRAMAAN" 
@@ -27,15 +29,8 @@ GITHUB_URL: str = "https://github.com/Detroitnk/Pramaan"
 DOCUMENTATION_URL: str = "https://github.com/Detroitnk/Pramaan#readme"
 
 # -- Versioning ---------------------------------------------------------------
-#: Desktop application version (independent of the engine version).
-#: This is the first Desktop build.
-try:
-    from app._version import __version__ as _DESKTOP_VERSION
-except ImportError:
-    _DESKTOP_VERSION = "1.9.0"
-
-DESKTOP_VERSION: str = _DESKTOP_VERSION
-#: CLI engine version -- imported from the bundled engine, never hard-coded.
+DESKTOP_VERSION: str = get_version()
+#: CLI engine version -- imported from the single source of truth for the CLI.
 ENGINE_VERSION: str = _ENGINE_VERSION
 
 # -- Window dimensions (defaults; persisted values may override) --------------

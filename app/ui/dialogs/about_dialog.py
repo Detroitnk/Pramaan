@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
 from app.ui.themes.theme_manager import current_theme
 
 from app.constants import (
-    APP_NAME,
+    PRODUCT_NAME,
     DESKTOP_VERSION,
     APP_DEVELOPER,
     ENGINE_VERSION,
@@ -38,7 +38,7 @@ class AboutDialog(QDialog):
 
     def __init__(self, parent=None, update_service=None, request_close=None) -> None:
         super().__init__(parent)
-        self.setWindowTitle(f"About {APP_NAME}")
+        self.setWindowTitle(f"About {PRODUCT_NAME}")
         self.setMinimumWidth(420)
 
         t = current_theme()
@@ -46,7 +46,7 @@ class AboutDialog(QDialog):
         layout.setContentsMargins(t.spacing.dialog_margin, t.spacing.dialog_margin, t.spacing.dialog_margin, t.spacing.dialog_margin)
         layout.setSpacing(t.spacing.section_gap)
 
-        title = QLabel(APP_NAME)
+        title = QLabel(PRODUCT_NAME)
         title.setProperty("role", "h1")
         layout.addWidget(title)
 

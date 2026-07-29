@@ -1,7 +1,7 @@
 """Reusable placeholder view for not-yet-implemented features.
 
 Future-phase views (Verify, Report, Export, Duplicates) render this so the
-application already looks complete and navigable while only Folder Hash Scan is
+application already looks complete and navigable while only PRAMAAN Scan is
 functional (per the project brief: "It should already look like a professional
 application even though only one feature is functional"). No fake data is shown
 -- just a clear, professional "coming in a future version" message.

@@ -15,7 +15,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from folderhash.config import APP_NAME, APP_VERSION, DEFAULT_CHUNK_SIZE
+from folderhash.config import APP_NAME, CLI_VERSION, DEFAULT_CHUNK_SIZE, PRODUCT_NAME
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -23,13 +23,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="folderhash",
         description=(
-            f"{APP_NAME} — recursively hash every file inside a folder."
+            f"{PRODUCT_NAME} — recursively hash every file inside a folder."
         ),
     )
     parser.add_argument(
         "--version",
         action="version",
-        version=f"{APP_NAME} {APP_VERSION}",
+        version=f"{PRODUCT_NAME} {CLI_VERSION}",
     )
 
     subparsers = parser.add_subparsers(dest="command")
@@ -190,7 +190,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         legacy = argparse.ArgumentParser(
             prog="folderhash",
             description=(
-                f"{APP_NAME} — recursively hash every file inside a folder."
+                f"{PRODUCT_NAME} — recursively hash every file inside a folder."
             ),
         )
         legacy.add_argument(
@@ -211,7 +211,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         legacy.add_argument(
             "--version",
             action="version",
-            version=f"{APP_NAME} {APP_VERSION}",
+            version=f"{PRODUCT_NAME} {CLI_VERSION}",
         )
         raw = argv if argv is not None else sys.argv[1:]
         args = legacy.parse_args(raw)

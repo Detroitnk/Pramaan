@@ -6,9 +6,16 @@ gives future versions (config files, profiles) a single integration point.
 
 from __future__ import annotations
 
-#: Application identity.
+#: Application identity (used for legacy compatibility).
 APP_NAME: str = "FolderHash"
-APP_VERSION: str = "1.7.0"
+
+#: User-facing Product Name.
+PRODUCT_NAME: str = "PRAMAAN CLI"
+
+#: Independent CLI version.
+#: This does NOT follow the Desktop application version.
+#: Change only when the CLI interface itself changes.
+CLI_VERSION: str = "1.1.0"
 
 #: Number of bytes read per iteration while hashing (1 MiB).
 #: Files are never loaded into memory in full.

@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
 
-from folderhash.config import APP_NAME, APP_VERSION
+from folderhash.config import CLI_VERSION, PRODUCT_NAME
 from folderhash.exporters.base import BaseExporter
 from folderhash.models import HashResult, ScanSummary
 from folderhash.utils import format_duration
@@ -37,8 +37,8 @@ class JsonExporter(BaseExporter):
         algorithm_names: list[str],
     ) -> str:
         doc: dict[str, Any] = {
-            "tool": APP_NAME,
-            "version": APP_VERSION,
+            "tool": PRODUCT_NAME,
+            "version": CLI_VERSION,
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "root": str(root),
             "algorithms": algorithm_names,

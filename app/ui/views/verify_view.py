@@ -1,6 +1,6 @@
 """Verify view -- the primary verification feature.
 
-Implements the Folder Hash Verification workflow:
+Implements the PRAMAAN Verification workflow:
     Verify -> pick manifest (.json) -> pick target folder ->
     Start Verification -> live progress (current file, count, elapsed, ETA) ->
     results table -> Export button.
@@ -170,7 +170,7 @@ class _FileDropZone(QFrame):
 
 
 class VerifyView(QWidget):
-    """Folder Hash Verify screen."""
+    """PRAMAAN Verify screen."""
 
     verify_completed = Signal(VerificationSession)
     verify_progressed = Signal(ProgressEvent)

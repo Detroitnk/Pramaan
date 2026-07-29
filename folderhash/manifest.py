@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
 
-from folderhash.config import APP_NAME, APP_VERSION
+from folderhash.config import APP_NAME, CLI_VERSION, PRODUCT_NAME
 from folderhash.models import FileStatus, HashResult
 
 #: Current manifest schema version.
@@ -76,8 +76,8 @@ class ManifestGenerator:
 
         doc: dict[str, Any] = {
             "manifest_version": MANIFEST_VERSION,
-            "tool": APP_NAME,
-            "tool_version": APP_VERSION,
+            "tool": PRODUCT_NAME,
+            "tool_version": CLI_VERSION,
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "root": str(root),
             "algorithms": algorithm_names,

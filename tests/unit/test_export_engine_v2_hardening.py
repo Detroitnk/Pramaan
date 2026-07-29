@@ -366,9 +366,9 @@ class TestSprint3VisualParity:
             Table(c, doc) for c in doc.element.body.iterchildren()
             if c.tag == qn("w:tbl")
         ]
-        # overview (7 rows) + KPI strip (1 row) + one card per file
+        # overview (9 rows) + KPI strip (1 row) + one card per file
         assert len(tables) == 5
-        assert len(tables[0].rows) == 7
+        assert len(tables[0].rows) == 9
         assert len(tables[1].rows) == 1
 
         # Card banner is the reference navy

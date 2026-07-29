@@ -52,11 +52,10 @@ def get_version() -> str:
             version resource or break the installer's ``VersionCompare``).
     """
     pyproject_path = PROJECT_ROOT / "pyproject.toml"
-    content = pyproject_path.read_text(encoding="utf-8")
-    match = re.search(r'^version\s*=\s*"([^"]+)"', content, re.MULTILINE)
-    if not match:
-        raise RuntimeError("Could not find version in pyproject.toml")
-    version = match.group(1).strip()
+    with open(pyproject_path, "rb") as f:
+        import tomllib
+        version = tomllib.load(f)["project"]["version"]
+
     if not _VERSION_RE.match(version):
         raise RuntimeError(
             f"Version '{version}' in pyproject.toml is not strict "

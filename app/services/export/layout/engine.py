@@ -12,6 +12,7 @@ Does not handle pagination or page size calculations.
 """
 from app.services.export.models import ReportData
 from app.services.export import design
+from app import constants
 from app.services.export.layout.blocks import (
     RenderableBlock,
     HeadingBlock,
@@ -58,6 +59,8 @@ class LayoutEngine:
             ("Scan Started", _display(data.scan_started_at)),
             ("Scan Completed", _display(data.scan_completed_at)),
             ("Export Generated", _display(data.generated_at_iso)),
+            ("Application", f"{constants.PRODUCT_NAME} v{constants.DESKTOP_VERSION}"),
+            ("Hash Engine", f"PRAMAAN CLI v{constants.ENGINE_VERSION}"),
             ("Elapsed Time", format_duration(data.elapsed_seconds)),
         ]
         if data.case_details is not None:

@@ -115,30 +115,40 @@ def format_hash(hash_str: str, max_length: int = 16) -> str:
 
 def format_status_label(status: FileStatus | str) -> str:
     """Convert a file status to a human-readable label.
-    
+
     Args:
         status: A FileStatus enum or its string value (e.g., "HASHED", "SKIPPED", "ERROR")
-    
+
     Returns:
         Display label (e.g., "Hashed", "Skipped", "Error")
     """
-    # Handle both FileStatus enum and string values
-    status_str = status.name if hasattr(status, "name") else str(status).split(".")[-1]
+    # Fast path for strings vs Enum. Bypasses expensive hasattr/split overhead
+    # when heavily invoked by QSortFilterProxyModel.
+    if isinstance(status, str):
+        status_str = status.split(".")[-1] if "." in status else status
+    else:
+        status_str = status.name
+
     label, _ = _STATUS_LABELS.get(status_str, (str(status), "neutral"))
     return label
 
 
 def format_status_color(status: FileStatus | str) -> QColor:
     """Get the semantic color for a file status.
-    
+
     Args:
         status: A FileStatus enum or its string value
-    
+
     Returns:
         QColor for the status role (success=green, error=red, neutral=gray)
     """
-    # Handle both FileStatus enum and string values
-    status_str = status.name if hasattr(status, "name") else str(status).split(".")[-1]
+    # Fast path for strings vs Enum. Bypasses expensive hasattr/split overhead
+    # when heavily invoked by QSortFilterProxyModel.
+    if isinstance(status, str):
+        status_str = status.split(".")[-1] if "." in status else status
+    else:
+        status_str = status.name
+
     _, color_role = _STATUS_LABELS.get(status_str, ("", "neutral"))
     return _STATUS_COLORS.get(color_role, _STATUS_COLORS["neutral"])
 

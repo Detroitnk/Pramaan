@@ -279,7 +279,11 @@ class PdfReportRenderer:
 
         manifest_bytes = json.dumps(manifest_dict, indent=2, ensure_ascii=False).encode("utf-8")
 
-        with pikepdf.open(pdf_path, allow_overwriting_input=True) as pdf:
+        import io
+        pdf_content = pdf_path.read_bytes()
+        pdf_buffer = io.BytesIO(pdf_content)
+
+        with pikepdf.open(pdf_buffer) as pdf:
             manifest_stream = pikepdf.Stream(pdf, manifest_bytes)
             manifest_stream["/Type"] = pikepdf.Name("/EmbeddedFile")
             manifest_stream["/Subtype"] = pikepdf.Name("/application/json")
@@ -302,7 +306,8 @@ class PdfReportRenderer:
                 filespec,
             ])
 
-            pdf.save()
+            with pdf_path.open("wb") as out:
+                pdf.save(out)
 
 
 class DocxReportRenderer:

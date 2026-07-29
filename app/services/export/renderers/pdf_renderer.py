@@ -103,8 +103,11 @@ class PdfRenderer(BaseReportRenderer):
 
         styles = self._build_styles(context)
 
+        import io
+        buffer = io.BytesIO()
+
         canvas = Canvas(
-            str(destination),
+            buffer,
             pagesize=(page_w, page_h),
             pageCompression=1,
         )
@@ -169,6 +172,10 @@ class PdfRenderer(BaseReportRenderer):
                 end_page()
 
         canvas.save()
+        buffer.seek(0)
+        
+        # Write the initial PDF to disk so embed_manifest can read it
+        destination.write_bytes(buffer.getvalue())
 
         if spill_pages:
             warnings.append(
@@ -628,7 +635,11 @@ class PdfRenderer(BaseReportRenderer):
         except ImportError:
             raise RuntimeError("pikepdf is required for PDF manifest embedding")
 
-        with pikepdf.open(destination, allow_overwriting_input=True) as pdf:
+        import io
+        pdf_content = destination.read_bytes()
+        pdf_buffer = io.BytesIO(pdf_content)
+
+        with pikepdf.open(pdf_buffer) as pdf:
             manifest_stream = pikepdf.Stream(pdf, manifest_bytes)
             manifest_stream["/Type"] = pikepdf.Name("/EmbeddedFile")
             manifest_stream["/Subtype"] = pikepdf.Name("/application/json")
@@ -658,5 +669,6 @@ class PdfRenderer(BaseReportRenderer):
             else:
                 pdf.Root["/AF"].append(filespec)
 
-            pdf.save()
+            with destination.open("wb") as out:
+                pdf.save(out)
             logger.info("Successfully injected manifest into PDF with /AFRelationship Data.")
