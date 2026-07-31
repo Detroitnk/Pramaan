@@ -4,7 +4,7 @@
 
 !define APP_NAME "Pramaan"
 !ifndef APP_VERSION
-!define APP_VERSION "1.9.0"
+!define APP_VERSION "1.10.0"
 !endif
 !define PUBLISHER "Nishant Kumar"
 !define EXE_NAME "Pramaan.exe"

@@ -1,0 +1,163 @@
+name: "\U0001F41B Bug Report"
+description: Report a bug or issue in PRAMAAN Desktop to help us improve the platform.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Thank you for reporting an issue!
+        Please fill out the form below as completely as possible. The more information you provide, the faster we can verify and resolve the issue.
+
+        > [!IMPORTANT]
+        > **Do not include sensitive evidence, passwords, or PII in this report.**
+
+  - type: input
+    id: version
+    attributes:
+      label: PRAMAAN Desktop Version
+      description: Which version are you using? (e.g., v1.10.0)
+      placeholder: v1.10.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation Type
+      description: How did you install or run the application?
+      options:
+        - Installer (.exe)
+        - Portable ZIP
+        - Running from Source
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      description: Which version of Windows are you running?
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows Server 2022
+        - Windows Server 2019
+        - Other (specify in environment details)
+    validations:
+      required: true
+
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware Details
+      description: Provide basic CPU and RAM information if known.
+      placeholder: e.g., Intel i7-12700K, 32GB RAM
+    validations:
+      required: false
+
+  - type: dropdown
+    id: admin
+    attributes:
+      label: Administrator Privileges
+      description: Are you running the application as an Administrator?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem in detail. What did you do, and what was the result?
+      placeholder: I started a scan on a network drive and the application crashed after 5 minutes...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected Behaviour
+      description: What did you expect to happen instead?
+      placeholder: The scan should complete and present the results in the dashboard.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Provide clear, step-by-step instructions to reproduce the issue.
+      placeholder: |
+        1. Open PRAMAAN Desktop
+        2. Click on 'New Scan'
+        3. Select folder 'X:'
+        4. Click 'Start Scan'
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: Frequency
+      description: How often does this occur?
+      options:
+        - Every time
+        - Often
+        - Rarely
+        - Only happened once
+    validations:
+      required: true
+
+  - type: textarea
+    id: errors
+    attributes:
+      label: Error Messages & Logs
+      description: Paste any error messages, logs, or stack traces here. If you have screenshots or a Diagnostic ZIP, drag and drop them here.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment Details
+      description: |
+        Please specify details about your environment, such as:
+        - Antivirus software in use
+        - External or Network drives involved
+        - File system type (NTFS, FAT32, exFAT, ReFS)
+      placeholder: Windows Defender, Scanning an external USB HDD (exFAT)...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: How severely does this impact your workflow?
+      options:
+        - "Critical: Application crash, data loss, or core workflow completely blocked"
+        - "High: Major feature broken, no reasonable workaround"
+        - "Medium: Feature broken but workaround exists, or non-critical functionality"
+        - "Low: Cosmetic issue, typo, or minor annoyance"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-Submission Checklist
+      description: Please confirm the following before submitting.
+      options:
+        - label: I am using the latest version of PRAMAAN Desktop.
+          required: true
+        - label: I have searched the existing issues for duplicates.
+          required: true
+        - label: I have attached the Diagnostic report (if applicable and safe to share).
+          required: false
+        - label: I have verified that NO sensitive information, PII, or classified data is included in this report.
+          required: true

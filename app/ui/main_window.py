@@ -33,7 +33,6 @@ from app.constants import (
     APP_NAME,
     DEFAULT_SIDEBAR_WIDTH,
     DOCUMENTATION_URL,
-    GITHUB_URL,
     MAX_SIDEBAR_WIDTH,
     MIN_SIDEBAR_WIDTH,
     MIN_WINDOW_HEIGHT,
@@ -181,10 +180,6 @@ class MainWindow(QMainWindow):
         self._add_action(
             help_menu, "Documentation",
             lambda: QDesktopServices.openUrl(QUrl(DOCUMENTATION_URL)),
-        )
-        self._add_action(
-            help_menu, "GitHub",
-            lambda: QDesktopServices.openUrl(QUrl(GITHUB_URL)),
         )
         help_menu.addSeparator()
         self._add_action(help_menu, "About", self._show_about)

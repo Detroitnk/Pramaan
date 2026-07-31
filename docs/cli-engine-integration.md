@@ -1,6 +1,6 @@
 # CLI Engine Integration
 
-FolderHash Desktop reuses the FolderHash CLI engine (`folderhash/`) as a library. This document explains how the integration works.
+PRAMAAN Desktop reuses the PRAMAAN CLI engine (`folderhash/`) as a library. This document explains how the integration works.
 
 ## Engine Bundling
 
@@ -25,7 +25,7 @@ This means developers can work on the engine in `folderhash-cli/` and see change
 | `folderhash.models` | `FileRecord`, `HashResult`, `FileStatus`, `ScanSummary` |
 | `folderhash.sorting` | `sort_results()` — result ordering |
 | `folderhash.config` | `APP_VERSION`, `DEFAULT_CHUNK_SIZE` |
-| `folderhash.exceptions` | `FolderHashError`, `InvalidTargetError`, `AlgorithmNotFoundError` |
+| `folderhash.exceptions` | `PRAMAANError`, `InvalidTargetError`, `AlgorithmNotFoundError` |
 | `folderhash.utils` | `format_size()`, `format_duration()` — formatting helpers |
 
 ## How Scanning Works
@@ -68,9 +68,9 @@ No algorithm names are hard-coded in the Desktop UI. If the engine adds new algo
 ## Version Tracking
 
 - `folderhash.config.APP_VERSION` is imported into `app.constants.ENGINE_VERSION`.
-- The Desktop version (`DESKTOP_VERSION = "1.1.0"`) is independent.
+- The Desktop version (`DESKTOP_VERSION = "1.10.0"`) is independent.
 - Both versions are displayed in the About dialog and Dashboard.
 
 ## Error Propagation
 
-Engine exceptions (`InvalidTargetError`, `FolderHashError`) are caught by the scan worker and surfaced as user-friendly error dialogs via the EventBus. Raw tracebacks are logged but never shown to the user.
+Engine exceptions (`InvalidTargetError`, `PRAMAANError`) are caught by the scan worker and surfaced as user-friendly error dialogs via the EventBus. Raw tracebacks are logged but never shown to the user.

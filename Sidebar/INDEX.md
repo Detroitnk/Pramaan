@@ -1,0 +1,27 @@
+# INDEX: Sidebar Knowledge Base
+- [00 Project Context](00_Project_Context.md): High-level overview and stack.
+- [01 Architecture Overview](01_Architecture_Overview.md): Application architecture.
+- [02 Current Sidebar Architecture](02_Current_Sidebar_Architecture.md): Existing implementation limitations.
+- [03 File Modification Map](03_File_Modification_Map.md): Files to be modified.
+- [04 Class Map](04_Class_Map.md): Relevant classes.
+- [05 Method Map](05_Method_Map.md): Methods to edit.
+- [06 Widget Hierarchy](06_Widget_Hierarchy.md): Widget tree.
+- [07 Layout Hierarchy](07_Layout_Hierarchy.md): Layout tree.
+- [08 Signal Map](08_Signal_Map.md): Signal routing.
+- [09 Call Graph](09_Call_Graph.md): Execution flow.
+- [10 Navigation Model](10_Navigation_Model.md): Routing structure.
+- [11 State Flow](11_State_Flow.md): State transitions.
+- [12 Theme Architecture](12_Theme_Architecture.md): Styling tokens.
+- [13 Animation Architecture](13_Animation_Architecture.md): Motion tokens.
+- [14 Settings Architecture](14_Settings_Architecture.md): Persistence.
+- [15 Component Reuse](15_Component_Reuse.md): Reusable logic.
+- [16 Resource Map](16_Resource_Map.md): Assets.
+- [17 Insertion Points](17_Insertion_Points.md): Exact modification points.
+- [18 Implementation Order](18_Implementation_Order.md): Phase sequence.
+- [19 Risk Register](19_Risk_Register.md): Risks and rollbacks.
+- [20 Testing Strategy](20_Testing_Strategy.md): Test plans.
+- [21 Validation Checklist](21_Validation_Checklist.md): QA checks.
+- [22 Code Conventions](22_Code_Conventions.md): Codebase rules.
+- [23 Implementation Guardrails](23_Implementation_Guardrails.md): Strict boundaries.
+- [24 No Touch Zones](24_No_Touch_Zones.md): Frozen assets.
+- [25 Claude Execution Checklist](25_Claude_Execution_Checklist.md): Step-by-step to-do.

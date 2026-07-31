@@ -280,17 +280,18 @@ def build_portable() -> None:
     """Zip the PyInstaller output into a versioned portable archive with a marker."""
     if not BUNDLE_DIR.is_dir():
         raise SystemExit("[build] Run the exe build first (dist/Pramaan/ missing).")
+    print("Creating portable ZIP...")
     marker = BUNDLE_DIR / "portable.marker"
     marker.write_text("", encoding="utf-8")
-    # Canonical name comes from the release module (SSOT); make_archive appends
-    # the ``.zip`` suffix, so strip it from the base path.
     zip_name = release.portable_zip_name(get_version())
     archive = DIST_DIR / zip_name[: -len(".zip")]
     try:
         shutil.make_archive(str(archive), "zip", root_dir=str(BUNDLE_DIR))
+        print("✔ Portable ZIP created\n")
+    except Exception as e:
+        raise RuntimeError(f"portable ZIP failed: {e}") from e
     finally:
-        marker.unlink()  # Prevent marker leak into installer build
-    print(f"[build] Portable archive written to {archive}.zip")
+        marker.unlink()
 
 
 def build_installers(version: str) -> None:
@@ -303,20 +304,36 @@ def build_installers(version: str) -> None:
     nsi_script = PROJECT_ROOT / "installer" / "folderhash.nsi"
 
     if nsis_exe and nsi_script.exists():
-        print(f"[build] Building NSIS installer with {nsis_exe}...")
-        subprocess.run(
-            [nsis_exe, f"/DAPP_VERSION={version}", str(nsi_script)],
-            check=True,
-            cwd=str(PROJECT_ROOT / "installer"),
-        )
-        print("[build] NSIS installer built successfully.")
+        print("Building installer...")
+        try:
+            subprocess.run(
+                [nsis_exe, f"/DAPP_VERSION={version}", str(nsi_script)],
+                check=True,
+                cwd=str(PROJECT_ROOT / "installer"),
+            )
+            print("✔ Installer created\n")
+        except subprocess.CalledProcessError as e:
+            raise RuntimeError(f"installer generation failed: {e}") from e
+            
+        print("Creating stable installer...")
+        versioned = PROJECT_ROOT / "dist" / f"Pramaan-{version}-Setup.exe"
+        unversioned = PROJECT_ROOT / "dist" / "Pramaan-Setup.exe"
+        
+        if not versioned.exists():
+            raise RuntimeError(f"installer generation failed: {versioned} not found.")
+            
+        try:
+            shutil.copy2(versioned, unversioned)
+            print("✔ Pramaan-Setup.exe created\n")
+        except Exception as e:
+            raise RuntimeError(f"installer copy failed: {e}") from e
     else:
-        print("[build] NSIS not found on PATH. To build the installer:")
-        print("[build]   1. Install NSIS from https://nsis.sourceforge.io/")
-        print("[build]   2. Run: makensis installer/folderhash.nsi")
+        raise RuntimeError("installer generation failed: makensis not found on PATH or nsi script missing.")
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Build Pramaan Desktop")
     parser.add_argument(
         "--target",
@@ -346,11 +363,9 @@ def main() -> int:
     if args.target in ("installer", "all"):
         build_installers(version)
 
-    # Phase 4 release gate: for a full release, validate artifact names/existence
-    # and emit SHA256SUMS.txt. Delegated to the release module so release
-    # generation stays independent of build logic.
     if args.target == "all":
         release.generate_release(version, require_installer=args.require_installer)
+        print("Build completed successfully.\n")
     return 0
 
 

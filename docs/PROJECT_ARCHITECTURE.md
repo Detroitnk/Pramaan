@@ -1,7 +1,7 @@
 # Project Architecture
 
 **Version:** 1.0  
-**Project:** Pramaan (FolderHash Desktop)
+**Project:** Pramaan (PRAMAAN Desktop)
 
 ## 1. Purpose
 This document defines the living architecture of the Pramaan desktop application. It acts as the canonical reference for module boundaries, major services, thread modeling, and signal flow.

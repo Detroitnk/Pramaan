@@ -1,90 +1,76 @@
-# PRAMAAN
+<div align="center">
+  <img src="docs/images/logos/pramaan-logo.png" alt="PRAMAAN Logo" width="200"/>
+  <h1>PRAMAAN</h1>
+  <p><strong>Professional Digital Forensics & File Integrity Verification Platform</strong></p>
 
-Professional Windows desktop application for digital-forensics file integrity.
-FolderHash Desktop is the flagship member of the FolderHash family; it is a
-**presentation layer** over the zero-dependency FolderHash CLI engine and never
-reimplements hashing, scanning, exporting, or verification.
+  <p>
+    <a href="https://github.com/Detroitnk/Pramaan-Releases/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Detroitnk/Pramaan-Releases?style=for-the-badge"></a>
+    <img alt="Platform" src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white">
+    <img alt="Python" src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white">
+    <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge"></a>
+    <img alt="Downloads" src="https://img.shields.io/github/downloads/Detroitnk/Pramaan-Releases/total?style=for-the-badge">
+  </p>
+</div>
 
-> **Version 1.0 Milestone 6 — Settings & Configuration Complete.**
-> The application is feature-complete for v1.0. Core scanning, hashing, duplicate detection, history, exports (CSV, TXT, JSON, HTML, Manifest), verification, and global settings are fully implemented and stable.
-> Recent updates include a comprehensive theme modernization (introducing the Honeycomb and Blue Eclipse palettes) alongside a complete official branding migration.
+## Project Introduction
 
-## Architecture
+PRAMAAN (PRAMAAN Desktop) is a professional, production-ready Windows desktop application built for digital forensics, file integrity verification, and duplicate detection. It acts as a highly optimized presentation layer over the zero-dependency PRAMAAN CLI engine, ensuring that crucial evidence preservation processes like hashing, scanning, exporting, and verification are handled with strict reliability and zero compromise.
 
-Four layers with strict, one-directional dependencies
-(`../.ai-docs/DESKTOP_ARCHITECTURE.md`):
+Designed specifically for Investigating Officers (IO), Police, Government officials, and Corporate investigators, PRAMAAN provides a strict, tamper-evident workflow from initial evidence ingestion to final verification reporting.
 
-```
-Platform  ──▶ UI ──▶ Services ──▶ Engine (bundled folderhash/ CLI package)
-```
+## Key Features
 
-* **Engine** — the bundled `folderhash/` package (a copy of
-  `folderhash-cli/folderhash/`). Imported as a library, exactly like the GUI.
-* **Services** — `EventBus`, `ConfigService`, `DesktopScanService`. Wrap the
-  engine with background execution, progress events, and cancellation.
-* **UI** — PySide6 main window, views, components, dialogs, themes.
-* **Platform** — data paths, native dialogs, DPI awareness. No-ops off Windows.
+* **Multi-Algorithm Hashing**: Supports MD5, SHA1, SHA256, SHA512, and BLAKE2 for comprehensive forensic coverage.
+* **Forensic Verification**: Strict manifest-based verification to guarantee chain of custody.
+* **Duplicate Detection**: High-performance, exact-match duplicate detection using cryptographic digests.
+* **Extensive Exports**: Export reports to CSV, JSON, HTML, TXT, and cryptographic Manifests.
+* **Zero Telemetry**: Fully offline operation with no cloud upload or user tracking, ensuring absolute privacy.
+* **High-Performance Scanning**: Optimized memory and threading model capable of scanning millions of files efficiently.
 
-## Framework choice: PySide6 (Qt)
+## Interface
 
-Evaluated against the brief's criteria — professional appearance, native Windows
-feel, an excellent table widget, high-DPI support, long-term maintenance,
-threading, and packaging. PySide6 wins on every axis:
+![Dashboard](docs/images/dashboard/Dashboard.png)
+> *Screenshot pending next documentation update.*
 
-| Criterion | PySide6 | Dear PyGui | wxPython | CustomTkinter |
-|---|---|---|---|---|
-| Professional appearance | Excellent (Qt styling/QSS) | Good (game-style) | Dated | Good |
-| Native Windows feel | Excellent | Weak | Good | Weak |
-| Table widget | `QTableView` + model (virtual, 100K+ rows) | Basic | Grid | None native |
-| High-DPI | First-class per-monitor v2 | Partial | Partial | Limited |
-| Threading + UI marshaling | `QTimer`/signals/slots | Manual | Manual | Manual |
-| Packaging (PyInstaller) | Mature, well-documented | OK | OK | OK |
-| Maintenance | Official Qt for Python (LGPL) | Community | Community | Community |
+## Quick Links
 
-The design system (`../.ai-docs/UI_DESIGN_SYSTEM.md`) maps cleanly onto Qt style
-sheets, and `QAbstractTableModel` gives the virtualized results table the brief
-requires. PySide6 is therefore the sole UI dependency.
+- [Documentation Portal](docs/README.md)
+- [Issue Tracker](https://github.com/Detroitnk/Pramaan/issues)
+- [Releases](https://github.com/Detroitnk/Pramaan-Releases/releases)
 
-## Running from source
+## Quick Installation
 
-```bash
-cd folderhash-desktop
-python -m venv .venv
-# Windows:  .venv\Scripts\activate
-# POSIX:    source .venv/bin/activate
-pip install -r requirements.txt
-python main.py
-```
+### Minimum Requirements
+- **OS:** Windows 10 (64-bit) or later
+- **RAM:** 4 GB (8 GB recommended for large forensic scans)
+- **CPU:** 2.0 GHz dual-core or faster
+- **Storage:** 200 MB free space
 
-The bundled engine is preferred automatically; in the mono-repo the sibling
-`folderhash-cli/` is used as a fallback.
+### Install Steps
+1. Download the latest installer from the [Releases page](https://github.com/Detroitnk/Pramaan-Releases/releases).
+2. Run `Pramaan-Setup-v1.x.exe`.
+3. Follow the on-screen prompts to complete the installation.
 
-## Testing
+*Note: A Portable version is also available for running directly from USB drives without installation.*
 
-```bash
-pip install -r requirements-dev.txt
-pytest tests/            # service/model/config tests run headless (no display)
-pytest -m "not ui"       # skip tests that require a Qt display
-```
+## Quick Start (3-Minute Guide)
 
-## Building a Windows executable
+1. **Launch PRAMAAN** and click on **New Scan**.
+2. **Select Folder**: Choose the target directory containing your evidence.
+3. **Configure Hash**: Select your desired algorithms (e.g., SHA256) in the Scan Configuration.
+4. **Start Scan**: Click **Start**. The engine will recursively hash all files.
+5. **Export Results**: Once completed, navigate to the Completion Hub and click **Export Manifest** to save a cryptographically secure record of the folder state.
+6. **Verify**: Later, use the **Verify** feature against this Manifest to ensure no files were altered, added, or deleted.
 
-```bash
-pip install -r requirements-dev.txt
-python build/build.py            # or: pyinstaller build/folderhash-desktop.spec
-```
+## Documentation Index
 
-Output lands in `dist/`. Installer scripts live in `installer/` (NSIS + WiX).
+For comprehensive details, please visit our [Documentation Portal](docs/README.md).
 
-## Data locations
-
-| Data | Installed | Portable (`portable.marker` present) |
-|---|---|---|
-| Config | `%APPDATA%/FolderHash/config.json` | `./data/config.json` |
-| Logs | `%APPDATA%/FolderHash/logs/` | `./data/logs/` |
-| Temp | `%LOCALAPPDATA%/FolderHash/temp/` | `./data/temp/` |
-
-## License
-
-MIT — Nishant Kumar. The bundled `folderhash/` engine retains its original MIT
-license. See `LICENSE`.
+| Category | Description |
+|---|---|
+| **[Getting Started](docs/README.md#getting-started)** | Installation, requirements, and quick-start tutorials. |
+| **[User Guide](docs/README.md#user-guide)** | Detailed step-by-step instructions on how to use every feature. |
+| **[Features](docs/README.md#features)** | Deep dive into *what* the features are and *why* they exist. |
+| **[Technical Docs](docs/README.md#technical-documentation)** | Architecture, threading, event systems, and security design. |
+| **[Developer Docs](docs/README.md#developer-documentation)** | Setup, testing, and contribution guidelines. |
+| **[Reference](docs/README.md#reference)** | Best practices, FAQs, Glossary, Changelogs, and Roadmap. |

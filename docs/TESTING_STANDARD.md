@@ -1,7 +1,7 @@
 # Testing Standard
 
 **Version:** 1.0  
-**Project:** Pramaan (FolderHash Desktop)
+**Project:** Pramaan (PRAMAAN Desktop)
 
 To comply with the Zero Regression Policy, the following testing matrices must be strictly adhered to before any code merges.
 

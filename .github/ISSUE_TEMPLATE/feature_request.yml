@@ -1,0 +1,97 @@
+name: "✨ Feature Request"
+description: Suggest an idea or enhancement for PRAMAAN Desktop.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Feature Request
+        Thank you for suggesting an improvement to PRAMAAN Desktop! Please fill out the details below to help us evaluate the request.
+
+  - type: input
+    id: feature-title
+    attributes:
+      label: Feature Title
+      description: A short, descriptive title for the proposed feature.
+      placeholder: e.g., Add native support for XXHash algorithm
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem being solved
+      description: Is your feature request related to a problem? Please describe the pain point or limitation.
+      placeholder: I'm always frustrated when...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the solution or feature you would like to see implemented.
+      placeholder: I would like a button that allows me to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative Solutions
+      description: Describe any alternative solutions or features you've considered.
+      placeholder: Currently, I have to use a separate script to achieve this...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Who benefits?
+      description: Which user group will benefit most from this feature?
+      options:
+        - Investigating Officers (IO)
+        - Digital Forensics Professionals
+        - Enterprise Users
+        - Developers / Contributors
+        - General Users
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How critical is this feature for your workflow?
+      options:
+        - Critical (Blocking adoption or core workflow)
+        - High (Significant workflow improvement)
+        - Medium (Nice to have, moderate improvement)
+        - Low (Minor enhancement)
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact Assessment
+      description: |
+        Briefly describe the expected impact on:
+        - Time saved
+        - Workflow improvement
+        - Compatibility
+        - Security
+        - Performance
+      placeholder: This will save approx 10 minutes per scan by avoiding...
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-info
+    attributes:
+      label: Additional Information
+      description: Add any other context, wireframes, screenshots, or references about the feature request here.
+    validations:
+      required: false

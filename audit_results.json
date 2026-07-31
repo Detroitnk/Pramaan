@@ -1,0 +1,78 @@
+{
+    "README.md": [
+        "Found 2 instances of legacy 'FolderHash' branding."
+    ],
+    "docs\\architecture.md": [
+        "Found 8 instances of legacy 'FolderHash' branding."
+    ],
+    "docs\\build-instructions.md": [
+        "Found 5 instances of legacy 'FolderHash' branding."
+    ],
+    "docs\\cli-engine-integration.md": [
+        "Found 4 instances of legacy 'FolderHash' branding.",
+        "Found outdated version references: {'1.1.0'}"
+    ],
+    "docs\\developer-setup.md": [
+        "Found 3 instances of legacy 'FolderHash' branding."
+    ],
+    "docs\\faq.md": [
+        "Found 12 instances of legacy 'FolderHash' branding.",
+        "Found outdated version references: {'1.1.0'}"
+    ],
+    "docs\\installation-guide.md": [
+        "Found 9 instances of legacy 'FolderHash' branding."
+    ],
+    "docs\\keyboard-shortcuts.md": [
+        "Found outdated version references: {'v1.1.0'}"
+    ],
+    "docs\\known-issues.md": [
+        "Found outdated version references: {'v1.1.0'}"
+    ],
+    "docs\\PROJECT_ARCHITECTURE.md": [
+        "Found 1 instances of legacy 'FolderHash' branding."
+    ],
+    "docs\\release-notes.md": [
+        "Found 1 instances of legacy 'FolderHash' branding."
+    ],
+    "docs\\RELEASE_PROCESS.md": [
+        "Found 1 instances of legacy 'FolderHash' branding."
+    ],
+    "docs\\ROADMAP.md": [
+        "Found 1 instances of legacy 'FolderHash' branding.",
+        "Found outdated version references: {'v1.1.0', 'v1.2.0'}"
+    ],
+    "docs\\TESTING_STANDARD.md": [
+        "Found 1 instances of legacy 'FolderHash' branding."
+    ],
+    "docs\\user-guide.md": [
+        "Found 4 instances of legacy 'FolderHash' branding.",
+        "Found outdated version references: {'v1.1.0', '1.1.0'}"
+    ],
+    "docs\\getting-started\\01_Git_Basics.md": [
+        "Found outdated version references: {'v1.1.0', '1.1.0'}"
+    ],
+    "docs\\release\\BUILD_ARCHITECTURE.md": [
+        "Found outdated version references: {'1.0.1'}"
+    ],
+    "docs\\release\\GitHub_Releases.md": [
+        "Found outdated version references: {'v1.1.0', 'v1.2.0', '1.1.0', 'v1.2.4', '1.2.0'}"
+    ],
+    "docs\\release\\RECOVERY_GUIDE.md": [
+        "Found outdated version references: {'1.0.2', 'v1.0.1'}"
+    ],
+    "docs\\release\\Release_History.md": [
+        "Found outdated version references: {'v1.1.0', '1.0.1', '1.1.0', 'v1.0.1'}"
+    ],
+    "docs\\release\\RELEASE_PLAYBOOK.md": [
+        "Found outdated version references: {'1.0.1', '1.2.5'}"
+    ],
+    "docs\\release\\UPDATE_ARCHITECTURE.md": [
+        "Found outdated version references: {'1.2.0', 'v1.2.0'}"
+    ],
+    "docs\\technical\\configuration.md": [
+        "Found 1 instances of legacy 'FolderHash' branding."
+    ],
+    "docs\\technical\\libraries.md": [
+        "Found 1 instances of legacy 'FolderHash' branding."
+    ]
+}

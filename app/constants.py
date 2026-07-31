@@ -25,8 +25,7 @@ APP_ID: str = "Pramaan"  # used for AppData folder + Windows AppUserModelID
 ORG_NAME: str = "Pramaan"
 APP_DEVELOPER: str = "Nishant Kumar"
 LICENSE_NAME: str = "MIT License"
-GITHUB_URL: str = "https://github.com/Detroitnk/Pramaan"
-DOCUMENTATION_URL: str = "https://github.com/Detroitnk/Pramaan#readme"
+DOCUMENTATION_URL: str = "https://github.com/Detroitnk/Pramaan-Releases/#readme"
 
 # -- Versioning ---------------------------------------------------------------
 DESKTOP_VERSION: str = get_version()

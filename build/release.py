@@ -47,13 +47,13 @@ SHA256SUMS_NAME = "SHA256SUMS.txt"
 _CHUNK_SIZE = 1024 * 1024
 
 
-def setup_exe_name(version: str) -> str:
-    """Return the canonical Windows installer filename for *version*.
-
-    Mirrors the ``OutFile`` directive in ``installer/folderhash.nsi``; if either
-    side changes, both must change together.
-    """
+def versioned_setup_exe_name(version: str) -> str:
+    """Return the versioned installer filename."""
     return f"Pramaan-{version}-Setup.exe"
+
+def unversioned_setup_exe_name(version: str) -> str:
+    """Return the unversioned installer filename."""
+    return "Pramaan-Setup.exe"
 
 
 def portable_zip_name(version: str) -> str:
@@ -87,7 +87,8 @@ def release_artifacts(
     keeping naming in one place.
     """
     return [
-        ReleaseArtifact(setup_exe_name(version), required=require_installer),
+        ReleaseArtifact(versioned_setup_exe_name(version), required=require_installer),
+        ReleaseArtifact(unversioned_setup_exe_name(version), required=require_installer),
         ReleaseArtifact(portable_zip_name(version), required=True),
     ]
 
@@ -156,11 +157,15 @@ def write_sha256sums(artifacts: list[Path], dist_dir: Path = DIST_DIR) -> Path:
     is location-independent once uploaded to GitHub Releases. Uses the coreutils
     two-space text format so ``sha256sum -c SHA256SUMS.txt`` verifies it directly.
     """
-    lines = [f"{sha256_file(path)}  {path.name}" for path in artifacts]
-    target = dist_dir / SHA256SUMS_NAME
-    target.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"[release] Wrote {SHA256SUMS_NAME} ({len(lines)} entries): {target}")
-    return target
+    print("Generating SHA256SUMS...")
+    try:
+        lines = [f"{sha256_file(path)}  {path.name}" for path in artifacts]
+        target = dist_dir / SHA256SUMS_NAME
+        target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        print("✔ SHA256SUMS.txt generated\n")
+        return target
+    except Exception as e:
+        raise RuntimeError(f"checksum generation failed: {e}") from e
 
 
 def generate_release(
@@ -181,8 +186,5 @@ def generate_release(
         SystemExit: Propagated from :func:`validate_release` when a required
             artifact is missing.
     """
-    print("[release] Validating release artifacts...")
     present = validate_release(version, dist_dir, require_installer=require_installer)
-    for path in present:
-        print(f"  [OK] {path.name}")
     return write_sha256sums(present, dist_dir)
