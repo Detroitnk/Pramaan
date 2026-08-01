@@ -7,7 +7,7 @@ from pathlib import Path
 
 from app.models.exportable_session import ExportableSession
 from app.models.duplicates import DuplicateGroup
-from app.services.export_service import ExportFormat, ExportMetadata, ExportSource
+from app.services.export.contracts import ExportFormat, ExportMetadata, ExportSource
 
 try:
     from app.diagnostics.instrumentation import instrument_diagnostic

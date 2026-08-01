@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from app.services.export_service import ExportFormat
+from app.services.export.contracts import ExportFormat
 
 
 __all__ = (

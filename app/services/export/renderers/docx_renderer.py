@@ -20,7 +20,10 @@ from app.services.export.renderers.base import (
     BaseReportRenderer,
     ExportResult,
     ExportDiagnostics,
+    PipelineType,
 )
+from app.services.export.models import ReportData
+from app.services.export.contracts import ExportMetadata
 from app.services.export.layout.blocks import (
     PageBlock,
     HeadingBlock,
@@ -91,12 +94,20 @@ class DocxRenderer(BaseReportRenderer):
 
     RENDERER_VERSION = "3.0"
 
+    @property
+    def pipeline_type(self) -> PipelineType:
+        return PipelineType.DOCUMENT
+
     def render(
         self,
-        pages: list[PageBlock],
+        pages: list[PageBlock] | None,
         destination: Path,
-        context: RenderingContext,
+        context: RenderingContext | None,
+        data: ReportData,
+        options: ExportMetadata,
     ) -> tuple[ExportResult, ExportDiagnostics]:
+        assert pages is not None, "DocxRenderer requires a paginated block stream."
+        assert context is not None, "DocxRenderer requires a RenderingContext."
         start_time = time.monotonic()
         warnings: list[str] = []
 
@@ -276,9 +287,8 @@ class DocxRenderer(BaseReportRenderer):
             return
 
         try:
-            from docx.oxml.ns import qn, nsmap
+            from docx.oxml.ns import qn
             from docx.oxml import OxmlElement
-            from docx.shared import Emu
 
             # Register the image as a relationship on the header's part.
             rel = header.part.relate_to(

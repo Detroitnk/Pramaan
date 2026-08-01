@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from app.models.export_history import ExportHistoryEntry
-from app.services.export_service import ExportFormat, ExportSource
+from app.services.export.contracts import ExportFormat, ExportSource
 from app.services.export_history_service import ExportHistoryService
 from app.platform import paths
 

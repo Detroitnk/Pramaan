@@ -40,17 +40,3 @@ LIGHT_THEME = ReportTheme(
     error="#DC2626",
 )
 
-# High Contrast Theme (Government/Court)
-GOVERNMENT_THEME = ReportTheme(
-    name="Government",
-    primary="#000000",
-    secondary="#000000",
-    border="#000000",
-    text="#000000",
-    text_muted="#4B5563",
-    surface="#F9FAFB",
-    background="#FFFFFF",
-    success="#000000",
-    warning="#000000",
-    error="#000000",
-)

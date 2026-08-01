@@ -1,0 +1,14 @@
+﻿File,Relative Path,Absolute Path,Size (bytes),Size,Status,MD5,SHA1,SHA256,SHA512,Error
+file1.txt,file1.txt,C:\test\file1.txt,1024,1.0 KB,hashed,,,aaaa,,
+file2.txt,sub/file2.txt,C:\test\sub\file2.txt,,unknown,error,,,,,Permission denied
+föö_🚀.txt,föö_🚀.txt,C:\test\föö_🚀.txt,9999999,9.5 MB,hashed,cccc,,bbbb,,
+"file,name.txt","file,name.txt","C:\test\file,name.txt",2048,2.0 KB,hashed,eeee,ffff,dddd,gggg,
+"file""name"".txt","file""name"".txt","C:\test\file""name"".txt",4096,4.0 KB,hashed,,,hhhh,,
+  spaced  .txt,  spaced  .txt,C:\test\  spaced  .txt,8192,8.0 KB,hashed,iiii,,,,
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt,C:\test\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt,16384,16.0 KB,hashed,,,,jjjj,
+error1.txt,error1.txt,C:\test\error1.txt,,unknown,error,,,,,"Error: access denied, code 5, for user ""admin"""
+error2.txt,error2.txt,C:\test\error2.txt,,unknown,error,,,,,"Failed:
+Permission Denied
+Contact Admin"
+error3.txt,error3.txt,C:\test\error3.txt,,unknown,error,,,,,
+file1_dup.txt,file1_dup.txt,C:\test\file1_dup.txt,1024,1.0 KB,hashed,,,aaaa,,

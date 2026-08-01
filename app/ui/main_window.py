@@ -441,9 +441,9 @@ class MainWindow(QMainWindow):
 
     def _on_export_completed(self, result) -> None:
         """Handle export completion — show toast, record in view."""
-        from app.services.export_service import ExportResult
+        from app.services.export.contracts import ExportResult
+        from app.services.export.contracts import ExportSource
         from app.models.export_history import ExportHistoryEntry
-        from app.services.export_service import ExportSource
 
         # Support list of ExportResults (Sprint 2 multi-format)
         if isinstance(result, list):

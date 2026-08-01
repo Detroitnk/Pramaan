@@ -34,7 +34,10 @@ from app.services.export.renderers.base import (
     BaseReportRenderer,
     ExportResult,
     ExportDiagnostics,
+    PipelineType,
 )
+from app.services.export.models import ReportData
+from app.services.export.contracts import ExportMetadata
 from app.services.export.layout.blocks import (
     PageBlock,
     HeadingBlock,
@@ -71,12 +74,20 @@ class PdfRenderer(BaseReportRenderer):
 
     RENDERER_VERSION = "3.0"
 
+    @property
+    def pipeline_type(self) -> PipelineType:
+        return PipelineType.DOCUMENT
+
     def render(
         self,
-        pages: list[PageBlock],
+        pages: list[PageBlock] | None,
         destination: Path,
-        context: RenderingContext,
+        context: RenderingContext | None,
+        data: ReportData,
+        options: ExportMetadata,
     ) -> tuple[ExportResult, ExportDiagnostics]:
+        assert pages is not None, "PdfRenderer requires a paginated block stream."
+        assert context is not None, "PdfRenderer requires a RenderingContext."
         start_time = time.monotonic()
         profile_memory = _memory_profiling_enabled()
         if profile_memory:

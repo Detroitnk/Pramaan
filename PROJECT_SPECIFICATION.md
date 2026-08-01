@@ -1,7 +1,7 @@
 # PROJECT SPECIFICATION
 
 **Single Source of Truth (SSOT)**
-**Applies to:** PRAMAAN Desktop v1.10.0
+**Applies to:** PRAMAAN Desktop v1.10.5
 
 This document consolidates all verified project information into a single authoritative reference. Every statement is tagged based on its verification status:
 - **[Repository Verified]**: Proven via code, commit history, configuration, or structural analysis.
@@ -16,11 +16,11 @@ This document consolidates all verified project information into a single author
 - **Legacy Name:** FolderHash Desktop **[Repository Verified]**
 - **Tagline:** "Digital Integrity Suite" **[Repository Verified]**
 - **Description:** "Pramaan is a professional Digital Integrity Suite for generating, verifying, and preserving cryptographic evidence with long-term reproducibility." **[Repository Verified]**
-- **Current Version:** v1.10.0 **[Repository Verified]** (Source: `pyproject.toml`)
+- **Current Version:** v1.10.5 **[Repository Verified]** (Source: `pyproject.toml`)
 
 ## 2. Complete Version History
 
-- **v1.10.0**: Current active version. **[Repository Verified]**
+- **v1.10.5**: Current active version. **[Repository Verified]**
 - **v1.9.0**: Minor bug fixes ("partially fixed" via commit `5c4b15a`). **[Repository Verified]**
 - **v1.8.0**: Introduction of Support & Diagnostic modes. **[Repository Verified]**
 - **v1.1.0**: Core features (Scan, Verify, Export, Duplicates, Settings). **[Repository Verified]** (Source: `CHANGELOG.md`)
@@ -42,13 +42,13 @@ This document consolidates all verified project information into a single author
 - **Dashboard**: Features recent history, pinned folders, and system metrics. **[Repository Verified]**
 - **Scanning**: Directory traversal, hidden file exclusions, symlink protection (inode loops). **[Repository Verified]**
 - **Completion Hub**: Post-scan routing to Export and Verify workflows. **[Repository Verified]**
-- **Multi-threaded Hashing & Memory Pagination (Milestone 7)**: **[Repository Inferred]** (Mentioned as planned in `.ai-docs/FEATURE_MATRIX.md`; assumed implemented by v1.10.0, but functionality details require confirmation).
+- **Multi-threaded Hashing & Memory Pagination (Milestone 7)**: **[Repository Inferred]** (Mentioned as planned in `.ai-docs/FEATURE_MATRIX.md`; assumed implemented by v1.10.5, but functionality details require confirmation).
 - **Exact list of newly added features since v1.1.0**: **[User Confirmation Required]**
 
 ## 6. Settings
 
 - **Configuration Engine**: JSON-backed (`config.json`), dynamic configuration via `DesktopConfig` and `ConfigService` with real-time UI updates via `EventBus`. **[Repository Verified]**
-- **Exact list of new configurable settings in v1.10.0**: **[User Confirmation Required]**
+- **Exact list of new configurable settings in v1.10.5**: **[User Confirmation Required]**
 
 ## 7. Supported Hash Algorithms
 
@@ -96,12 +96,12 @@ This document consolidates all verified project information into a single author
 ## 15. Performance Improvements
 
 - **Optimization Status**: The system was designed to handle 1M+ file scans. **[Repository Verified]**
-- **Current v1.10.0 Benchmarks**: **[User Confirmation Required]** (Requires explicit runtime and memory usage metrics).
+- **Current v1.10.5 Benchmarks**: **[User Confirmation Required]** (Requires explicit runtime and memory usage metrics).
 
 ## 16. Known Limitations
 
 - **Legacy Limitations**: Locked files by Windows OS, Network/SMB latency. **[Repository Verified]**
-- **New v1.10.0 Limitations**: **[User Confirmation Required]**
+- **New v1.10.5 Limitations**: **[User Confirmation Required]**
 
 ## 17. Repository Structure
 
@@ -120,7 +120,7 @@ This document consolidates all verified project information into a single author
 
 ## 19. Future Roadmap
 
-- **Vision Timeline**: **[User Confirmation Required]** (Historical documents reference external hashing binaries and session cache recovery, but their current status in v1.10.0 vs the future roadmap must be explicitly confirmed by the maintainer).
+- **Vision Timeline**: **[User Confirmation Required]** (Historical documents reference external hashing binaries and session cache recovery, but their current status in v1.10.5 vs the future roadmap must be explicitly confirmed by the maintainer).
 
 ## 20. Architecture Decision Records (ADRs)
 

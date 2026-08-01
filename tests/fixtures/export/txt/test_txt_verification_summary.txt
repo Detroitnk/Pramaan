@@ -1,0 +1,44 @@
+========================================================================
+  Pramaan — Export Report
+========================================================================
+
+  Folder             : C:/test
+  Algorithms         : MD5, SHA256
+  Scan Started       : 2026-08-01T00:00:00Z
+  Scan Completed     : 2026-08-01T00:01:00Z
+  Export Generated   : 2026-08-01T03:17:59.998103+00:00
+  Session ID         : static-golden-session-id
+
+------------------------------------------------------------------------
+  Verification Summary
+------------------------------------------------------------------------
+  Total Files        : 100
+  Verified Files     : 90
+  Modified Files     : 5
+  Missing Files      : 5
+  Added Files        : 0
+  Errors             : 1
+  Elapsed            : 1 min 00.0 s
+
+========================================================================
+  File Results (3 files)
+========================================================================
+
+  file1.txt
+    Size: 1.0 KB
+    Path: C:\test\file1.txt
+    SHA256: aaaa
+
+  sub/file2.txt  [ERROR]
+    Reason: Permission denied
+
+  föö_🚀.txt
+    Size: 9.5 MB
+    Path: C:\test\föö_🚀.txt
+    SHA256: bbbb
+    MD5: cccc
+
+========================================================================
+  End of report — 3 files exported
+========================================================================
+

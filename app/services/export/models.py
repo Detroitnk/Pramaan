@@ -46,6 +46,46 @@ class ReportFileRecord:
     error: str | None = None
 
 @dataclass(frozen=True)
+class ReportScanSummary:
+    """Summary metrics for a standard file scan."""
+    folders_scanned: int
+    files_discovered: int
+    files_hashed: int
+    files_skipped: int
+    errors: int
+    elapsed_seconds: float
+
+@dataclass(frozen=True)
+class ReportVerifySummary:
+    """Summary metrics for a verification run."""
+    total_files: int
+    verified_files: int
+    modified_files: int
+    missing_files: int
+    added_files: int
+    errors: int
+    elapsed_seconds: float
+
+@dataclass(frozen=True)
+class ReportDuplicateGroup:
+    """A cohesive grouping of identical files."""
+    digest: str
+    algorithm: str
+    file_count: int
+    total_size: int
+    wasted_space: int
+    files: list[ReportFileRecord]
+
+@dataclass(frozen=True)
+class ReportDuplicateSummary:
+    """Summary metrics and exact groupings for duplicate files."""
+    duplicate_groups_count: int
+    duplicate_file_count: int
+    wasted_space: int
+    primary_algorithm: str
+    groups: list[ReportDuplicateGroup]
+
+@dataclass(frozen=True)
 class ReportData:
     """The absolute source of truth for the export engine.
 
@@ -84,3 +124,8 @@ class ReportData:
 
     # Case metadata (single source of truth; optional for non-case exports)
     case_details: CaseDetails | None = None
+    
+    # Nested Domain DTOs
+    scan_summary: ReportScanSummary | None = None
+    verification_summary: ReportVerifySummary | None = None
+    duplicate_analysis: ReportDuplicateSummary | None = None

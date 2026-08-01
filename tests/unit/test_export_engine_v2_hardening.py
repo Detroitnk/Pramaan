@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pytest
 
+from app.services.export.contracts import ExportMetadata
 from app.services.export.hashwrap import chunk_digest, DIGEST_LINE_WIDTH
 from app.services.export.theme import LIGHT_THEME
 from app.services.export.layout.blocks import (
@@ -182,7 +183,7 @@ class TestDocxOoxml:
         pages = PaginationEngine().paginate(cards, ctx)
         dest = tmp_path / "report.docx"
         renderer = DocxRenderer()
-        result, diag = renderer.render(pages, dest, ctx)
+        result, diag = renderer.render(pages, dest, ctx, None, ExportMetadata())
         assert result.success
         manifest = _manifest_for(cards)
         renderer.embed_manifest(
@@ -242,7 +243,7 @@ class TestDocxOoxml:
     def test_hash_and_file_counts(self, tmp_path, ctx) -> None:
         cards = [_card(i) for i in range(5)]
         pages = PaginationEngine().paginate(cards, ctx)
-        result, diag = DocxRenderer().render(pages, tmp_path / "c.docx", ctx)
+        result, diag = DocxRenderer().render(pages, tmp_path / "c.docx", ctx, None, ExportMetadata())
         assert result.file_count == 5
         assert diag.hash_count == 10
 
@@ -255,7 +256,7 @@ class TestPdfRenderer:
     def test_counts_and_pages(self, tmp_path, ctx) -> None:
         cards = [_card(i) for i in range(50)]
         pages = PaginationEngine().paginate(cards, ctx)
-        result, diag = PdfRenderer().render(pages, tmp_path / "r.pdf", ctx)
+        result, diag = PdfRenderer().render(pages, tmp_path / "r.pdf", ctx, None, ExportMetadata())
         assert result.success
         assert result.file_count == 50
         assert diag.hash_count == 100
@@ -266,7 +267,7 @@ class TestPdfRenderer:
         cards = [_card(0, hashes={"SHA3-512": unique})]
         pages = PaginationEngine().paginate(cards, ctx)
         dest = tmp_path / "d.pdf"
-        PdfRenderer().render(pages, dest, ctx)
+        PdfRenderer().render(pages, dest, ctx, None, ExportMetadata())
         text = _pdf_content_text(dest)
         flat = b"".join(text.split())
         # Both 64-char segments present verbatim; concatenation = digest
@@ -279,7 +280,7 @@ class TestPdfRenderer:
         pages = PaginationEngine().paginate(cards, ctx)
         dest = tmp_path / "m.pdf"
         renderer = PdfRenderer()
-        renderer.render(pages, dest, ctx)
+        renderer.render(pages, dest, ctx, None, ExportMetadata())
         manifest = _manifest_for(cards)
         renderer.embed_manifest(
             dest, json.dumps(manifest, separators=(",", ":")).encode()
@@ -293,7 +294,7 @@ class TestPdfRenderer:
             cards.append(_card(i))
             cards.append(SpacerBlock(8))
         pages = PaginationEngine().paginate(cards, ctx)
-        result, diag = PdfRenderer().render(pages, tmp_path / "big.pdf", ctx)
+        result, diag = PdfRenderer().render(pages, tmp_path / "big.pdf", ctx, None, ExportMetadata())
         assert result.file_count == 1000
         assert diag.peak_memory_mb < 100  # O(page), not O(report)
 
@@ -307,7 +308,7 @@ class TestPdfRenderer:
             error="<oops> & more",
         )
         pages = PaginationEngine().paginate([card], ctx)
-        result, _ = PdfRenderer().render(pages, tmp_path / "esc.pdf", ctx)
+        result, _ = PdfRenderer().render(pages, tmp_path / "esc.pdf", ctx, None, ExportMetadata())
         assert result.success
 
 
@@ -358,7 +359,7 @@ class TestSprint3VisualParity:
         from app.services.export.engine import ExportService
 
         dest = tmp_path / "vis.docx"
-        result, _ = ExportService().export(_report_data(_records(3)), dest, "docx")
+        result, _ = ExportService().export(_report_data(_records(3)), ExportMetadata(), dest, "docx")
         assert result.success
 
         doc = docx.Document(str(dest))
@@ -394,7 +395,7 @@ class TestSprint3VisualParity:
         from app.services.export.engine import ExportService
 
         dest = tmp_path / "vis.pdf"
-        result, _ = ExportService().export(_report_data(_records(3)), dest, "pdf")
+        result, _ = ExportService().export(_report_data(_records(3)), ExportMetadata(), dest, "pdf")
         assert result.success
 
         text = _pdf_content_text(dest)
@@ -442,7 +443,7 @@ class TestDocxPagination:
         pages = PaginationEngine().paginate(cards, ctx)
         assert len(pages) > 1  # sanity: the dataset must span multiple pages
         dest = tmp_path / "multi.docx"
-        DocxRenderer().render(pages, dest, ctx)
+        DocxRenderer().render(pages, dest, ctx, None, ExportMetadata())
         assert self._page_break_count(dest) == len(pages) - 1
 
     def test_single_page_inserts_no_break(self, tmp_path, ctx) -> None:
@@ -450,5 +451,5 @@ class TestDocxPagination:
         pages = PaginationEngine().paginate(cards, ctx)
         assert len(pages) == 1
         dest = tmp_path / "single.docx"
-        DocxRenderer().render(pages, dest, ctx)
+        DocxRenderer().render(pages, dest, ctx, None, ExportMetadata())
         assert self._page_break_count(dest) == 0

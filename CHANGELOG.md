@@ -5,6 +5,350 @@ All notable changes to FolderHash Desktop are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+# PRAMAAN v1.10.5
+
+**Release Date:** August 1, 2026
+
+## 🎉 Highlights
+
+This maintenance release focuses on stability, reliability, documentation synchronization, and finalizing the Export Engine V2 migration.
+
+---
+
+## ✨ What's New
+
+### ✅ Export Engine Migration Complete
+
+The legacy export implementation has been fully replaced by the new Export Engine V2.
+
+Supported formats:
+
+* PDF
+* DOCX
+* CSV
+* JSON
+* TXT
+* HTML
+* Manifest
+
+---
+
+## 🚀 Improvements
+
+### Export System
+
+* Finalized renderer architecture.
+* Improved pipeline dispatch.
+* Better modularity.
+* Cleaner contracts.
+* Enhanced maintainability.
+
+### Documentation
+
+* Updated project documentation.
+* Architecture synchronization.
+* Export pipeline documentation refresh.
+* Release repository documentation synchronization.
+
+---
+
+## 🐛 Bug Fixes
+
+* Fixed remaining runtime import issues.
+* Restored shared filename generation utility.
+* Corrected Export Dialog imports.
+* Fixed V2 export integration.
+* Removed remaining legacy runtime dependencies.
+* Improved module loading reliability.
+
+---
+
+## 🔒 Stability
+
+* Complete runtime validation.
+* Full regression verification.
+* Import verification.
+* Documentation consistency checks.
+* Architecture audit completed.
+
+---
+
+## 🧪 Quality Assurance
+
+* ~400 automated tests executed successfully.
+* Regression suite passed.
+* Golden fixture validation.
+* Import verification.
+* Runtime validation.
+* Architecture audit completed.
+
+---
+
+## 📦 Internal Improvements
+
+* Repository cleanup.
+* Dead code removal.
+* Documentation modernization.
+* Final migration cleanup.
+* Code quality improvements.
+
+---
+
+## 📚 Developer Improvements
+
+* Updated architecture documentation.
+* Improved ADRs.
+* Cleaner project structure.
+* Better separation of concerns.
+
+---
+
+## Upgrade Recommendation
+
+**Highly recommended** for all PRAMAAN Desktop users.
+
+This release provides improved stability, a cleaner architecture, and completes the migration to the new Export Engine.
+
+---
+
+### Looking Ahead
+
+Future releases will focus on:
+
+* Additional export capabilities
+* Performance optimizations
+* UI enhancements
+* New forensic features
+* Continued stability improvements
+
+---
+
+# PRAMAAN v1.10.0
+
+**Release Date:** July 31, 2026
+
+## 🎉 Highlights
+
+This release represents the largest architectural improvement in PRAMAAN's history, introducing a completely redesigned export engine, stronger separation of concerns, improved maintainability, and official PRAMAAN branding.
+
+---
+
+## ✨ Major Features
+
+### 🏗️ Export Engine V2
+
+* Complete export subsystem redesign.
+* New modular renderer architecture.
+* Pipeline-based export engine.
+* Central renderer registry.
+* Immutable `ReportData` model.
+* Document and Data pipeline separation.
+* Improved scalability for future formats.
+
+### 📄 Supported Export Formats
+
+All export formats are now powered by the new architecture:
+
+* PDF
+* DOCX
+* CSV
+* JSON
+* TXT
+* HTML
+* Manifest
+
+---
+
+## 🚀 Improvements
+
+### Performance
+
+* Eliminated unnecessary layout generation for data exports.
+* Reduced processing overhead.
+* Better scalability for large exports.
+
+### Architecture
+
+* PipelineType dispatch.
+* ExportFacade orchestration.
+* Modular renderer implementation.
+* Cleaner contracts.
+* Improved maintainability.
+
+### Documentation
+
+* New Architecture Decision Records (ADRs).
+* Updated architecture documentation.
+* Export pipeline documentation.
+* Developer documentation improvements.
+
+---
+
+## 🛠️ Branding
+
+* PRAMAAN branding rollout.
+* Desktop branding isolation.
+* Repository restructuring.
+* Versioning improvements.
+
+---
+
+## 🐛 Bug Fixes
+
+* Export engine stability improvements.
+* Improved JSON serialization.
+* CSV compatibility improvements.
+* Better Unicode handling.
+* Improved HTML escaping.
+* TXT formatting parity.
+* Better renderer isolation.
+
+---
+
+## 🔒 Reliability
+
+* Extensive regression testing.
+* Golden fixture testing.
+* Improved architecture validation.
+* Cleaner dependency boundaries.
+
+---
+
+## 📦 Internal
+
+* Legacy ExportService removed.
+* Renderer Registry introduced.
+* ReportData mapper improvements.
+* Documentation synchronization.
+
+---
+
+**Recommended for:** All users.
+
+---
+
+# PRAMAAN v1.9.0
+
+**Release Date:** July 28, 2026
+
+## 🎉 Highlights
+
+A major user interface modernization introducing the Premium UI, new design system, and significant runtime improvements.
+
+---
+
+## ✨ New Features
+
+### 🎨 Premium UI
+
+* Complete Premium UI redesign.
+* Modern visual appearance.
+* Improved navigation.
+* Better usability.
+
+### 🧩 Design System
+
+* Unified design language.
+* Standardized UI components.
+* Improved visual consistency.
+* Better theming foundation.
+
+---
+
+## 🚀 Improvements
+
+### Export Center
+
+* Fixed Export Center layout oscillation.
+* Improved layout stability.
+* Better responsiveness.
+
+### Runtime
+
+* Multiple runtime stability improvements.
+* Improved rendering performance.
+* Better UI responsiveness.
+
+---
+
+## 🐛 Bug Fixes
+
+* Fixed Export Center layout freeze.
+* Fixed runtime UI inconsistencies.
+* Removed obsolete components.
+* General stability improvements.
+
+---
+
+## 🧹 Maintenance
+
+* Removed unused `report_view.py`.
+* UI refactoring.
+* Internal cleanup.
+
+---
+
+**Recommended for:** All users.
+
+---
+
+# PRAMAAN v1.8.0
+
+**Release Date:** July 23, 2026
+
+## 🎉 Highlights
+
+This release introduces the first major maintenance and diagnostics update for PRAMAAN, laying the foundation for easier troubleshooting, improved reliability, and future automatic updates.
+
+---
+
+## ✨ New Features
+
+### 🛠️ Support & Diagnostics
+
+* Added comprehensive diagnostic capabilities.
+* Improved error reporting.
+* Enhanced troubleshooting workflow.
+* Better runtime logging.
+
+### ⚙️ System Health Improvements
+
+* Improved application stability.
+* Better detection of runtime issues.
+* Enhanced support tooling.
+
+---
+
+## 🚀 Improvements
+
+* Improved overall application reliability.
+* Better internal architecture.
+* Optimized startup process.
+* Reduced maintenance complexity.
+
+---
+
+## 🐛 Bug Fixes
+
+* Fixed multiple stability issues.
+* Improved exception handling.
+* Better recovery from unexpected failures.
+
+---
+
+## 📦 Internal Changes
+
+* Refactored internal diagnostic services.
+* Improved logging architecture.
+* Code cleanup and maintenance.
+
+---
+
+**Recommended for:** All users.
+
+---
+
+
 ## [1.1.0] — 2026-07
 
 ### Added

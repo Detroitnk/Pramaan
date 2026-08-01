@@ -1,0 +1,59 @@
+{
+  "tool": "Pramaan",
+  "export_version": "1.0",
+  "generated_at": "2026-08-01T03:17:59.819359+00:00",
+  "scan": {
+    "folder": "C:/test",
+    "session_id": "static-golden-session-id",
+    "algorithms": [
+      "MD5",
+      "SHA256"
+    ],
+    "started_at": "2026-08-01T00:00:00Z",
+    "completed_at": "2026-08-01T00:01:00Z",
+    "exported_at": "2026-08-01T03:17:59.819359+00:00",
+    "verify_summary": {
+      "total_files": 100,
+      "verified_files": 90,
+      "modified_files": 5,
+      "missing_files": 5,
+      "added_files": 0,
+      "errors": 1,
+      "elapsed_seconds": 60.0,
+      "elapsed_display": "1 min 00.0 s"
+    }
+  },
+  "export_format": "json",
+  "file_count": 3,
+  "files": [
+    {
+      "file": "file1.txt",
+      "absolute_path": "C:\\test\\file1.txt",
+      "size": 1024,
+      "size_display": "1.0 KB",
+      "status": "hashed",
+      "hashes": {
+        "SHA256": "aaaa"
+      }
+    },
+    {
+      "file": "sub/file2.txt",
+      "absolute_path": "C:\\test\\sub\\file2.txt",
+      "size": null,
+      "size_display": "unknown",
+      "status": "error",
+      "error": "Permission denied"
+    },
+    {
+      "file": "föö_🚀.txt",
+      "absolute_path": "C:\\test\\föö_🚀.txt",
+      "size": 9999999,
+      "size_display": "9.5 MB",
+      "status": "hashed",
+      "hashes": {
+        "SHA256": "bbbb",
+        "MD5": "cccc"
+      }
+    }
+  ]
+}

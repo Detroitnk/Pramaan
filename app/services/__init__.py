@@ -11,7 +11,7 @@ from __future__ import annotations
 from app.services.event_bus import EventBus
 from app.services.config_service import ConfigService
 from app.services.scan_service import DesktopScanService
-from app.services.export_service import ExportService
+from app.services.export.facade import ExportFacade as ExportService
 from app.services.session_cache_service import SessionCacheService
 from app.services.export_history_service import ExportHistoryService
 

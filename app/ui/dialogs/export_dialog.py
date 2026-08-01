@@ -62,14 +62,14 @@ except ImportError:
         pass
 from app.models.duplicates import DuplicateAnalysis, DuplicateGroup
 from app.models.scan_session import ScanSession
-from app.services.export_service import (
+from app.services.export.contracts import (
     ExportFormat,
     ExportMetadata,
     ExportRequest,
     ExportResult,
     ExportSource,
-    generate_export_filename,
 )
+from app.services.export.utils import generate_export_filename
 from app.services.export.facade import ExportFacade
 from app.services.export.models import CaseDetails
 from app.ui.icons import make_icon, make_pixmap

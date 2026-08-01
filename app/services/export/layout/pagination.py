@@ -78,10 +78,19 @@ class RenderingContext:
 # Values remain slightly conservative (never underestimate) so renderers
 # with native flowing never overflow a physical page.
 # ---------------------------------------------------------------------------
-_BODY_LEADING = 14.0          # 10pt body text leading
+# Conservative estimate. Actual measured body height ≈ 17.0 pt.
+# 0.5 pt safety margin prevents native renderer overflow.
+_BODY_LEADING = 17.5
+
 _MONO_LEADING = 9.5           # 7.5pt monospace font + 1pt leading + padding
-_HEADING_HEIGHTS = {0: 34.0, 1: 30.0, 2: 24.0}   # level -> block height
-_TABLE_ROW_HEIGHT = 14.0      # 9.5pt text + 2pt top/bottom padding + border
+
+# Level 1 maps to h1 (32.0pt). 1.0pt safety margin.
+# Levels 0 and 2 retain their previous safe margins.
+_HEADING_HEIGHTS = {0: 34.0, 1: 33.0, 2: 24.0}
+
+# Conservative estimate. Actual measured table row height ≈ 16.5 pt.
+# 0.5 pt safety margin covers borders and rounding.
+_TABLE_ROW_HEIGHT = 17.0
 _TABLE_HEADER_HEIGHT = 16.0
 _CARD_PADDING = 26.0          # banner row (~22pt) + borders + inner padding
 _KPI_STRIP_HEIGHT = 40.0      # KPI value + caption + padding

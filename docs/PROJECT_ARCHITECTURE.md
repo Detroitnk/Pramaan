@@ -14,7 +14,7 @@ This document defines the living architecture of the Pramaan desktop application
 - **Model Layer (`app.models`)**: Immutable or strictly typed data structures representing the application state (e.g., `ExportHistoryEntry`, `ExportRequest`).
 
 ### 2.2 Major Services
-- `ExportService`: Background thread orchestrator for generating PDF, DOCX, CSV, JSON, HTML, and TXT evidence reports.
+- `V2 ExportEngine`: Core orchestration pipeline for generating PDF, DOCX, CSV, JSON, HTML, and TXT evidence reports.
 - `ExportHistoryService`: Thread-safe persistence singleton managing the ledger of all past exports.
 - `SessionCacheService`: In-memory state manager for active application scans.
 

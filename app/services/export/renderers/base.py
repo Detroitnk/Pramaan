@@ -2,10 +2,20 @@
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from enum import Enum
 from pathlib import Path
 
 from app.services.export.layout.blocks import PageBlock
 from app.services.export.layout.pagination import RenderingContext
+from app.services.export.models import ReportData
+from app.services.export.contracts import ExportMetadata
+
+
+class PipelineType(Enum):
+    """Orchestration pipeline execution strategy."""
+    DOCUMENT = "document"
+    DATA = "data"
+
 
 
 @dataclass(frozen=True)
@@ -37,12 +47,20 @@ class ExportDiagnostics:
 class BaseReportRenderer(ABC):
     """Abstract base class that all format renderers must implement."""
 
+    @property
+    @abstractmethod
+    def pipeline_type(self) -> PipelineType:
+        """The execution pipeline required by this renderer."""
+        pass
+
     @abstractmethod
     def render(
         self,
-        pages: list[PageBlock],
+        pages: list[PageBlock] | None,
         destination: Path,
-        context: RenderingContext,
+        context: RenderingContext | None,
+        data: ReportData,
+        options: ExportMetadata,
     ) -> tuple[ExportResult, ExportDiagnostics]:
         """Render the layout blocks into a physical file format.
         

@@ -1,0 +1,12 @@
+﻿File,Status,MD5,SHA1,SHA256,SHA512
+file1.txt,hashed,,,aaaa,
+file2.txt,error,,,,
+föö_🚀.txt,hashed,cccc,,bbbb,
+"file,name.txt",hashed,eeee,ffff,dddd,gggg
+"file""name"".txt",hashed,,,hhhh,
+  spaced  .txt,hashed,iiii,,,
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt,hashed,,,,jjjj
+error1.txt,error,,,,
+error2.txt,error,,,,
+error3.txt,error,,,,
+file1_dup.txt,hashed,,,aaaa,

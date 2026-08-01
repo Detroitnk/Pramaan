@@ -33,7 +33,7 @@ if app is None:
 from folderhash.models import FileRecord, FileStatus, HashResult, ScanSummary
 from app.models.scan_session import ScanSession
 from app.models.duplicates import DuplicateAnalysis, DuplicateGroup
-from app.services.export_service import ExportFormat, ExportSource, ExportService, ExportResult
+from app.services.export.contracts import ExportFormat, ExportSource, ExportResult
 from app.services.session_cache_service import SessionCacheService
 from app.ui.dialogs.export_dialog import ExportDialog
 from app.ui.dialogs.export_panels import SelectedFilesPanel, FilterPanel, DuplicateGroupPanel

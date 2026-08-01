@@ -10,7 +10,7 @@ from PySide6.QtWidgets import QApplication
 from folderhash.models import FileRecord, FileStatus, HashResult, ScanSummary
 from app.models.scan_session import ScanSession
 from app.models.duplicates import DuplicateAnalysis, DuplicateGroup
-from app.services.export_service import ExportFormat, ExportSource, ExportResult
+from app.services.export.contracts import ExportFormat, ExportSource, ExportResult
 from app.services.session_cache_service import SessionCacheService
 from app.ui.dialogs.export_dialog import ExportDialog
 

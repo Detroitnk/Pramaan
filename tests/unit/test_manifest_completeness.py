@@ -144,7 +144,7 @@ class TestV2ExportEndToEnd:
     def test_pdf_export_of_mixed_scan_passes_integrity(self, tmp_path):
         pytest.importorskip("reportlab")
         pytest.importorskip("pikepdf")
-        from app.services.export_service import (
+        from app.services.export.contracts import (
             ExportFormat, ExportMetadata, ExportRequest, ExportSource,
         )
         from app.services.export.facade import ExportFacade

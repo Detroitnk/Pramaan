@@ -288,7 +288,7 @@ class ExportView(QWidget):
 
     def add_recent_export(self, result) -> None:
         """Record a completed export for the recent list."""
-        from app.services.export_service import ExportResult
+        from app.services.export.contracts import ExportResult
 
         if not isinstance(result, ExportResult) or not result.success:
             return

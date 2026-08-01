@@ -68,16 +68,16 @@ def _build_synthetic_session() -> "ScanSession":
 def run_export_self_test() -> list[CheckResult]:
     """Exercise every export format and return check results."""
     from app.platform import paths
-    from app.services.export_service import (
+    from app.services.export.contracts import (
         ExportFormat,
         ExportMetadata,
         ExportRequest,
-        ExportService,
         ExportSource,
     )
+    from app.services.export.facade import ExportFacade
 
     session = _build_synthetic_session()
-    service = ExportService()
+    service = ExportFacade()
     temp_dir = paths.temp_dir()
     temp_dir.mkdir(parents=True, exist_ok=True)
 
